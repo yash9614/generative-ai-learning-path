@@ -195,3 +195,55 @@ Needs consistent format/style/behaviour at scale? ── yes ─► Fine-tuning 
 ---
 
 **See also:** [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md) · [MUST-DO-PROJECTS.md](MUST-DO-PROJECTS.md) · [UNIFIED-LEARNING-MAP.md](UNIFIED-LEARNING-MAP.md)
+
+## 11. LangChain Cross-Repo Quick Reference
+
+### Runnable methods
+
+| Method | Use |
+|--------|-----|
+| `invoke` | One input |
+| `batch` | Many inputs |
+| `stream` | Output chunks |
+| `ainvoke` / `abatch` / `astream` | Async servers |
+
+### Choosing a retriever source
+
+| Need | Retriever | Watch out for |
+|------|-----------|---------------|
+| Private indexed documents | Vector store retriever (FAISS, Chroma, Qdrant, pgvector) | Stale index, filtering |
+| Academic papers | `ArxivRetriever` | Latency, abstracts only |
+| General knowledge | `WikipediaRetriever` | Outdated pages |
+| Current events | `TavilySearchAPIRetriever` | API key, cost, untrusted content |
+| Private + general | Vector + external retrievers via `RunnableParallel` | Duplicates, conflicts |
+
+### Fusion and reranking
+
+| Choice | Prefer when |
+|--------|-------------|
+| Score-based fusion (`alpha`) | Scores are well calibrated and normalized |
+| RRF | Scores are on different scales; robust default |
+| LLM reranker | Flexible judging, small candidate sets |
+| Cross-encoder reranker | Scale, consistent scores, lower cost |
+
+### Middleware selection
+
+| Problem | Middleware |
+|---------|------------|
+| Sensitive actions | `HumanInTheLoopMiddleware` (+ checkpointer) |
+| Long conversations | `SummarizationMiddleware` |
+| Flaky tools or APIs | `ToolRetryMiddleware`, `ModelFallbackMiddleware` |
+| Personal data | `PIIMiddleware` |
+| Cost / runaway loops | `ToolCallLimitMiddleware`, `ModelCallLimitMiddleware` |
+| Too many tools | `LLMToolSelectorMiddleware` or dynamic tool selection |
+
+### Choosing an agent harness
+
+| Need | Choice |
+|------|--------|
+| Most tool-using assistants | `create_agent` + middleware |
+| Long, open-ended, multi-step work | `create_deep_agent` |
+| Custom control flow | LangGraph directly |
+| Role-based collaboration | CrewAI crews/flows |
+
+Guides: [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md)

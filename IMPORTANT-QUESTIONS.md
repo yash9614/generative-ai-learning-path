@@ -1,6 +1,6 @@
 # ❓ Important Interview & Practice Questions
 
-A master question bank for this learning path, organised by stage. Sections 1–8 cover the core path and `full-stack-ai-with-python`; sections 9–12 add topics from `generative-ai-mastery/Materials`; sections 13–14 add debugging scenarios and deep-dive follow-ups. For timed practice, use the [Mock Interviews & Grading Rubrics](MOCK-INTERVIEWS-AND-RUBRICS.md); for code to practise on, see the [Starter Templates](starter-templates/README.md). Each answer is written to be said out loud in an interview: a crisp core answer, then trade-offs and practical gotchas.
+A master question bank for this learning path, organised by stage. Sections 1–8 cover the core path and `full-stack-ai-with-python`; sections 9–12 add topics from `generative-ai-mastery/Materials`; sections 13–14 add debugging scenarios and deep-dive follow-ups; sections 16–17 add cross-repo LangChain questions and debugging scenarios. For timed practice, use the [Mock Interviews & Grading Rubrics](MOCK-INTERVIEWS-AND-RUBRICS.md); for code to practise on, see the [Starter Templates](starter-templates/README.md). Each answer is written to be said out loud in an interview: a crisp core answer, then trade-offs and practical gotchas.
 
 **How to use:** after finishing each stage, answer the questions without looking, then compare. Questions marked 🧪 are hands-on practice tasks.
 
@@ -20,6 +20,8 @@ A master question bank for this learning path, organised by stage. Sections 1–
 | [12. Open Models, Quantization & Fine-Tuning](#12-open-models-quantization--fine-tuning) | [Open Models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) · [QLoRA & Classification](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) |
 | [13. Spot the Bug & Production Debugging Scenarios](#13-spot-the-bug--production-debugging-scenarios) | Reference notebooks & apps across all stages |
 | [14. Deep-Dive Follow-ups (Iteration 2)](#14-deep-dive-follow-ups-iteration-2) | [Vector DB & LlamaIndex Deep Dive](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) |
+| [16. LangChain 1.0, Runnables, Retrieval & Agents (Cross-Repo)](#16-langchain-10-runnables-retrieval--agents-cross-repo) | [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) |
+| [17. LangChain Spot the Bug Scenarios (Cross-Repo)](#17-langchain-spot-the-bug-scenarios-cross-repo) | Same guides (S25–S38) |
 
 ---
 
@@ -606,6 +608,208 @@ The user's previous messages are lost, and one global value is shared by all cha
 
 **Q8. When do you use `text2text-generation` vs `text-generation` pipelines?**  
 `text2text-generation` for seq2seq encoder-decoder models (FLAN-T5); `text-generation` for decoder-only models (Falcon, Llama).
+
+## 16. LangChain 1.0, Runnables, Retrieval & Agents (Cross-Repo)
+
+*From [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshupal/genai-langchain-tutorials) (Sourangshu Pal, Krish Naik Academy), [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) (Telusko), and [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path). Guides: [LangChain 1.0 Runnables, Loaders & Splitters](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [LangChain Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [LangChain Agents, Middleware & Deep Agents](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md).*
+
+### Runnables, LCEL & models
+
+**L1. What is a Runnable, and which methods does every Runnable share?**  
+The common interface behind prompts, models, parsers, retrievers and chains: `invoke` (one input), `batch` (many inputs, can run in parallel), `stream` (output chunks), and async `ainvoke`/`abatch`/`astream`. Because the interface is uniform, components compose with `|`, and a whole chain can itself be invoked, batched or streamed.
+
+**L2. What does `RunnableLambda` do?**  
+It wraps a plain Python function as a Runnable so it can be piped into a chain, for example turning retrieved `Document`s into context text. Gotcha: the function must accept the type the previous step outputs.
+
+**L3. What does a dict of runnables do in `{"context": retriever | format_docs, "question": RunnablePassthrough()}`?**  
+The dict runs each value on the same input and returns a dict with those keys, matching the prompt variables. `retriever | format_docs` produces context text; `RunnablePassthrough()` forwards the question unchanged. Gotcha: if the prompt expects different variable names, the chain fails or fills the wrong values.
+
+**L4. When would you use `RunnableParallel`?**  
+When independent steps should run on the same input and their results be combined, e.g. querying Wikipedia and arXiv retrievers at once. It cuts latency versus sequential calls. Gotcha: merge and deduplicate results or the context fills with repeats and conflicts.
+
+**L5. Why use LangChain chat models instead of provider SDKs?**  
+One interface across providers (`ChatOpenAI`, `ChatHuggingFace`, `ChatOllama`), so prompts, parsers, tools and agents do not change when you switch models. Trade-off: an extra abstraction layer, and provider-specific features may lag behind the SDK.
+
+**L6. `StrOutputParser` vs `JsonOutputParser` vs `with_structured_output`?**  
+`StrOutputParser` returns plain text. `JsonOutputParser` parses JSON but does not validate keys or types. `with_structured_output(Model)` returns a validated Pydantic object. Use validated output when results drive code such as routing or actions.
+
+**L7. Why track `usage_metadata` on responses?**  
+It reports input, output and total tokens per call, which is how you measure and control cost — important for agents that make many calls per request.
+
+**L8. Why do older LangChain tutorials fail to import on LangChain 1.0?**  
+Legacy classes such as `LLMChain`, `AgentExecutor`, `initialize_agent` and `RetrievalQA` moved to `langchain-classic` or were removed. Use `prompt | llm` and `create_agent`, and pin versions.
+
+### Documents, loaders & splitters
+
+**L9. Why does `Document` metadata matter?**  
+It stores `source`, `page` and other fields used for citations, metadata filtering, debugging retrieval and access control. `split_documents` copies metadata to each chunk; losing it makes answers uncitable.
+
+**L10. `.load()` vs `.lazy_load()`?**  
+`.load()` returns all documents in memory; `.lazy_load()` yields them one at a time, better for large PDFs or many files. Gotcha: a lazy generator can be consumed only once.
+
+**L11. How do you load specific fields from nested JSON?**  
+`JSONLoader` with a **jq** expression, e.g. `jq_schema=".articles[]"` or `".articles[].content"`; it needs the `jq` package. Gotcha: a wrong path silently returns empty or unexpected documents, so inspect the first results.
+
+**L12. Why is `RecursiveCharacterTextSplitter` the usual default?**  
+It tries separators in order (paragraphs, lines, sentences, words) and only falls back to smaller units when needed, keeping related text together better than a single-separator `CharacterTextSplitter`. Use `from_language(...)` for code and `HTMLHeaderTextSplitter` for HTML sections.
+
+**L13. What does chunk overlap do, and what is the trade-off?**  
+It repeats text between neighbouring chunks so information split across a boundary survives in at least one chunk. Cost: more chunks, storage, embedding cost and duplicate passages.
+
+**L14. How does Pydantic `args_schema` protect a tool?**  
+It validates arguments before the tool runs: `Field(gt=0)`, `Literal[...]`, `min_length`, validators. Invalid model-generated arguments are rejected early instead of causing wrong results or errors inside the tool. Field descriptions also tell the model what to pass.
+
+### Vector stores, retrievers & retrieval quality
+
+**L15. InMemoryVectorStore vs FAISS vs Chroma?**  
+In-memory: simplest, lost on exit. FAISS: fast local search, saved to disk. Chroma: easy persistence and metadata filtering. For multi-user production, a database-backed store such as pgvector or Qdrant is often easier to operate.
+
+**L16. Why does loading a saved FAISS index need `allow_dangerous_deserialization=True`?**  
+The docstore is loaded with **pickle**, and unpickling can execute code if the file is malicious. Only load indexes you created or trust.
+
+**L17. ArxivRetriever vs WikipediaRetriever vs TavilySearchAPIRetriever?**  
+arXiv for academic papers; Wikipedia for general knowledge and definitions (multilingual via `lang`); Tavily for real-time web results (needs an API key, costs per call). Combine with a vector-store retriever for private data, limit `k`, cache, and keep source attribution.
+
+**L18. How do you build multi-source RAG in LCEL?**  
+`RunnableParallel` over the retrievers, merge and format documents, then `{"context": multi | format_docs, "question": RunnablePassthrough()} | prompt | llm | StrOutputParser()`. Gotchas: conflicting sources — ask for citations; web content is untrusted and may contain prompt injection.
+
+**L19. Score-based fusion vs Reciprocal Rank Fusion?**  
+The fusion tutorial min-max normalizes BM25 and vector scores and combines them with `alpha`. Min-max depends on the current result set, so it is sensitive to outliers and candidate count. RRF uses only ranks, avoiding scale issues and being more robust, but ignores how much better one result scored.
+
+**L20. LLM reranking vs cross-encoder reranking?**  
+An LLM rates each document's relevance (flexible, but slower and costs per document, scores can vary). A cross-encoder scores `(query, document)` pairs together (usually faster at scale, consistent). Both rerank a candidate set retrieved cheaply first.
+
+**L21. Query rewriting vs step-back vs decomposition vs HyDE?**  
+Rewriting reformulates a vague query; step-back asks a broader question for background; decomposition splits multi-part questions into sub-queries; HyDE embeds a hypothetical answer instead of the short query. Each adds LLM calls, so measure whether the retrieval gain is worth the latency and cost.
+
+**L22. What are the trade-offs of local RAG with Ollama?**  
+Data stays on your machine and there are no per-token API costs, using local embeddings (`nomic-embed-text`) and a local chat model. Cost: hardware, setup, and usually lower quality than strong hosted models; small models are weaker at following instructions and tool calling.
+
+**L23. RAGAS faithfulness vs answer relevancy?**  
+Faithfulness: the answer's claims are supported by the retrieved context (extract claims, verify, supported fraction). Answer relevancy: the answer addresses the question (generate questions from the answer and compare with the original). An answer can be faithful but irrelevant, or relevant but unfaithful.
+
+### Tools, `create_agent` & middleware
+
+**L24. What does `bind_tools` do, and what does it not do?**  
+It lets the model return structured `tool_calls` (name, args, id). It does **not** execute tools; your loop or `create_agent` runs them and returns `ToolMessage`s.
+
+**L25. Describe the manual tool-calling loop.**  
+Send messages to the tool-bound model; if the reply has `tool_calls`, run each tool and append its `ToolMessage` linked by `tool_call_id`; call the model again; stop when there are no tool calls or a step limit is hit. Missing `ToolMessage`s make the model repeat calls or answer without data.
+
+**L26. Prompt-based ReAct vs native tool calling?**  
+Legacy `AgentExecutor` + prompt ReAct makes the model write Thought/Action text that code parses; format deviations break parsing, instructions repeat each step, and arguments are not validated. Native tool calling returns structured calls, so execution is reliable.
+
+**L27. Why is an `eval`-based calculator tool risky even with a character allow-list?**  
+The input comes from a model influenced by users or retrieved text. An allow-list blocks names, but `eval` still executes expressions built from allowed characters and is an unsafe default. Parse with `ast.parse` and evaluate only numeric constants and arithmetic operators.
+
+**L28. How does `create_agent` keep memory across turns?**  
+Pass a `checkpointer` (e.g. `InMemorySaver()`) and `config={"configurable": {"thread_id": ...}}`. State is stored per thread. Gotchas: one thread id shared by users mixes conversations; in-memory savers are lost on restart.
+
+**L29. Where is structured output in a `create_agent` result?**  
+With `response_format=Model`, under `result["structured_response"]`. Use it instead of parsing the last message text, and handle cases where it is missing.
+
+**L30. What is agent middleware, and what hooks does it offer?**  
+Plug-in code that intercepts the agent loop: `before_model`, `wrap_model_call`, `after_model`, `wrap_tool_call`, and `dynamic_prompt`. Uses include routing models, selecting tools, personalising prompts, retries, PII redaction, summarization and approvals without rewriting the loop.
+
+**L31. How can middleware enforce least privilege for tools?**  
+Dynamic tool selection offers only the tools relevant to the request, so sensitive tools (refunds, cancellations) are not available when unneeded. Gotcha: keyword rules can hide a tool the user actually needs.
+
+**L32. How does `HumanInTheLoopMiddleware` pause and resume?**  
+`interrupt_on={"tool": True}` pauses before that tool; with `version="v2"` the pause is on `result.interrupts`. Resume with `Command(resume={"decisions": [{"type": "approve"}]})` on the **same thread id**. A checkpointer is required to save the paused state. Decisions can approve, edit or reject.
+
+**L33. What do `trigger` and `keep` mean in `SummarizationMiddleware`?**  
+`trigger=("messages", 8)` starts summarizing when history exceeds 8 messages; `keep=("messages", 4)` keeps the 4 newest verbatim. Trade-off: fewer tokens vs losing older details; store critical facts in state if needed.
+
+**L34. How does `PIIMiddleware` handle personal data?**  
+Strategies: `redact`, `mask`, or `block` (raises `PIIDetectionError`). Built-in detectors may miss local formats (e.g. phone numbers), so add a custom `detector` and test with real examples.
+
+**L35. What does a deep agent add on top of `create_agent`?**  
+Planning (`write_todos`), a virtual filesystem to offload intermediate results, subagents via a `task` tool with isolated context, and context management. Built on LangChain and LangGraph. Start with `create_agent`; use deep agents for long, open-ended, multi-step work.
+
+**L36. CrewAI vs LangGraph — when would you pick each?**  
+CrewAI: high-level roles, tasks, crews and flows — quick role-based collaboration. LangGraph: explicit state graph with nodes, edges, reducers, `Command` and `Send` — fine-grained control, custom loops and HITL. `create_agent` runs on the LangGraph runtime.
+
+🧪 **Practice:** Answer L1–L36 out loud, then draw the LCEL RAG chain and the tool-calling loop from memory.
+
+---
+
+## 17. LangChain Spot the Bug Scenarios (Cross-Repo)
+
+Continues the numbering from [section 13](#13-spot-the-bug--production-debugging-scenarios) (S1–S24). Scenarios are grounded in pitfalls from the Telusko and Sourangshu Pal tutorials.
+
+**S25. HITL approval never resumes.**  
+*Bug:* The agent pauses on `thread_id="hitl-demo"`, and the approval is sent with `thread_id="hitl-approve"`.  
+*Why it breaks:* The paused state is saved under the original thread; the new thread has nothing to resume.  
+*Fix:* Resume with the same `thread_id` and `Command(resume={"decisions": [{"type": "approve"}]})`.
+
+**S26. `HumanInTheLoopMiddleware` without a checkpointer.**  
+*Bug:* `create_agent(model=llm, tools=[send_notification], middleware=[HumanInTheLoopMiddleware(interrupt_on={"send_notification": True})])`.  
+*Why it breaks:* There is no saved state to resume from after the interrupt.  
+*Fix:* Add `checkpointer=InMemorySaver()` (or a persistent one) and pass a `thread_id`.
+
+**S27. Structured output read from the last message.**  
+*Bug:* `Reply.model_validate_json(result["messages"][-1].content)` when `response_format=Reply` is set.  
+*Why it breaks:* The validated object is in `result["structured_response"]`; the last message content may be empty or not JSON.  
+*Fix:* `reply = result["structured_response"]`.
+
+**S28. Retriever output fed straight into a text prompt.**  
+*Bug:* `{"context": retriever, "question": RunnablePassthrough()}` with a prompt expecting `context` as text.  
+*Why it breaks:* The retriever returns a list of `Document`s, so the prompt receives a list representation.  
+*Fix:* `"context": retriever | format_docs`.
+
+**S29. Loading an untrusted FAISS index.**  
+*Bug:* `FAISS.load_local("downloaded_index", embeddings, allow_dangerous_deserialization=True)`.  
+*Why it breaks:* Loading unpickles data, which can execute arbitrary code.  
+*Fix:* Load only indexes you built or trust; otherwise rebuild from source documents.
+
+**S30. Calculator tool uses `eval`.**  
+*Bug:* `return str(eval(expression))` after a character allow-list check.  
+*Why it breaks:* Model-provided expressions are executed by Python's evaluator; allow-lists are easy to get wrong.  
+*Fix:* Parse with `ast.parse(expression, mode="eval")` and evaluate only numbers and arithmetic operators.
+
+**S31. Deprecated retriever method.**  
+*Bug:* `docs = retriever.get_relevant_documents(query)` on LangChain 1.0+.  
+*Why it breaks:* Retrievers are Runnables; the old method is deprecated or removed.  
+*Fix:* `docs = retriever.invoke(query)`.
+
+**S32. Legacy imports on LangChain 1.0.**  
+*Bug:* `from langchain.chains import LLMChain` or `from langchain.agents import initialize_agent`.  
+*Why it breaks:* These moved to `langchain-classic` or were removed, causing `ImportError`.  
+*Fix:* Use `prompt | llm` and `from langchain.agents import create_agent`; pin versions.
+
+**S33. Loop counter incremented outside the loop.**  
+*Bug:* In the Telusko `tool_calling_loop.py`, `step += 1` is placed after the loop body.  
+*Why it breaks:* `step` never advances inside the loop, so a safety limit based on it would never trigger and the agent could loop forever.  
+*Fix:* Increment inside the loop, or use `for step in range(MAX_STEPS)`.
+
+**S34. Tool result not returned to the model.**  
+*Bug:* The loop runs the requested tool but does not append the `ToolMessage`.  
+*Why it breaks:* The model never sees the result, so it repeats the call or answers without the data.  
+*Fix:* Append each `ToolMessage` (linked to the call id) before the next model call.
+
+**S35. Tool reads data from a relative path.**  
+*Bug:* `lookup_product` calls `pd.read_csv("sample_data/products.csv")`, and the app starts from another directory.  
+*Why it breaks:* Relative paths resolve against the working directory, causing `FileNotFoundError`.  
+*Fix:* Build paths from `Path(__file__).parent`, or load data once at startup.
+
+**S36. Product lookup drops short keywords.**  
+*Bug:* `words = [w for w in query.lower().split() if len(w) >= 4]`.  
+*Why it breaks:* Queries like "TV" or "USB" produce no words, so the tool reports no products.  
+*Fix:* Keep short known terms or use normalized token/substring matching.
+
+**S37. Agent memory lost between turns.**  
+*Bug:* A `create_agent` agent without a checkpointer, or a new `thread_id` on each call.  
+*Why it breaks:* Each call starts with no stored state.  
+*Fix:* Add a checkpointer and reuse the same `thread_id` per conversation.
+
+**S38. Dynamic model routing picks the cheap model for hard questions.**  
+*Bug:* Routing middleware checks keywords on `request.messages[-1]`, which may be a `ToolMessage`.  
+*Why it breaks:* Tool results do not contain the user's question, so the hard-question keywords are missed.  
+*Fix:* Find the latest `HumanMessage` before applying routing rules.
+
+🧪 Pick three scenarios, reproduce them in a small script, and write root cause → fix.
+
+---
 
 ---
 

@@ -196,3 +196,78 @@ flowchart LR
 ---
 
 **Back to:** [Main README](README.md) · [Starter Templates](starter-templates/README.md) · [Mock Interviews](MOCK-INTERVIEWS-AND-RUBRICS.md)
+
+## 10. LangChain LCEL RAG chain
+
+```mermaid
+flowchart LR
+    Q[Question string] --> D{"dict of runnables"}
+    D -->|context| R[retriever]
+    R --> F[format_docs]
+    D -->|question| P[RunnablePassthrough]
+    F --> PR[Prompt]
+    P --> PR
+    PR --> L[LLM]
+    L --> S[StrOutputParser]
+    S --> A[Answer]
+```
+
+## 11. `create_agent` with middleware
+
+```mermaid
+flowchart LR
+    S[Agent state] --> BM[before_model]
+    BM --> WM[wrap_model_call]
+    WM --> M[Model]
+    M --> WM
+    WM --> AM[after_model]
+    AM --> C{tool_calls?}
+    C -->|yes| WT[wrap_tool_call]
+    WT --> T[Tools]
+    T --> WT
+    WT --> S
+    C -->|no| O[Final / structured_response]
+```
+
+## 12. Human-approval pause and resume
+
+```mermaid
+sequenceDiagram
+    participant U as Reviewer
+    participant A as create_agent
+    participant C as Checkpointer
+    participant T as Gated tool
+    U->>A: invoke(question, thread_id)
+    A->>A: Model proposes gated tool call
+    A->>C: Save paused state
+    A-->>U: interrupts (approve / edit / reject)
+    U->>A: Command(resume=decision), same thread_id
+    A->>C: Load paused state
+    alt approved or edited
+        A->>T: Execute tool
+        T-->>A: Result
+    else rejected
+        A->>A: Skip tool, explain
+    end
+    A-->>U: Final answer
+```
+
+## 13. Multi-source RAG
+
+```mermaid
+flowchart LR
+    Q[Question] --> P{"RunnableParallel"}
+    P --> W[Wikipedia retriever]
+    P --> X[arXiv retriever]
+    P --> V[Private vector retriever]
+    W --> M[merge + dedupe]
+    X --> M
+    V --> M
+    M --> PR[Prompt]
+    PR --> L[LLM]
+    L --> A[Answer with sources]
+```
+
+---
+
+Guides: [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md)
