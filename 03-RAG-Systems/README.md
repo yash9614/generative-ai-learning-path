@@ -44,6 +44,9 @@ Naive RAG breaks under real data and users. Production systems add:
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → Vector stores & RAG apps](../IMPORTANT-QUESTIONS.md#10-vector-stores-llamaindex--rag-apps)
 
+## Deep Dive (Iteration 2): Vector DB Operations & LlamaIndex Internals
+**[VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md](VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md)** — lessons from the reference outputs (embedding dimension 1536, Chroma persistence files, irrelevant top-k sources, LlamaIndex `source_nodes`), similarity scores and thresholds, MMR, metadata filtering, Pinecone dimensions/namespaces, Weaviate collections and destructive-call risks, Chroma duplicate indexing, FAISS loading safety, LlamaIndex Documents → Nodes → Index, `Settings`, query engine vs chat engine, and response modes.
+
 ## External Resources
 - **Query transformations**: [d-hackmt/query-transformations](https://github.com/d-hackmt/query-transformations)
 - **RAGAS evaluation**: [divesh-sse/RAGAS](https://github.com/divesh-sse/RAGAS)
@@ -65,3 +68,10 @@ Full summary also lives in the companion agentic path: `reference/EXTERNAL-RAG-R
 Implement a small RAG system over your own documents, then upgrade it step-by-step to production quality (query transform → hybrid → rerank → eval).
 
 **Next:** `04-Agents-and-LangGraph`.
+
+## Iteration 3: Starters, Diagrams & Project Details
+- [Starter 01 — LCEL RAG with Chroma persistence & citations](../starter-templates/01_rag_chroma_citations.py)
+- [Starter 05 — LlamaIndex persisted query engine](../starter-templates/05_llamaindex_persisted_query_engine.py)
+- [Architecture diagrams: RAG ingestion vs query, LlamaIndex flow](../ARCHITECTURE-DIAGRAMS.md#1-rag-ingestion-vs-query)
+- [Financial news metadata, boilerplate filtering, OpenAI vs Gemini RAG](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#1-financial-news-analysis-with-llamaindex)
+- [Mock Interview Track B](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-b--rag--agents-systems-design-45-min)

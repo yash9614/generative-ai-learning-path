@@ -44,3 +44,5 @@ Focus on understanding **what embeddings are** and why vector similarity works â
 Spend time on the Transformer intuition notes above so attention and multi-head concepts are clear before agents and RAG.
 
 **Next:** Move to `02-LangChain-Basics`.
+
+**Related practice:** [Flask upload & temp-file patterns](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#3-flask-upload-mime-and-temp-file-patterns) Â· [Mock Interview Track A](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-a--foundations--prompting-30-min)

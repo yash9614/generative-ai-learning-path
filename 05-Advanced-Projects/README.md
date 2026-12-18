@@ -29,7 +29,15 @@ Pick at least one and extend it.
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → GenAI app projects](../IMPORTANT-QUESTIONS.md#11-genai-app-projects--deployment-patterns)
 
+## Deep Dive (Iteration 2)
+[GENAI-APP-PROJECTS.md → App Engineering Details](GENAI-APP-PROJECTS.md#5-deep-dive-app-engineering-details-iteration-2) — empty PDF pages and lost page metadata, append-mode duplicates, upload → analyze → download flow, safe upload handling with `UploadFile`, background jobs for long pipelines, Chainlit `@cl.on_chat_start` + `cl.user_session`, Telegram polling vs webhooks and per-chat state, Flask debug-mode risk.
+
 ## Tips
 - Start from the working examples in the original materials.
 - Add error handling, better prompts, or a simple UI.
 - Trace runs with LangSmith.
+
+## Iteration 3
+- **[MATERIALS-PROJECT-DEEP-DIVE.md](MATERIALS-PROJECT-DEEP-DIVE.md)** — financial news files & metadata, OpenAI vs Gemini RAG, Flask upload/MIME/temp-file patterns, refine prompts & token budgeting, Telegram command/state lifecycle, hosted vs local HF pipelines.
+- Starters: [02 FastAPI PDF → Q&A → CSV](../starter-templates/02_fastapi_pdf_qa_csv.py) · [03 Chainlit per-session chatbot](../starter-templates/03_chainlit_session_chatbot.py) · [04 Telegram per-chat bot](../starter-templates/04_telegram_bot_per_chat.py)
+- [Chat app lifecycle diagram](../ARCHITECTURE-DIAGRAMS.md#5-chat-app-request-lifecycles)

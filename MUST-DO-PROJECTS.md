@@ -183,6 +183,64 @@ These builds come from [generative-ai-mastery/Materials](https://github.com/yash
 
 ---
 
+## Iteration 2 Practice: Debugging & Design Drills
+
+### 18. Spot-the-Bug Drill
+**Guide:** [IMPORTANT-QUESTIONS.md §13](IMPORTANT-QUESTIONS.md#13-spot-the-bug--production-debugging-scenarios)
+
+**What you learn:** Recognising real failure modes — async RQ jobs, unchecked job status, shared global chat history, unsafe upload filenames, duplicate indexing, embedding mismatches, unapplied LoRA adapters.
+
+**Challenge:** Reproduce three scenarios locally, fix them, and write down root cause → fix.
+
+---
+
+### 19. Retrieval Quality Tuning
+**Guide:** [03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md)
+
+**What you learn:** Similarity scores, score thresholds, MMR, metadata filters, and inspecting LlamaIndex `source_nodes`.
+
+**Challenge:** For 10 queries, compare plain top-k vs threshold vs MMR and record which returns fewer irrelevant chunks.
+
+---
+
+### 20. Architecture Decision Write-up
+**Guide:** [CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md)
+
+**What you learn:** Justifying choices of prompting/RAG/fine-tuning, vector store, memory strategy, serving option, and API pattern.
+
+**Challenge:** Write a one-page design for a multi-user document assistant covering each decision and the pitfalls checklist.
+
+---
+
+## Iteration 3 Practice: Build from Starters & Mock Interviews
+
+### 21. Extend a Starter Template
+**Guide:** [starter-templates/](starter-templates/README.md)
+
+**What you learn:** Production habits baked into clean code — persistence, citations, safe uploads, per-job outputs, per-session state.
+
+**Challenge:** Run starter 01 on your own documents and add a Streamlit UI with `@st.cache_resource`. Then add source display to starter 05's financial mode with a ticker filter.
+
+---
+
+### 22. Fix-the-Reference Rebuild
+**Guide:** [05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md](05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md)
+
+**What you learn:** Spotting real bugs — the Whisper demo transcribing a hardcoded file, client-controlled upload names, global Telegram state, boilerplate-heavy news files.
+
+**Challenge:** Rebuild the Flask audio translation app safely (generated names, validation, cleanup) and the financial news indexer with ticker/date metadata.
+
+---
+
+### 23. Timed Mock Interview
+**Guide:** [MOCK-INTERVIEWS-AND-RUBRICS.md](MOCK-INTERVIEWS-AND-RUBRICS.md)
+
+**What you learn:** Answering under time pressure and grading yourself against rubrics.
+
+**Challenge:** Complete all three tracks aloud, score each question 0–3, and revisit guides for any score ≤ 1.
+
+---
+
 ### Tips for Success
 - Run every notebook end-to-end.
 - Modify something (change the model, add a tool, change the prompt).

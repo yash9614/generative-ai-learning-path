@@ -46,3 +46,5 @@ Use `uv` for environments (preferred over plain venv in the course).
 - Produce structured output with a Pydantic model.
 
 **Next:** `03-RAG-Systems`.
+
+**Related practice:** [Hosted vs local Hugging Face models in LangChain](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#6-hosted-vs-local-hugging-face-models-in-langchain) · [Mock Interview Track A](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-a--foundations--prompting-30-min)

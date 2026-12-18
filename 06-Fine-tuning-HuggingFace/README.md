@@ -19,5 +19,14 @@ Adapted from the `generative-ai-mastery/Materials` reference (HF + LangChain, Fa
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → Open models & fine-tuning](../IMPORTANT-QUESTIONS.md#12-open-models-quantization--fine-tuning)
 
+## Deep Dive (Iteration 2)
+[FINE-TUNING-QLORA-AND-CLASSIFICATION.md → LoRA Configuration, Memory & Merging](FINE-TUNING-QLORA-AND-CLASSIFICATION.md#5-deep-dive-lora-configuration-memory--merging-iteration-2) — `target_modules`, `use_cache=False`, tokenizer padding, merging into an FP16 base, inference and evaluation gotchas; plus [classification details](FINE-TUNING-QLORA-AND-CLASSIFICATION.md#6-deep-dive-fine-tuned-classification-details-iteration-2) (JSONL, separators, logprobs → probabilities, chat-format fine-tuning data).
+
 ## Recommendation
 Master RAG and agents first. Fine-tuning is useful when you need a model that consistently follows a specific style or domain format that prompting + RAG cannot achieve.
+
+## Iteration 3
+- [Starter 06 — QLoRA fine-tuning template](../starter-templates/06_qlora_finetune_template.py)
+- [QLoRA training & merge diagram](../ARCHITECTURE-DIAGRAMS.md#8-qlora-training-and-merge-flow)
+- [Hosted vs local HF pipelines, generation-parameter gotchas](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#6-hosted-vs-local-hugging-face-models-in-langchain)
+- [Mock Interview Track C](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-c--open-models--fine-tuning-30-min)

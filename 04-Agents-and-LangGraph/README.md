@@ -58,3 +58,5 @@ Adapted from the `full-stack-ai-with-python` reference (`langraph_learn`, `weath
 - Understand a multi-agent supervisor that routes to specialists (RAG, tools via MCP, per-user store).
 
 **Next:** Advanced projects. For deeper agentic patterns see the companion [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path).
+
+**Related practice:** [Agent loop & memory diagrams](../ARCHITECTURE-DIAGRAMS.md#6-agent-loop-with-tools) · [Mock Interview Track B](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-b--rag--agents-systems-design-45-min)
