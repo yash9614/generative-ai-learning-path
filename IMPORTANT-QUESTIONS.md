@@ -22,6 +22,8 @@ A master question bank for this learning path, organised by stage. Sections 1–
 | [14. Deep-Dive Follow-ups (Iteration 2)](#14-deep-dive-follow-ups-iteration-2) | [Vector DB & LlamaIndex Deep Dive](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) |
 | [16. LangChain 1.0, Runnables, Retrieval & Agents (Cross-Repo)](#16-langchain-10-runnables-retrieval--agents-cross-repo) | [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) |
 | [17. LangChain Spot the Bug Scenarios (Cross-Repo)](#17-langchain-spot-the-bug-scenarios-cross-repo) | Same guides (S25–S38) |
+| [18. RAG Bootcamp: Important RAG Concepts, LangGraph RAG & LangSmith](#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered) | [RAG Bootcamp Ingestion & Alternatives](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) · [LangGraph RAG & LangSmith](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) |
+| [19. RAG Bootcamp Spot the Bug Scenarios](#19-rag-bootcamp-spot-the-bug-scenarios) | Same guides (S39–S52) |
 
 ---
 
@@ -806,6 +808,187 @@ Continues the numbering from [section 13](#13-spot-the-bug--production-debugging
 *Bug:* Routing middleware checks keywords on `request.messages[-1]`, which may be a `ToolMessage`.  
 *Why it breaks:* Tool results do not contain the user's question, so the hard-question keywords are missed.  
 *Fix:* Find the latest `HumanMessage` before applying routing rules.
+
+🧪 Pick three scenarios, reproduce them in a small script, and write root cause → fix.
+
+---
+
+## 18. RAG Bootcamp: Important RAG Concepts, LangGraph RAG & LangSmith (Answered)
+
+*From [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https://github.com/yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith). Guides: [RAG Bootcamp: Ingestion, Multimodal & Alternatives](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) · [LangGraph RAG Architectures & LangSmith Evaluation](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md).*
+
+### Ingestion, chunking & retrieval
+
+**R1. Why convert every data source into LangChain `Document` objects?**  
+A `Document` gives one format (`page_content` + `metadata`) for text, PDF, Word, CSV, JSON and SQL sources, so splitting, embedding, retrieval, filtering and citations work the same way regardless of source. Keep source details (file, page, row) in metadata.
+
+**R2. `PyPDFLoader` vs `PyMuPDFLoader`?**  
+`PyPDFLoader` is simple, reliable for standard text PDFs and preserves page numbers. `PyMuPDFLoader` is fast and often extracts text more accurately. Either way, clean ligatures (`ﬁ`) and extra whitespace before splitting and embedding.
+
+**R3. Row-based CSV loading vs custom CSV processing?**  
+`CSVLoader` makes one document per row: simple and good for record lookups, but it loses table context. Custom pandas processing can combine columns into descriptive sentences and attach metadata, which improves retrieval for analytical questions.
+
+**R4. How does threshold-based semantic chunking work?**  
+Split into sentences, embed each sentence, compare neighbouring sentences by cosine similarity, and keep grouping while similarity is at least a threshold (e.g. 0.7); otherwise start a new chunk. Higher threshold → smaller, tighter chunks. Trade-off: follows topic boundaries but needs sentence embeddings and produces variable-size chunks.
+
+**R5. What is MMR and when does it help?**  
+Maximal Marginal Relevance selects results that are relevant to the query but different from each other, reducing near-duplicate chunks. It helps when top-k similarity returns redundant passages. Trade-off: diversity can include less directly relevant chunks; tune `lambda_mult` and `fetch_k`.
+
+**R6. How does HyDE improve retrieval?**  
+The LLM writes a hypothetical answer to the question, and that answer (closer in style to documents) is embedded and used for search instead of the short question. It helps short or vague queries, but adds an LLM call and can mislead retrieval if the hypothetical answer is wrong. The bootcamp uses `HypotheticalDocumentEmbedder`.
+
+**R7. Query expansion vs query decomposition?**  
+Expansion adds related terms or alternative phrasings to retrieve more candidates. Decomposition breaks a complex question into sub-questions, answers each with retrieval, and combines the results. Both add LLM calls; decomposition suits multi-part questions.
+
+### Multimodal, vectorless, caching & graph Q&A
+
+**R8. How does CLIP enable multimodal RAG over PDFs with images?**  
+CLIP embeds text and images into the same vector space, so text chunks and images can be stored in one index and searched with a text query. Retrieved text and images are then sent to a vision-capable model. Gotchas: CLIP truncates text at 77 tokens, so keep text chunks short; keep image data available for the generation step.
+
+**R9. What is vectorless RAG (PageIndex), and how does it differ from vector RAG?**  
+PageIndex builds a hierarchical tree of a document's sections. At query time an LLM reasons over the tree (titles and summaries) and selects the relevant `node_id`s, instead of comparing embeddings. It follows document structure and suits long structured documents, but adds an LLM call per retrieval and depends on tree quality.
+
+**R10. What is expert-guided retrieval in PageIndex?**  
+Domain routing rules added to the retrieval prompt, e.g. "risk factor queries → Part I, Item 1A". They encode expert knowledge about where answers live without fine-tuning embeddings.
+
+**R11. What is Cache-Augmented Generation (CAG)?**  
+A retrieval-free approach: preload relevant documents into the model's context window, precompute the KV cache, and reuse it during inference, avoiding retrieval at query time. It suits knowledge that fits in context and changes rarely; large or frequently changing corpora still need retrieval.
+
+**R12. Exact-match cache vs semantic cache in front of RAG?**  
+An exact-match cache keys on the exact query string, so small wording changes miss. A semantic cache embeds the normalized question and returns a previous answer if the nearest cached question is within a distance threshold. Trade-off: more hits, but risk of returning an answer to a different question if the threshold is too loose.
+
+**R13. How does `GraphCypherQAChain` answer questions over Neo4j?**  
+It gives the LLM the graph schema, asks it to generate a Cypher query for the question, runs the query, and uses the results to write the answer. Few-shot examples of question → Cypher pairs improve query accuracy. Graph Q&A suits relationship and aggregation questions.
+
+### LangGraph RAG architectures
+
+**R14. Why implement RAG as a LangGraph graph?**  
+Nodes (retrieve, generate, grade, rewrite) and shared state make it easy to add conditional routing, retries, reflection, memory and tracing. A plain chain is simpler for fixed pipelines but harder to extend with loops and decisions.
+
+**R15. What makes RAG "agentic"?**  
+The system can decide whether and where to retrieve, choose among retrieval tools, and retry or reflect on results, instead of always retrieving once. In the bootcamp, retriever tools for different sources are bound to an agent, and a relevance grader decides between generating and rewriting.
+
+**R16. Explain Corrective RAG (CRAG).**  
+Retrieve → grade each document for relevance → if documents are irrelevant, rewrite the question and run web search, appending results → generate. It improves answers when the index lacks information, at the cost of grader calls, search cost and untrusted web content.
+
+**R17. How does Adaptive RAG extend CRAG?**  
+It adds a router that sends the question to web search or the vector store first, and after generation checks whether the answer is grounded (hallucination grader) and whether it addresses the question (answer grader). Not grounded → regenerate; grounded but not useful → rewrite the query and retry.
+
+**R18. Self-reflection vs iterative retrieval in RAG?**  
+Self-reflection has the LLM critique its own answer and retry if unsatisfied. Iterative retrieval additionally **refines the query** based on the incomplete answer before retrieving again. Both should use an attempt limit.
+
+**R19. What is chain-of-thought / query-planning RAG?**  
+A planner breaks a complex question into reasoning steps or sub-questions, retrieval runs for each, and a responder synthesizes the final answer. It helps multi-part questions but adds planning calls, retrievals and duplicate documents.
+
+**R20. How do you synthesize answers from multiple sources?**  
+Retrieve from each source (internal docs, transcripts, Wikipedia, arXiv), keep results in separate state fields, then prompt the model with labelled sections so it can merge and attribute information. Independent retrievals can run in parallel.
+
+**R21. How does RAG keep conversation memory in LangGraph?**  
+Compile the graph with a checkpointer and pass a `thread_id`; message history is saved per thread so follow-ups use earlier turns. Use persistent storage for production and separate threads per user.
+
+**R22. Network vs supervisor vs hierarchical multi-agent RAG?**  
+Network: agents hand off to each other. Supervisor: one router delegates to specialist agents (e.g. research, math). Hierarchical: supervisors manage teams of agents. More structure helps complex tasks but adds calls, latency and debugging complexity.
+
+### Guardrails, gateway & LangSmith
+
+**R23. Deterministic vs model-based guardrails?**  
+Deterministic guardrails use rules, regex or keyword lists: fast and predictable but easy to bypass with paraphrases. Model-based guardrails use an LLM classifier: flexible but slower, costlier and imperfect. Production systems often layer both, on input and output.
+
+**R24. Where can guardrails run in a LangChain agent?**  
+Before the agent (input filter), via middleware such as PII redaction and human-in-the-loop approval, and after the agent (output safety check). Layering reduces single points of failure.
+
+**R25. What does an LLM gateway provide?**  
+One interface to multiple providers, automatic fallbacks, cost tracking, caching, and routing/load balancing (e.g. least-busy, latency-based). Trade-off: an extra service to operate.
+
+**R26. What are the steps of LangSmith evaluation?**  
+Create a dataset of examples with inputs and reference outputs, run the application on each example, and score outputs with evaluators using `client.evaluate(...)`. Compare experiments on the same dataset to judge changes in model, prompt or retrieval.
+
+**R27. Correctness vs relevance vs groundedness vs retrieval relevance?**  
+Correctness compares the answer with a reference answer. Relevance checks whether the answer addresses the question (no reference needed). Groundedness checks whether the answer is supported by retrieved documents. Retrieval relevance checks whether retrieved documents relate to the question. Together they separate retrieval failures from generation failures.
+
+**R28. Why put an `explanation` field before the verdict in an LLM-judge schema?**  
+The judge generates its reasoning before the final grade, which encourages step-by-step assessment and often improves grading quality. LLM judges still need spot checks against human labels.
+
+**R29. What does `@traceable` do?**  
+It records a function's inputs, outputs and nested calls as a LangSmith trace, so you can inspect retrieved documents, prompts, latency and errors for each request.
+
+🧪 **Practice:** Answer R1–R29 aloud, then draw CRAG and Adaptive RAG from memory.
+
+---
+
+## 19. RAG Bootcamp Spot the Bug Scenarios
+
+Continues from [section 17](#17-langchain-spot-the-bug-scenarios-cross-repo) (S25–S38). Grounded in the bootcamp notebooks.
+
+**S39. Adaptive RAG regeneration loop never ends.**  
+*Bug:* The "not supported" branch goes from the answer check back to `generate` with no attempt counter.  
+*Why it breaks:* If the model keeps producing ungrounded answers, the graph regenerates until LangGraph's recursion limit, wasting tokens and time.  
+*Fix:* Track `attempts` in state, stop after a small limit, and return a fallback such as "I don't know" or escalate.
+
+**S40. Reflection check misfires on free text.**  
+*Bug:* `verified = "yes" in feedback` where `feedback` is the lowercased reflection.  
+*Why it breaks:* Feedback like "the answer is not fully correct, yes there are gaps..." contains "yes" and is treated as verified.  
+*Fix:* Use structured output (e.g. `verified: bool`) or check a strict prefix such as `feedback.startswith("yes")`.
+
+**S41. Semantic cache searches an empty index.**  
+*Bug:* Calling `QA_CACHE.similarity_search_with_score(q, k=3)` before anything has been cached.  
+*Why it breaks:* Searching an empty FAISS index can fail.  
+*Fix:* Check `QA_CACHE.index.ntotal == 0` and treat it as a miss, as the bootcamp notebook does.
+
+**S42. Cache threshold direction reversed.**  
+*Bug:* Treating a larger FAISS L2 distance as more similar, e.g. `if dist >= threshold: hit`.  
+*Why it breaks:* With L2 distance, lower means more similar, so unrelated questions become hits and similar ones miss.  
+*Fix:* Use `dist <= CACHE_DISTANCE_THRESHOLD`, and tune the threshold on real queries.
+
+**S43. Stale cached answers after re-indexing.**  
+*Bug:* Documents are updated, but the semantic answer cache keeps old answers with `CACHE_TTL_SEC = 0` (disabled).  
+*Why it breaks:* Similar questions keep receiving outdated answers.  
+*Fix:* Set a TTL, or clear/version the cache whenever the document store changes.
+
+**S44. Exact-match cache misses reworded questions.**  
+*Bug:* `Model_Cache.get(query)` keyed by the raw query string.  
+*Why it breaks:* "give me 500 words on langgraph?" and "can you give me 500 words on langgraph?" are different keys.  
+*Fix:* Normalize keys, or use a semantic cache with a tuned threshold.
+
+**S45. Iterative retrieval loops back to the answer without new context.**  
+*Bug:* In `6-Iterativeretrieval.ipynb`, `builder.add_edge("answer", END)` is added alongside the `answer → reflect` edge.  
+*Why it breaks:* Depending on graph execution, the run can end right after the first answer, so reflection and refinement never improve it.  
+*Fix:* Remove the direct `answer → END` edge and let the reflection step decide when to finish.
+
+**S46. Self-reflection retries without changing the query.**  
+*Bug:* When reflection says the answer is incomplete, the graph goes back to `retriever` with the same question.  
+*Why it breaks:* The same query retrieves the same documents, so the next answer is likely the same.  
+*Fix:* Add a query-refinement step before re-retrieval, as in the iterative retrieval notebook.
+
+**S47. LangSmith evaluator reads the wrong output key.**  
+*Bug:* A correctness evaluator reads `outputs["response"]` while the RAG app returns `{"answer": ..., "documents": ...}`.  
+*Why it breaks:* The key is missing, raising `KeyError` or grading empty text.  
+*Fix:* Match evaluator keys to the target function's return keys (`answer` for the RAG bot).
+
+**S48. Groundedness evaluator cannot see retrieved documents.**  
+*Bug:* The RAG function returns only `{"answer": ...}`, but groundedness needs the retrieved documents.  
+*Why it breaks:* The evaluator cannot compare the answer with the context.  
+*Fix:* Return `{"answer": ..., "documents": docs}` from the traced RAG function.
+
+**S49. Credentials hardcoded in notebooks.**  
+*Bug:* Database passwords or API keys written directly in notebook cells and committed.  
+*Why it breaks:* Anyone with repo access can use them, and they remain in git history.  
+*Fix:* Load from environment variables or a secret manager, remove the values, and rotate the exposed credentials.
+
+**S50. Code-execution tool used without a sandbox.**  
+*Bug:* A hierarchical agent team gives an agent `PythonREPL`, which runs code on the host.  
+*Why it breaks:* Model-generated or injected code can read, modify or delete local data.  
+*Fix:* Run code tools in a sandbox/container with limited permissions, or remove them.
+
+**S51. CLIP text chunks too long.**  
+*Bug:* Multimodal RAG embeds long text chunks with CLIP.  
+*Why it breaks:* CLIP truncates text at 77 tokens, so the rest of each chunk is ignored in the embedding.  
+*Fix:* Use short text chunks for CLIP embeddings, or embed text with a text embedding model and fuse results.
+
+**S52. Multi-source synthesis loses attribution.**  
+*Bug:* Retrieved content from internal docs, Wikipedia and arXiv is concatenated without labels.  
+*Why it breaks:* The model cannot tell sources apart, so citations and conflict handling suffer.  
+*Fix:* Label each section (e.g. `[Wikipedia]`) and ask for source attribution.
 
 🧪 Pick three scenarios, reproduce them in a small script, and write root cause → fix.
 

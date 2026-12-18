@@ -277,3 +277,33 @@ These builds come from [generative-ai-mastery/Materials](https://github.com/yash
 ### 30. LangChain Interview & Debugging Drill
 **Guide:** [IMPORTANT-QUESTIONS.md §16](IMPORTANT-QUESTIONS.md#16-langchain-10-runnables-retrieval--agents-cross-repo) and [§17](IMPORTANT-QUESTIONS.md#17-langchain-spot-the-bug-scenarios-cross-repo)  
 **Deliverable:** Answer L1–L36 aloud and fix S25–S38, writing root cause → fix for each.
+
+## RAG Bootcamp Practice
+
+### 31. Multi-Format Ingestion Pipeline
+**Guide:** [Ingestion & parsing §1](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md#1-data-ingestion-and-parsing-0-dataingestparsing)  
+**Deliverable:** Load text, PDF, DOCX, CSV/Excel, JSON and SQLite sources into `Document`s with citation metadata; clean PDF text; compare semantic and recursive chunking.
+
+### 32. Corrective & Adaptive RAG in LangGraph
+**Guide:** [LangGraph RAG §3–4](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md#3-corrective-rag-crag)  
+**Deliverable:** CRAG with document grading and web-search fallback, then Adaptive RAG with routing, hallucination and answer graders, plus an attempt limit on regeneration.
+
+### 33. Reflective & Iterative RAG
+**Guide:** [LangGraph RAG §5–6](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md#5-self-reflection-and-iterative-retrieval)  
+**Deliverable:** Self-reflection and iterative retrieval with structured verification, query refinement and a retry cap; compare answer quality and cost with plain RAG.
+
+### 34. Semantic Cache + RAG
+**Guide:** [CAG & semantic caching §6](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md#6-cache-augmented-generation-cag-and-semantic-caching)  
+**Deliverable:** A LangGraph RAG pipeline with a semantic cache, empty-index guard, distance threshold, TTL and cache invalidation on re-index; report hit rate and latency.
+
+### 35. Multimodal PDF RAG
+**Guide:** [Multimodal RAG §4](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md#4-multimodal-rag-pdf-with-images)  
+**Deliverable:** CLIP embeddings for text and images in one index, retrieval by text query, and answers from a vision model using retrieved text and images.
+
+### 36. LangSmith RAG Evaluation
+**Guide:** [LangSmith §12](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md#12-langsmith-tracing-and-evaluation)  
+**Deliverable:** A traced RAG app, a dataset with reference answers, and correctness, relevance, groundedness and retrieval-relevance evaluators comparing two configurations.
+
+### 37. RAG Bootcamp Interview Drill
+**Guide:** [IMPORTANT-QUESTIONS.md §18](IMPORTANT-QUESTIONS.md#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered) and [§19](IMPORTANT-QUESTIONS.md#19-rag-bootcamp-spot-the-bug-scenarios)  
+**Deliverable:** Answer R1–R29 aloud and fix S39–S52, writing root cause → fix for each.

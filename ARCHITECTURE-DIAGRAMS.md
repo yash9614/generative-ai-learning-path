@@ -271,3 +271,83 @@ flowchart LR
 ---
 
 Guides: [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md)
+
+## 14. Corrective RAG (CRAG)
+
+```mermaid
+flowchart LR
+    S[START] --> R[retrieve]
+    R --> G[grade_documents]
+    G -->|relevant| GEN[generate]
+    G -->|irrelevant| T[transform_query]
+    T --> W[web_search]
+    W --> GEN
+    GEN --> E[END]
+```
+
+## 15. Adaptive RAG
+
+```mermaid
+flowchart TD
+    S[START] --> RT{route_question}
+    RT -->|web_search| W[web_search]
+    RT -->|vectorstore| R[retrieve]
+    W --> GEN[generate]
+    R --> GD[grade_documents]
+    GD -->|no relevant docs| TQ[transform_query]
+    TQ --> R
+    GD -->|relevant docs| GEN
+    GEN --> CG{grounded and useful?}
+    CG -->|useful| E[END]
+    CG -->|not supported| GEN
+    CG -->|not useful| TQ
+```
+
+## 16. Semantic cache in front of RAG
+
+```mermaid
+flowchart LR
+    Q[Question] --> N[normalize_query]
+    N --> C{semantic_cache_lookup}
+    C -->|hit| H[respond_from_cache]
+    C -->|miss| RT[retrieve]
+    RT --> G[generate]
+    G --> W[cache_write]
+    H --> O[Answer]
+    W --> O
+```
+
+## 17. Multimodal RAG with CLIP
+
+```mermaid
+flowchart LR
+    P[PDF] --> T[Text chunks]
+    P --> I[Images]
+    T --> CT[CLIP text embedding]
+    I --> CI[CLIP image embedding]
+    CT --> V[Unified vector index]
+    CI --> V
+    Q[Question] --> CQ[CLIP text embedding]
+    CQ --> V
+    V --> M[Text + images]
+    M --> L[Vision LLM]
+    L --> A[Answer]
+```
+
+## 18. LangSmith evaluation workflow
+
+```mermaid
+flowchart LR
+    D[Dataset: questions + reference answers] --> EV[client.evaluate]
+    APP[RAG app with @traceable] --> EV
+    EV --> C[Correctness]
+    EV --> RL[Relevance]
+    EV --> GR[Groundedness]
+    EV --> RR[Retrieval relevance]
+    C --> X[Experiment results]
+    RL --> X
+    GR --> X
+    RR --> X
+```
+
+Guides: [RAG Bootcamp Ingestion & Alternatives](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) · [LangGraph RAG & LangSmith](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md)

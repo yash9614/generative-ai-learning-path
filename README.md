@@ -197,3 +197,14 @@ Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshu
 | [04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) | `@tool`, `bind_tools`, manual loop, `create_agent`, `thread_id` memory, streaming, structured output, middleware (HITL, summarization, retry, PII, dynamic routing), Deep Agents, CrewAI vs LangGraph |
 | [IMPORTANT-QUESTIONS.md §16](IMPORTANT-QUESTIONS.md#16-langchain-10-runnables-retrieval--agents-cross-repo) | 36 answered LangChain questions (L1–L36) |
 | [IMPORTANT-QUESTIONS.md §17](IMPORTANT-QUESTIONS.md#17-langchain-spot-the-bug-scenarios-cross-repo) | 14 LangChain Spot-the-Bug scenarios (S25–S38) |
+
+## RAG Bootcamp Materials (Ultimate RAG Bootcamp Course Dump)
+
+Source: [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https://github.com/yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith) (RAG bootcamp course dump).
+
+| Guide | Topic |
+|-------|-------|
+| [03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) | Ingestion & parsing (text, PDF, Word, CSV/Excel, JSON, SQL), semantic chunking, retrieval recap, CLIP multimodal RAG, PageIndex vectorless RAG, CAG & semantic caching, Neo4j graph Q&A |
+| [04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) | RAG as a LangGraph graph, agentic RAG, Corrective RAG, Adaptive RAG, self-reflection, iterative retrieval, CoT/query planning, multi-source answer synthesis, persistent memory, multi-agent RAG, guardrails, LLM gateway, LangSmith tracing & evaluation |
+| [IMPORTANT-QUESTIONS.md §18](IMPORTANT-QUESTIONS.md#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered) | 29 answered RAG bootcamp questions (R1–R29) |
+| [IMPORTANT-QUESTIONS.md §19](IMPORTANT-QUESTIONS.md#19-rag-bootcamp-spot-the-bug-scenarios) | 14 RAG Spot-the-Bug scenarios (S39–S52) |
