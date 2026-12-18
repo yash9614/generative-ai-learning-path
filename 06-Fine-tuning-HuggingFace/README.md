@@ -12,5 +12,12 @@ Optional but powerful section.
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → Hugging Face](../IMPORTANT-QUESTIONS.md#7-hugging-face--fine-tuning)
 
+## New: Open Models & Fine-Tuning Guides
+Adapted from the `generative-ai-mastery/Materials` reference (HF + LangChain, Falcon, Llama 2, llama.cpp, QLoRA, fine-tuned classification):
+- **[OPEN-MODELS-LOCAL-AND-QUANTIZED.md](OPEN-MODELS-LOCAL-AND-QUANTIZED.md)** — hosted HF inference vs local pipelines vs llama.cpp, generation parameters, quantization (GGML/GGUF, 8-bit/4-bit), chat templates, open-source RAG with local embeddings and LLMs
+- **[FINE-TUNING-QLORA-AND-CLASSIFICATION.md](FINE-TUNING-QLORA-AND-CLASSIFICATION.md)** — PEFT, LoRA vs QLoRA, the QLoRA training recipe with `SFTTrainer`, merging adapters, fine-tuned classification with separators and logprobs
+
+**Important questions:** [IMPORTANT-QUESTIONS.md → Open models & fine-tuning](../IMPORTANT-QUESTIONS.md#12-open-models-quantization--fine-tuning)
+
 ## Recommendation
 Master RAG and agents first. Fine-tuning is useful when you need a model that consistently follows a specific style or domain format that prompting + RAG cannot achieve.

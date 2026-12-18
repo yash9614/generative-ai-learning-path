@@ -34,6 +34,7 @@
 | [campusx-official/chatbot-in-langgraph](https://github.com/campusx-official/chatbot-in-langgraph) | End-to-end chatbot project | Real chatbot with LangGraph features | Pair with Stage 04 tool-calling agent |
 | [Yash-Kavaiya/CampusX-courses](https://github.com/Yash-Kavaiya/CampusX-courses) | Curated CampusX course collection | GenAI with LangChain, RAG, LlamaIndex, Vision GenAI, etc. | Supplemental project ideas and structured courses |
 | This repo | Structured stages + must-do projects | Clear progression + production RAG guide | Work stages in order |
+| [yash9614/Nrish_Karik_SataDience → generative-ai-mastery/Materials](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/generative-ai-mastery/Materials) | Notebooks + small app projects | OpenAI API demos, LangChain basics & memory, vector DB demos, LlamaIndex, RAG apps, DataFrame agents, Chainlit/Telegram apps, open LLMs, QLoRA fine-tuning | Adapted into stage notes — see the second mapping table below |
 | [yash9614/Nrish_Karik_SataDience → full-stack-ai-with-python](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/full-stack-ai-with-python) | Code-first Python scripts | Tokenization, prompt patterns, Qdrant RAG, queued RAG, LangGraph + MongoDB checkpoints, mem0 memory, CoT tool agent, voice agent, Ollama + FastAPI, HF pipelines | Adapted into stage notes — see the table below |
 
 ### Related (Your Ecosystem)
@@ -59,6 +60,21 @@
 | `voice_agent`, `ollama_fastapi`, `todo_app` | Voice agents, local LLM serving | [05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md) |
 | `hf_basic` | Hugging Face multimodal pipeline | [06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) |
 | — | Interview & practice questions for all of the above | [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md) |
+
+---
+
+## 🧱 Generative AI Mastery → This Repo Mapping
+
+| Reference material | Concept | In-repo notes |
+|--------------------|---------|---------------|
+| `OpenAI/` demos | API parameters, function calling, Whisper, image generation | [01-Foundations/OPENAI-API-PARAMETERS-AND-MULTIMODAL.md](01-Foundations/OPENAI-API-PARAMETERS-AND-MULTIMODAL.md) |
+| LangChain notebooks | Prompts, chains, sequential chains, memory types | [02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md](02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md) |
+| Vector DB demos, website chatbot, RAG demos, LlamaIndex | Vector stores, RAG chains, LlamaIndex, Streamlit | [03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md) |
+| `Multi_dataframe_Agents` | Pandas DataFrame agents | [04-Agents-and-LangGraph/DATAFRAME-AGENTS.md](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) |
+| Interview Question Creator, Chainlit, Telegram bot | App projects, UI choices | [05-Advanced-Projects/GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md) |
+| Falcon, Llama 2, llama.cpp | Open & quantized models | [06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) |
+| Llama2 fine-tuning, fine-tuned classification | QLoRA, classification fine-tuning | [06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) |
+| — | Interview & practice questions | [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md) (sections 9–12) |
 
 ---
 

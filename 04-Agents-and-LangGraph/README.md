@@ -25,6 +25,9 @@ Adapted from the `full-stack-ai-with-python` reference (`langraph_learn`, `weath
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → Agents & LangGraph](../IMPORTANT-QUESTIONS.md#4-agents--langgraph) · [Memory](../IMPORTANT-QUESTIONS.md#5-memory-enabled-agents)
 
+## New: DataFrame Agents
+**[DATAFRAME-AGENTS.md](DATAFRAME-AGENTS.md)** — adapted from `generative-ai-mastery/Materials/Multi_dataframe_Agents.ipynb`: pandas DataFrame agents for single and multiple DataFrames, `verbose` debugging, the `allow_dangerous_code=True` security warning, and DataFrame agents vs text-to-SQL.
+
 ## Complementary Resources
 
 - Progressive notebooks: [sourangshupal/langraph-tutorials](https://github.com/sourangshupal/langraph-tutorials)

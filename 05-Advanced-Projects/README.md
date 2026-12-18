@@ -19,6 +19,16 @@ Pick at least one and extend it.
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → Voice & Serving](../IMPORTANT-QUESTIONS.md#6-voice-agents--full-stack-serving)
 
+## New: GenAI App Projects
+**[GENAI-APP-PROJECTS.md](GENAI-APP-PROJECTS.md)** — adapted from the `generative-ai-mastery/Materials` reference (`Interview Question Creator`, `LLM-Apps-with-Chainlit-main`, `OpenAI/Telegram-chatbot`):
+- Interview Question Creator: PDF → questions (refine chain) → answers (RetrievalQA over FAISS) → CSV, served with FastAPI
+- Chainlit OrderBot: task-oriented system prompt and conversation flow
+- Telegram chatbot with aiogram
+- Choosing a UI: Streamlit, Chainlit, FastAPI, Flask, chat platforms
+- Gotchas: shared global history across users, unsafe upload filenames
+
+**Important questions:** [IMPORTANT-QUESTIONS.md → GenAI app projects](../IMPORTANT-QUESTIONS.md#11-genai-app-projects--deployment-patterns)
+
 ## Tips
 - Start from the working examples in the original materials.
 - Add error handling, better prompts, or a simple UI.

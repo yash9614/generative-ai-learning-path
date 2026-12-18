@@ -98,6 +98,10 @@ These give the highest learning ROI. Complete them in order.
 - Vector DBs (Qdrant) and async/queued RAG with FastAPI + RQ
 - Long-term memory agents (mem0)
 - Voice agents (STT → LLM → TTS) and local LLM serving (Ollama + FastAPI)
+- LangChain chains, sequential chains, and memory types
+- Vector store choices (FAISS, Chroma, Pinecone, Weaviate, Qdrant) and LlamaIndex
+- Open models: local inference, quantization (GGUF), chat templates
+- Fine-tuning with LoRA / QLoRA
 
 ---
 
@@ -117,6 +121,23 @@ Practical, code-first materials adapted from [Nrish_Karik_SataDience/full-stack-
 | `hf_basic` | Hugging Face multimodal pipeline | [06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) |
 
 All examples use environment variables for keys — no secrets were copied from the reference.
+
+---
+
+## Generative AI Mastery — Reference Materials
+
+Additional materials adapted from [Nrish_Karik_SataDience/generative-ai-mastery/Materials](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/generative-ai-mastery/Materials):
+
+| Reference material | Topic | Where it lives here |
+|--------------------|-------|---------------------|
+| `OpenAI/` demos (chat completions, function calling, Whisper translation, DALL·E) | API parameters, tool calling, audio, image generation | [01-Foundations/OPENAI-API-PARAMETERS-AND-MULTIMODAL.md](01-Foundations/OPENAI-API-PARAMETERS-AND-MULTIMODAL.md) |
+| `LangChain_Complete_Notebook`, `LangChain_with_Hugging_Face` | Prompts, chains, sequential chains, agents, memory types | [02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md](02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md) |
+| Chroma / Pinecone / Weaviate demos, website chatbot, `RAG-Demo`, `RAG-gemini`, LlamaIndex notebooks, financial stock analysis | Vector stores, RAG chains, LlamaIndex, Streamlit apps | [03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md) |
+| `Multi_dataframe_Agents` | Pandas DataFrame agents | [04-Agents-and-LangGraph/DATAFRAME-AGENTS.md](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) |
+| `Interview Question Creator`, `LLM-Apps-with-Chainlit-main`, Telegram chatbot | End-to-end app projects and UI options | [05-Advanced-Projects/GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md) |
+| Falcon / Llama 2 / llama.cpp notebooks, `Mistral_with_llamaindex` | Running open and quantized models locally | [06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) |
+| `Llama2 fine-tuning/`, `OpenAI/Fine_tuned_classification` | QLoRA fine-tuning, fine-tuned classification | [06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) |
+| All of the above | Interview & practice questions (sections 9–12) | [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md) |
 
 ---
 

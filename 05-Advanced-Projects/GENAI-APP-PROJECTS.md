@@ -1,0 +1,189 @@
+# GenAI App Projects: Interview Question Creator, Chainlit OrderBot, Telegram Bot & UI Options
+
+> Source inspiration: `generative-ai-mastery/Materials/Interview Question Creator/`, `LLM-Apps-with-Chainlit-main/`, `OpenAI/Telegram-chatbot/`, `RAG-Demo/app.py` from [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/generative-ai-mastery/Materials).
+
+---
+
+## 1. Interview Question Creator (PDF → Questions → Answers → CSV)
+
+An end-to-end project that turns a study PDF into a downloadable set of interview questions **and** answers.
+
+### Architecture
+
+```
+Upload PDF (FastAPI /upload → static/docs)
+   │
+   ▼  /analyze
+PyPDFLoader → full text
+   ├─► TokenTextSplitter (large chunks: 10000 tokens, overlap 200)  → question generation
+   └─► TokenTextSplitter (small chunks: 1000 tokens, overlap 100)   → answer retrieval (FAISS)
+   │
+   ▼
+Question generation: summarize chain, chain_type="refine"
+   PROMPT_QUESTIONS (first chunk) → REFINE_PROMPT_QUESTIONS (each next chunk refines/adds questions)
+   │
+   ▼
+Split questions into a list, keep lines ending with '?' or '.'
+   │
+   ▼
+For each question: RetrievalQA over FAISS (small chunks) → answer
+   │
+   ▼
+Write Question,Answer rows to static/output/QA.csv → return path for download
+```
+
+### Key code ideas
+
+```python
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import TokenTextSplitter
+from langchain_core.documents import Document
+
+def file_processing(file_path):
+    data = PyPDFLoader(file_path).load()
+    text = "".join(page.page_content for page in data)
+
+    # Large chunks: fewer LLM calls for generating questions
+    big = TokenTextSplitter(chunk_size=10000, chunk_overlap=200).split_text(text)
+    docs_for_questions = [Document(page_content=t) for t in big]
+
+    # Small chunks: precise retrieval when answering
+    docs_for_answers = TokenTextSplitter(chunk_size=1000, chunk_overlap=100).split_documents(docs_for_questions)
+    return docs_for_questions, docs_for_answers
+```
+
+```python
+from langchain.chains.summarize import load_summarize_chain
+from langchain_core.prompts import PromptTemplate
+
+PROMPT_QUESTIONS = PromptTemplate(template=prompt_template, input_variables=["text"])
+REFINE_PROMPT_QUESTIONS = PromptTemplate(template=refine_template,
+                                         input_variables=["existing_answer", "text"])
+
+ques_gen_chain = load_summarize_chain(
+    llm=llm_ques_gen, chain_type="refine",
+    question_prompt=PROMPT_QUESTIONS, refine_prompt=REFINE_PROMPT_QUESTIONS,
+)
+questions = ques_gen_chain.invoke(docs_for_questions)["output_text"]
+```
+
+Prompt design (from `src/prompt.py`):
+- **Initial prompt:** "You are an expert at creating questions based on coding materials... Create questions that will prepare the coders or programmers for their tests. Make sure not to lose any important information." + the text.
+- **Refine prompt:** gives the existing questions plus the next chunk: "refine the existing questions or add new ones (only if necessary)... If the context is not helpful, provide the original questions."
+
+### Why two chunk sizes?
+- **Question generation** benefits from large context (fewer calls, broader coverage).
+- **Answering** benefits from small chunks (focused retrieval, less noise).
+
+### Why `TokenTextSplitter`?
+It splits by **tokens** (using a tokenizer for the given model) rather than characters, which matches LLM context limits more accurately.
+
+### The refine chain type
+Processes documents sequentially: generate from the first chunk, then for each next chunk ask the model to refine the running result. Good for long documents; cost grows with the number of chunks (one call per chunk, sequential — cannot be parallelized like map-reduce).
+
+### FastAPI pieces
+- `POST /upload`: saves the uploaded PDF with `aiofiles`, returns the saved path.
+- `POST /analyze`: runs the pipeline, writes `QA.csv` with `csv.writer`, returns the output file path.
+- Jinja2 templates + static files serve the UI.
+
+### Gotchas & improvements
+- **Security:** the reference saves uploads using the client-provided `filename` — sanitize it (path traversal risk) and validate type/size.
+- Splitting questions by `\n` and keeping lines ending in `?` or `.` is fragile; ask for JSON/structured output instead.
+- Long PDFs → many sequential refine calls → slow and costly; consider map-reduce question generation or a queue (see [queued RAG](../03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md)).
+- Filter duplicate/near-duplicate questions.
+- Generated answers are only as good as retrieval — evaluate them.
+
+---
+
+## 2. Chainlit OrderBot (conversational UI)
+
+Chainlit builds chat UIs for LLM apps with little code ("like Streamlit for LLM apps").
+
+```python
+# app.py
+import chainlit as cl
+from src.llm import ask_order, messages
+
+@cl.on_message
+async def main(message: cl.Message):
+    messages.append({"role": "user", "content": message.content})
+    response = ask_order(messages)
+    messages.append({"role": "assistant", "content": response})
+    await cl.Message(content=response).send()
+```
+
+```python
+# src/llm.py
+from openai import OpenAI
+from src.prompt import system_instruction
+
+client = OpenAI()
+messages = [{"role": "system", "content": system_instruction}]
+
+def ask_order(messages, model="gpt-4o-mini", temperature=0):
+    response = client.chat.completions.create(model=model, messages=messages, temperature=temperature)
+    return response.choices[0].message.content
+```
+
+Run with `chainlit run app.py`.
+
+**Prompt design — task-oriented bot:** the system prompt defines the bot's role ("Zomato OrderBot"), the **conversation flow** (greet → collect order → pickup or delivery → summarize → confirm → address if delivery → payment), style (short, friendly), and the **menu with prices** as context. It even instructs: "Think and check your calculation before asking for the final payment!" — a prompt-level guard for arithmetic, which should still be verified in code for real orders.
+
+**Gotchas**
+- The reference keeps `messages` as a **module-level global list**, shared by all users/sessions → conversations leak between users. Store history per session (e.g. `cl.user_session.set("messages", ...)`).
+- `temperature=0` suits order-taking (consistent, factual).
+
+---
+
+## 3. Telegram Chatbot
+
+The reference uses `aiogram` with command handlers and polling.
+
+```
+/start → welcome message
+/help  → list commands
+/clear → reset conversation context
+any text → send to chat model → reply
+```
+
+```python
+# Conceptual flow (modern aiogram 3.x uses Router + Dispatcher.start_polling)
+history_by_chat = {}   # per chat_id history
+
+async def chatgpt(message):
+    history = history_by_chat.setdefault(message.chat.id, [])
+    history.append({"role": "user", "content": message.text})
+    response = client.chat.completions.create(model="gpt-4o-mini", messages=history)
+    reply = response.choices[0].message.content
+    history.append({"role": "assistant", "content": reply})
+    await bot.send_message(chat_id=message.chat.id, text=reply)
+```
+
+**Gotchas in the reference**
+- It stores only the **last assistant reply** in a single global `Reference` object and sends it back as an `assistant` message. That gives only one turn of context and **shares it across all users**.
+- Keep full (or trimmed) history **per `chat_id`**, and make `/clear` reset only that chat.
+- Bot tokens belong in `.env`.
+
+---
+
+## 4. Choosing a UI for LLM Apps
+
+| Option | Best for | Notes |
+|--------|----------|-------|
+| **Streamlit** | Quick data/RAG demos | Script reruns on each interaction → cache with `st.cache_resource` |
+| **Chainlit** | Chat-first LLM apps | Message hooks, sessions, streaming, file upload support |
+| **FastAPI + HTML/JS** | Production APIs and custom frontends | Full control; pair with queues for long jobs |
+| **Flask** | Simple web apps (reference audio/DALL·E demos) | Minimal |
+| **Telegram / chat platforms** | Reaching users where they are | Per-chat state management needed |
+
+---
+
+## Practice
+1. Build the Interview Question Creator pipeline in a notebook, then wrap it in FastAPI.
+2. Build the Chainlit OrderBot with **per-session** history.
+3. Build a Telegram bot that keeps per-chat history and supports `/clear`.
+
+## Important Questions
+See [IMPORTANT-QUESTIONS.md → GenAI app projects](../IMPORTANT-QUESTIONS.md#11-genai-app-projects--deployment-patterns).
+
+**Back to:** [05-Advanced-Projects](README.md)

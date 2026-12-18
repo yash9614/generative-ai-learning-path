@@ -28,6 +28,16 @@ See also the class mapping in the companion agentic path: [SUNNYSAVITA-FULLSTACK
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → Foundations](../IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal)
 
+## New: OpenAI API Parameters & Multimodal APIs
+**[OPENAI-API-PARAMETERS-AND-MULTIMODAL.md](OPENAI-API-PARAMETERS-AND-MULTIMODAL.md)** — adapted from the `generative-ai-mastery/Materials/OpenAI` reference:
+- Chat completions vs legacy completions, multi-turn message lists
+- Generation parameters: `temperature`, `top_p`, `max_tokens`, `n`, `logprobs`, `finish_reason`
+- One model for many NLP tasks via prompting (sentiment, translation, language detection, code)
+- Function calling: legacy `functions` vs modern `tools` (and why not to use `eval`)
+- Whisper audio translation/transcription, and image generation
+
+**Important questions:** [IMPORTANT-QUESTIONS.md → Foundations](../IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal)
+
 ## What to do
 Review the classical NLP notebooks and PDFs from the original materials if you need a refresher.  
 Focus on understanding **what embeddings are** and why vector similarity works — this is the foundation of RAG.  

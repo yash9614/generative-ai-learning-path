@@ -134,6 +134,55 @@ These hands-on builds come from [full-stack-ai-with-python](https://github.com/y
 
 ---
 
+## Generative AI Mastery Practice Projects (from the second reference)
+
+These builds come from [generative-ai-mastery/Materials](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/generative-ai-mastery/Materials).
+
+### 13. Custom Chatbot for Any Website
+**Guide:** [03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md)
+
+**What you learn:** Loading web pages with `UnstructuredURLLoader`, chunking, FAISS index, retrieval chains that return sources.
+
+**Challenge:** Clean navigation/footer noise from pages and show source URLs with every answer.
+
+---
+
+### 14. Interview Question Creator (PDF → Q&A CSV)
+**Guide:** [05-Advanced-Projects/GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md)
+
+**What you learn:** Two chunk sizes for two jobs, refine-chain question generation, RetrievalQA answering, FastAPI upload/analyze endpoints, CSV export.
+
+**Challenge:** Return structured JSON questions instead of splitting lines, and sanitize uploaded filenames.
+
+---
+
+### 15. Chainlit OrderBot
+**Guide:** [05-Advanced-Projects/GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md)
+
+**What you learn:** Chat UI with Chainlit, task-oriented system prompts, conversation history.
+
+**Challenge:** Keep history per session instead of a global list, and verify order totals in code.
+
+---
+
+### 16. Financial News Analysis with LlamaIndex
+**Guide:** [03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md)
+
+**What you learn:** Offline indexing and persistence with LlamaIndex, query engines, Streamlit report generation.
+
+**Challenge:** Add a third report type and show which articles supported the report.
+
+---
+
+### 17. QLoRA Fine-Tuning of an Open Chat Model
+**Guide:** [06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md)
+
+**What you learn:** 4-bit quantization, LoRA configuration, `SFTTrainer`, chat templates, merging adapters, evaluation before/after.
+
+**Challenge:** Train with two different LoRA ranks and compare results.
+
+---
+
 ### Tips for Success
 - Run every notebook end-to-end.
 - Modify something (change the model, add a tool, change the prompt).
