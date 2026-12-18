@@ -247,3 +247,49 @@ Needs consistent format/style/behaviour at scale? ── yes ─► Fine-tuning 
 | Role-based collaboration | CrewAI crews/flows |
 
 Guides: [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md)
+
+## 12. RAG Bootcamp Decision Tables
+
+### Choosing a RAG architecture
+
+| Situation | Pattern |
+|-----------|---------|
+| Simple, predictable Q&A | Two-node retrieve → generate graph or LCEL chain |
+| Model should choose sources or tools | Agentic RAG with retriever tools |
+| Index may lack the answer | Corrective RAG with grading + web search fallback |
+| Mix of general and private questions; answer quality must be checked | Adaptive RAG (router + graders) |
+| Answers often incomplete | Self-reflection or iterative retrieval with query refinement |
+| Complex multi-part questions | CoT / query-planning decomposition |
+| Information spread across sources | Multi-source answer synthesis |
+| Follow-up questions | RAG with checkpointed memory per `thread_id` |
+| Separable specialist tasks | Multi-agent RAG (network, supervisor, hierarchical) |
+
+### Alternatives to standard vector RAG
+
+| Approach | Best for | Watch out for |
+|----------|----------|---------------|
+| Vector RAG | Large, changing corpora | Similarity ≠ relevance |
+| PageIndex (vectorless) | Long structured documents | LLM call per retrieval |
+| CAG | Small, stable knowledge that fits in context | Context size, stale preloaded data |
+| Semantic cache | Repeated or similar questions | Threshold tuning, staleness, privacy |
+| Graph DB Q&A (Neo4j) | Relationship and aggregation questions | Cypher generation accuracy, schema quality |
+| Multimodal RAG (CLIP) | PDFs with images, charts | 77-token CLIP text limit |
+
+### Chunking choice
+
+| Chunking | Use when |
+|----------|----------|
+| Recursive character | Good default |
+| Semantic (threshold) | Topic boundaries matter; can afford sentence embeddings |
+| Structure-aware (headers, code, JSON) | Documents have clear structure |
+
+### LangSmith evaluators
+
+| Evaluator | Needs reference answer | Detects |
+|-----------|------------------------|---------|
+| Correctness | Yes | Wrong answers |
+| Relevance | No | Off-topic answers |
+| Groundedness | No | Hallucinations vs context |
+| Retrieval relevance | No | Poor retrieval |
+
+Guides: [RAG Bootcamp Ingestion & Alternatives](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) · [LangGraph RAG & LangSmith](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md)

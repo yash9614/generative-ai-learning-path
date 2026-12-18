@@ -178,3 +178,16 @@ Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshu
 | sourangshupal `06_AI_Agents_with_LangChain`; Telusko `LangChain Tools and Agents`, `Tool Calling (Part-2)`, `Agent Middleware` (06-09, 12-09-2026), CrewAI sessions | [LangChain Agents, Middleware & Deep Agents](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) |
 | agentic-ai-learning-path LangChain guides (core building blocks, runnables/loaders/retrievers, tools/`create_agent`/middleware, ReAct → Deep Agents, CrewAI) | Rewritten and merged into the three guides above |
 | Interview questions | [IMPORTANT-QUESTIONS.md §16](IMPORTANT-QUESTIONS.md#16-langchain-10-runnables-retrieval--agents-cross-repo) and [§17](IMPORTANT-QUESTIONS.md#17-langchain-spot-the-bug-scenarios-cross-repo) |
+
+## 🧱 RAG Bootcamp → This Repo Mapping
+
+Source: [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https://github.com/yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith) (RAG bootcamp course dump).
+
+| Bootcamp material | Goes to |
+|-------------------|---------|
+| `0-DataIngestParsing/` (text, PDF, Word, CSV/Excel, JSON, SQL), `1-semantichunking.ipynb`, vector store notebooks (in-memory, FAISS, Chroma, Pinecone, AstraDB) | [RAG Bootcamp Ingestion & Alternatives §1–3](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) |
+| `1-multimodalopenai.ipynb`, `PageIndex_Vectorless_RAG_CrashCourse (1).ipynb`, `cache_augment_generation.ipynb`, `graphdb/` | [RAG Bootcamp Ingestion & Alternatives §4–7](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) |
+| `1-agenticrag`, `2-CorrectiveRAG`, `4-AdaptiveRAG`, `4-Selfreflection`, `6-Iterativeretrieval`, `3-COTRag`, `5-QueryPlanningdecomposition`, `7-answersynthesis`, `ragmemory`, `8-multiagent`, `endtoendproject/` | [LangGraph RAG Architectures §1–9](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) |
+| `langchain_guardrails_crash_course.ipynb`, `llm_gateway_tutorial.ipynb`, `1-rag_evaluation.ipynb`, `3-Debugging/` | [LangGraph RAG Architectures §10–12](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) |
+| Dense/sparse hybrid, MMR, reranking, query expansion/decomposition, HyDE, `langchain_updated/` (models, tools, messages, structured output, middleware), LangGraph basics | Already covered in [LangChain Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md), [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md), [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) and [LangGraph Workflows](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) |
+| Interview questions | [IMPORTANT-QUESTIONS.md §18](IMPORTANT-QUESTIONS.md#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered) and [§19](IMPORTANT-QUESTIONS.md#19-rag-bootcamp-spot-the-bug-scenarios) |
