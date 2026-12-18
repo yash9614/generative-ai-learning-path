@@ -44,6 +44,9 @@ Naive RAG breaks under real data and users. Production systems add:
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → Vector stores & RAG apps](../IMPORTANT-QUESTIONS.md#10-vector-stores-llamaindex--rag-apps)
 
+## Deep Dive (Iteration 2): Vector DB Operations & LlamaIndex Internals
+**[VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md](VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md)** — lessons from the reference outputs (embedding dimension 1536, Chroma persistence files, irrelevant top-k sources, LlamaIndex `source_nodes`), similarity scores and thresholds, MMR, metadata filtering, Pinecone dimensions/namespaces, Weaviate collections and destructive-call risks, Chroma duplicate indexing, FAISS loading safety, LlamaIndex Documents → Nodes → Index, `Settings`, query engine vs chat engine, and response modes.
+
 ## External Resources
 - **Query transformations**: [d-hackmt/query-transformations](https://github.com/d-hackmt/query-transformations)
 - **RAGAS evaluation**: [divesh-sse/RAGAS](https://github.com/divesh-sse/RAGAS)

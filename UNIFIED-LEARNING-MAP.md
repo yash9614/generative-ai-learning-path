@@ -75,6 +75,10 @@
 | Falcon, Llama 2, llama.cpp | Open & quantized models | [06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) |
 | Llama2 fine-tuning, fine-tuned classification | QLoRA, classification fine-tuning | [06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) |
 | — | Interview & practice questions | [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md) (sections 9–12) |
+| Second pass: vector DB demos, LlamaIndex notebooks | Scores/thresholds, filtering, namespaces, query vs chat engine, response modes | [03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) |
+| Second pass: fine-tuning & app projects | LoRA details, classification logprobs, safe uploads, per-session state | Deep-dive sections in [FINE-TUNING-QLORA-AND-CLASSIFICATION.md](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) and [GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md) |
+| All references | Decision matrices & production checklist | [CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md) |
+| All references | Debugging scenarios | [IMPORTANT-QUESTIONS.md §13](IMPORTANT-QUESTIONS.md#13-spot-the-bug--production-debugging-scenarios) |
 
 ---
 
@@ -143,6 +147,7 @@ uv run jupyter lab
 
 - [MUST-DO-PROJECTS.md](MUST-DO-PROJECTS.md)
 - [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)
+- [CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md)
 - [sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0)
 - [sunnysavita10/Generative-AI-Indepth-Basic-to-Advance](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance)
 - [campusx-official/langgraph-tutorials](https://github.com/campusx-official/langgraph-tutorials)

@@ -161,3 +161,71 @@ Steps:
 See [IMPORTANT-QUESTIONS.md → Open models & fine-tuning](../IMPORTANT-QUESTIONS.md#12-open-models-quantization--fine-tuning).
 
 **Back to:** [06-Fine-tuning-HuggingFace](README.md)
+
+---
+
+## 5. Deep Dive: LoRA Configuration, Memory & Merging (Iteration 2)
+
+### 5.1 Where LoRA adapters go: `target_modules`
+`LoraConfig` accepts `target_modules` — the layers that receive trainable low-rank adapters. The reference leaves it unset (defaults depend on model type and PEFT version). Common choices for Llama-style models:
+
+```python
+peft_config = LoraConfig(
+    r=64,
+    lora_alpha=16,
+    lora_dropout=0.1,
+    bias="none",
+    task_type="CAUSAL_LM",
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],   # attention projections
+    # or add MLP projections: "gate_proj", "up_proj", "down_proj" (more capacity, more parameters)
+)
+model.print_trainable_parameters()   # after wrapping with get_peft_model: prints trainable vs total params
+```
+
+Rule of thumb: targeting more modules and a higher rank increases capacity **and** trainable parameters/memory. Start small and evaluate.
+
+### 5.2 `model.config.use_cache = False` and gradient checkpointing
+The KV cache speeds up generation but conflicts with gradient checkpointing during training and wastes memory — disable it for training, re-enable for inference.
+
+### 5.3 Tokenizer padding
+The reference sets `tokenizer.pad_token = tokenizer.eos_token` and `padding_side = "right"` because Llama tokenizers have no pad token by default. Wrong padding can hurt training or cause warnings.
+
+### 5.4 Why merge from an FP16 base?
+The trained model holds the base weights in **4-bit** plus LoRA adapters. Merging into quantized weights loses precision, so the reference reloads the base model in **FP16** and merges the adapters into it before pushing to the Hub.
+
+### 5.5 Inference gotchas
+- Use the **same chat template** as training (`<s>[INST] ... [/INST]` for Llama 2 chat).
+- If you saved only adapters, load base + `PeftModel.from_pretrained(base, adapter_dir)`; loading the adapter directory as if it were a full model fails or gives wrong results.
+- The reference test notebook uses `do_sample=True, top_k=10`; set a seed for reproducible comparisons.
+- Free VRAM after training (`del model; gc.collect()`; in notebooks also `torch.cuda.empty_cache()`).
+
+### 5.6 Evaluating fine-tunes
+- Hold out a validation set; track training/validation loss (TensorBoard in the reference).
+- Compare **base vs fine-tuned** on the same held-out prompts.
+- Check for overfitting (training loss keeps dropping while validation loss rises) and for regressions on general tasks.
+- For classification, report accuracy (and per-class metrics if classes are imbalanced).
+
+---
+
+## 6. Deep Dive: Fine-Tuned Classification Details (Iteration 2)
+
+From the reference outputs:
+- The dataset has **1,197** examples split roughly evenly between baseball and hockey.
+- Data is stored as **JSONL** with `prompt` and `completion` columns.
+- The preparation step recommends a **separator** between prompt and completion and a **leading space** in completions (many tokens include a leading space).
+- Classification metrics were computed on a validation split (`--compute_classification_metrics --classification_positive_class " baseball"`).
+- At inference, `logprobs=2` returned e.g. `{" baseball": -7.63, " hockey": -0.0006}` — the hockey label is far more probable, matching the prediction.
+- One run failed with `No fine-tune job ... (HTTP status code: 404)` when querying results for the wrong job ID — always use the job ID returned by the create call.
+
+```python
+import math
+logprobs = {" baseball": -7.6311407, " hockey": -0.0006307676}
+probs = {k: math.exp(v) for k, v in logprobs.items()}
+print(probs)   # probabilities from log-probabilities
+```
+
+Modern chat fine-tuning uses JSONL where each line is a conversation:
+
+```jsonl
+{"messages": [{"role": "system", "content": "Classify the sport as baseball or hockey."}, {"role": "user", "content": "...text..."}, {"role": "assistant", "content": "hockey"}]}
+```

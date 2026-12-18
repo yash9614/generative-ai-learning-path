@@ -183,6 +183,35 @@ These builds come from [generative-ai-mastery/Materials](https://github.com/yash
 
 ---
 
+## Iteration 2 Practice: Debugging & Design Drills
+
+### 18. Spot-the-Bug Drill
+**Guide:** [IMPORTANT-QUESTIONS.md §13](IMPORTANT-QUESTIONS.md#13-spot-the-bug--production-debugging-scenarios)
+
+**What you learn:** Recognising real failure modes — async RQ jobs, unchecked job status, shared global chat history, unsafe upload filenames, duplicate indexing, embedding mismatches, unapplied LoRA adapters.
+
+**Challenge:** Reproduce three scenarios locally, fix them, and write down root cause → fix.
+
+---
+
+### 19. Retrieval Quality Tuning
+**Guide:** [03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md)
+
+**What you learn:** Similarity scores, score thresholds, MMR, metadata filters, and inspecting LlamaIndex `source_nodes`.
+
+**Challenge:** For 10 queries, compare plain top-k vs threshold vs MMR and record which returns fewer irrelevant chunks.
+
+---
+
+### 20. Architecture Decision Write-up
+**Guide:** [CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md)
+
+**What you learn:** Justifying choices of prompting/RAG/fine-tuning, vector store, memory strategy, serving option, and API pattern.
+
+**Challenge:** Write a one-page design for a multi-user document assistant covering each decision and the pitfalls checklist.
+
+---
+
 ### Tips for Success
 - Run every notebook end-to-end.
 - Modify something (change the model, add a tool, change the prompt).

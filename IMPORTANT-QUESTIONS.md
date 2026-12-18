@@ -1,6 +1,6 @@
 # ❓ Important Interview & Practice Questions
 
-A master question bank for this learning path, organised by stage. Sections 1–8 cover the core path and `full-stack-ai-with-python`; sections 9–12 add topics from `generative-ai-mastery/Materials`. Each answer is written to be said out loud in an interview: a crisp core answer, then trade-offs and practical gotchas.
+A master question bank for this learning path, organised by stage. Sections 1–8 cover the core path and `full-stack-ai-with-python`; sections 9–12 add topics from `generative-ai-mastery/Materials`; sections 13–14 add debugging scenarios and deep-dive follow-ups. Each answer is written to be said out loud in an interview: a crisp core answer, then trade-offs and practical gotchas.
 
 **How to use:** after finishing each stage, answer the questions without looking, then compare. Questions marked 🧪 are hands-on practice tasks.
 
@@ -18,6 +18,8 @@ A master question bank for this learning path, organised by stage. Sections 1–
 | [10. Vector Stores, LlamaIndex & RAG Apps](#10-vector-stores-llamaindex--rag-apps) | [Vector Stores, LlamaIndex & RAG Apps](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md) |
 | [11. GenAI App Projects & Deployment Patterns](#11-genai-app-projects--deployment-patterns) | [GenAI App Projects](05-Advanced-Projects/GENAI-APP-PROJECTS.md) · [DataFrame Agents](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) |
 | [12. Open Models, Quantization & Fine-Tuning](#12-open-models-quantization--fine-tuning) | [Open Models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) · [QLoRA & Classification](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) |
+| [13. Spot the Bug & Production Debugging Scenarios](#13-spot-the-bug--production-debugging-scenarios) | Reference notebooks & apps across all stages |
+| [14. Deep-Dive Follow-ups (Iteration 2)](#14-deep-dive-follow-ups-iteration-2) | [Vector DB & LlamaIndex Deep Dive](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) |
 
 ---
 
@@ -423,6 +425,157 @@ They show the model's confidence for candidate labels, useful for thresholding a
 Prompting for quick behaviour changes; RAG for external, changing knowledge with citations; fine-tuning for consistent style/format/task behaviour when you have quality data.
 
 🧪 Fine-tune with QLoRA, then compare base vs fine-tuned outputs on the same prompts using the correct chat template.
+
+---
+
+## 13. Spot the Bug & Production Debugging Scenarios
+
+Realistic code-review and debugging scenarios inspired by actual pitfalls in the reference notebooks and apps. For each: find the root cause, then the fix.
+
+**S1. Queued RAG job returns a coroutine object instead of an answer.**  
+*Symptom:* `/job-status` returns something like `<coroutine object process_query ...>` or an error serializing it.  
+*Root cause:* The worker function is declared `async def`, but RQ calls jobs synchronously, so it gets a coroutine object that never runs.  
+*Fix:* Make the job a plain `def`, or run the coroutine inside a sync wrapper with `asyncio.run(...)`.
+
+**S2. `/job-status` crashes with `AttributeError: 'NoneType' object has no attribute 'return_value'`.**  
+*Root cause:* `queue.fetch_job(job_id)` returned `None` (unknown or expired ID), and the code calls methods on it.  
+*Fix:* Check for `None` → return 404; return `job.get_status()` along with the result; handle `failed` jobs.
+
+**S3. Users see each other's conversation context in a Chainlit or Telegram bot.**  
+*Root cause:* History is stored in a module-level global (`messages = [...]`, or a single `Reference` object), shared by all sessions.  
+*Fix:* Store history per session (`cl.user_session`) or per `chat.id`; initialize it in a per-session hook like `@cl.on_chat_start`.
+
+**S4. A bot only remembers the immediately previous reply.**  
+*Root cause:* Only the last assistant message is kept and resent, instead of the conversation history.  
+*Fix:* Keep the running list of user/assistant messages (trim or summarize when long).
+
+**S5. Uploaded file overwrites server files or writes outside the upload folder.**  
+*Root cause:* The server saves uploads using the client-provided filename, which can contain `../` or collide with existing files.  
+*Fix:* Generate a server-side name (UUID), validate extension/MIME type and size, and verify the resolved path stays inside the upload directory.
+
+**S6. Two users generate interview questions at the same time and one gets the other's results.**  
+*Root cause:* Output is always written to the same `static/output/QA.csv`.  
+*Fix:* Use unique output filenames per request/job and return that path.
+
+**S7. Answers file keeps growing with duplicate Q&A pairs after each run.**  
+*Root cause:* The experiment writes answers with append mode (`open("answers.txt", "a")`).  
+*Fix:* Use write mode (`"w"`) per run, or write to a new file per job.
+
+**S8. Interview questions pipeline is slow or times out for large PDFs.**  
+*Root cause:* The refine chain makes sequential LLM calls per chunk, and each question triggers a RetrievalQA call — all inside a synchronous HTTP request.  
+*Fix:* Run in a background worker/queue, limit question count, use structured outputs, and cache results.
+
+**S9. Some PDF pages produce empty text.**  
+*Root cause:* Scanned/image-only pages have no extractable text.  
+*Fix:* Filter empty pages; use OCR for scanned documents.
+
+**S10. RAG answers cite the wrong page or have no source.**  
+*Root cause:* Metadata was lost — e.g. concatenating all pages into one string before splitting, or using a splitter that doesn't carry metadata.  
+*Fix:* Split the loaded `Document` objects (`split_documents`) so `source`/`page` metadata is preserved, and include it in the prompt.
+
+**S11. Retrieval suddenly returns nonsense after switching embedding models.**  
+*Root cause:* The index was built with one embedding model and queried with another (different vector space, possibly different dimension).  
+*Fix:* Use the same embedding model for indexing and querying; re-index when changing models; ensure index dimension matches.
+
+**S12. Pinecone upsert fails with a dimension error.**  
+*Root cause:* Index dimension doesn't match the embedding size (e.g. 1536 for `text-embedding-ada-002`).  
+*Fix:* Create the index with the embedding model's dimension.
+
+**S13. Chroma collection keeps returning duplicate chunks.**  
+*Root cause:* Indexing was run multiple times against the same persisted collection without stable IDs.  
+*Fix:* Check collection counts, use deterministic IDs / upserts, or rebuild the collection.
+
+**S14. A Weaviate demo wipes data in a shared cluster.**  
+*Root cause:* `client.schema.delete_all()` deletes every collection.  
+*Fix:* Delete only the target collection, guard destructive calls behind environment checks.
+
+**S15. Streamlit RAG app gets slower and costs more with each question.**  
+*Root cause:* Streamlit reruns the script on each interaction, rebuilding and re-embedding the vector store every time.  
+*Fix:* Cache setup with `@st.cache_resource`, or load a persisted index.
+
+**S16. Function-calling code is a security risk and returns wrong results.**  
+*Root cause:* Arguments parsed with `eval()`, and the function result message contained the input location rather than the function's output.  
+*Fix:* Use `json.loads`; append the actual tool output; use `role: "tool"` with `tool_call_id` in the modern API.
+
+**S17. Agent executes a destructive shell command.**  
+*Root cause:* The tool registry exposes `run_command` backed by `os.system`, so the model (or injected text) can run anything.  
+*Fix:* Remove arbitrary command execution; allow-list safe operations; sandbox; require human approval.
+
+**S18. DataFrame agent produces inconsistent answers.**  
+*Root cause:* LLM-generated pandas code may misinterpret columns or modify data; results vary with sampling.  
+*Fix:* Use `temperature=0`, inspect code with `verbose=True`, describe columns, run on copies, and sandbox execution.
+
+**S19. Fine-tuned Llama model outputs look like the base model.**  
+*Root cause:* Only LoRA adapters were saved, but inference loaded the wrong weights, or the adapters weren't applied/merged; or the prompt didn't use the training chat template.  
+*Fix:* Load base + adapters (`PeftModel.from_pretrained`) or the merged model; format prompts with `[INST] ... [/INST]`; compare against base outputs.
+
+**S20. Fine-tuning runs out of GPU memory.**  
+*Root cause:* Full-precision base model, large batches/sequence lengths, or KV cache enabled.  
+*Fix:* 4-bit loading (QLoRA), gradient checkpointing with `use_cache=False`, smaller batch with gradient accumulation, paged optimizer.
+
+**S21. Fine-tune results query returns `404 No fine-tune job`.**  
+*Root cause:* Wrong or stale job ID.  
+*Fix:* Use the ID returned when the job was created; list jobs to confirm.
+
+**S22. Flask demo leaks an interactive debugger to the internet.**  
+*Root cause:* `app.run(..., debug=True)` with `host="0.0.0.0"`.  
+*Fix:* Disable debug in production; run behind a production WSGI/ASGI server.
+
+**S23. Secrets leaked in a public repo.**  
+*Root cause:* Hardcoded API keys (seen in reference notebooks, including fallback defaults).  
+*Fix:* Load from environment variables, add `.env` to `.gitignore`, scan commits, rotate exposed keys.
+
+**S24. Agent loop never finishes.**  
+*Root cause:* The model keeps emitting PLAN/TOOL steps and the loop has no limit.  
+*Fix:* Add `MAX_STEPS`, timeouts, and detection of repeated tool calls.
+
+🧪 Pick three scenarios, reproduce them in a small script, and write the fix.
+
+---
+
+## 14. Deep-Dive Follow-ups (Iteration 2)
+
+**Q1. What do similarity scores mean, and can you compare them across vector stores?**  
+They express closeness between query and chunk vectors, but the scale depends on the metric (cosine similarity, dot product, L2 distance) and store implementation. For distances lower is better; for similarities higher is better. Don't compare raw scores across different stores/metrics without checking.
+
+**Q2. Why might top-k retrieval include irrelevant chunks?**  
+Top-k always returns k results, even if nothing is truly relevant. Use score thresholds, better retrieval (hybrid + reranking), and prompts that allow "I don't know".
+
+**Q3. What are Pinecone namespaces used for?**  
+Partitioning vectors within an index (e.g. per tenant/environment) so queries and deletes can target one partition.
+
+**Q4. Query engine vs chat engine in LlamaIndex?**  
+A query engine answers single questions over the index; a chat engine maintains conversation history and typically rewrites follow-up questions into standalone queries using context.
+
+**Q5. What are LlamaIndex response modes?**  
+Strategies for turning retrieved nodes into an answer: `compact`, `refine`, `tree_summarize`, `simple_summarize`, `no_text`. They trade LLM calls, latency and completeness.
+
+**Q6. What is in `response.source_nodes`?**  
+The retrieved nodes with similarity scores and metadata — useful for citations, debugging retrieval, and evaluation.
+
+**Q7. What does LoRA `target_modules` control?**  
+Which layers get trainable adapters (e.g. attention projections `q_proj`, `v_proj`, optionally MLP projections). More modules → more capacity and trainable parameters.
+
+**Q8. Why set `use_cache=False` during fine-tuning?**  
+The generation KV cache conflicts with gradient checkpointing and wastes memory during training.
+
+**Q9. Why merge LoRA adapters into an FP16 copy of the base model?**  
+Merging into 4-bit quantized weights would lose precision; reloading the base in FP16 and merging gives a clean standalone model.
+
+**Q10. How do you convert logprobs to probabilities?**  
+Exponentiate: `p = exp(logprob)`. Compare candidate label probabilities to judge confidence.
+
+**Q11. How do you keep state per session in Chainlit?**  
+Initialize it in `@cl.on_chat_start` and read/write with `cl.user_session.get/set`.
+
+**Q12. Polling vs webhooks for Telegram bots?**  
+Long polling repeatedly asks Telegram for updates (simple, good for dev). Webhooks have Telegram push updates to your HTTPS endpoint (efficient for production).
+
+**Q13. Why prefer `UploadFile` over raw `bytes` for uploads?**  
+`UploadFile` streams to a spooled temporary file, avoiding loading large files entirely into memory, and exposes filename/content type.
+
+**Q14. Why can joining PDF pages into one string hurt RAG?**  
+It discards per-page metadata, so answers can't cite pages accurately.
 
 ---
 

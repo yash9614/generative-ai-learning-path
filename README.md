@@ -20,6 +20,12 @@ This repository rearranges high-value course materials into a clear learning jou
 
 ---
 
+## 🧭 Cheat Sheet & Decision Matrices
+
+**[CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md)** — prompting vs RAG vs fine-tuning, vector store selection, chunking/retrieval settings, memory strategies, model serving & quantization, agent patterns, sync/async/queue/streaming, UI choices, generation parameters, and a production pitfalls checklist.
+
+---
+
 ## How to Use This Repo
 
 1. Follow the numbered folders in order.
@@ -28,7 +34,8 @@ This repository rearranges high-value course materials into a clear learning jou
 4. Use environment variables (`.env`) for all API keys — never hardcode them.
 5. Complete the **Must-Do Projects** listed at the bottom and in `MUST-DO-PROJECTS.md`.
 6. Use the [Unified Learning Map](UNIFIED-LEARNING-MAP.md) as your external navigation compass.
-7. Revise with **[IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)** — interview & practice questions with answers for every stage.
+7. Revise with **[IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)** — interview & practice questions with answers for every stage, including debugging scenarios.
+8. Use **[CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md)** for quick decisions (RAG vs fine-tuning, vector stores, memory, serving, pitfalls).
 
 ### Recommended Setup
 ```bash
@@ -138,6 +145,8 @@ Additional materials adapted from [Nrish_Karik_SataDience/generative-ai-mastery/
 | Falcon / Llama 2 / llama.cpp notebooks, `Mistral_with_llamaindex` | Running open and quantized models locally | [06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) |
 | `Llama2 fine-tuning/`, `OpenAI/Fine_tuned_classification` | QLoRA fine-tuning, fine-tuned classification | [06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) |
 | All of the above | Interview & practice questions (sections 9–12) | [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md) |
+| Second pass over all materials | Vector DB operations, LlamaIndex internals, fine-tuning details, app engineering | [03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · deep-dive sections in [FINE-TUNING-QLORA-AND-CLASSIFICATION.md](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) and [GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md) |
+| Second pass over all materials | Decision matrices + debugging scenarios (sections 13–14) | [CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md) · [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md#13-spot-the-bug--production-debugging-scenarios) |
 
 ---
 

@@ -187,3 +187,95 @@ async def chatgpt(message):
 See [IMPORTANT-QUESTIONS.md → GenAI app projects](../IMPORTANT-QUESTIONS.md#11-genai-app-projects--deployment-patterns).
 
 **Back to:** [05-Advanced-Projects](README.md)
+
+---
+
+## 5. Deep Dive: App Engineering Details (Iteration 2)
+
+### 5.1 Interview Question Creator — data and UI flow
+
+The research notebook shows:
+- `PyPDFLoader` returned **24 pages** for `SDG.pdf`, and some early pages had **empty `page_content`** (image-only/cover pages). Empty pages add nothing but can create empty chunks — filter them out.
+- Joining all pages into one string **drops page metadata**; if you want page citations in answers, split page documents directly instead of concatenating.
+- Large token chunks for question generation produced **1 chunk** for that PDF; answer chunks were smaller (**4** in the experiment).
+- The generated question list is numbered (`1. ...?`), and the answers are appended to `answers.txt` in **append mode** (`"a"`) — reruns duplicate entries unless the file is cleared.
+
+```python
+pages = PyPDFLoader(file_path).load()
+pages = [p for p in pages if p.page_content.strip()]      # drop empty pages
+```
+
+**Front-end flow** (`templates/index.html`):
+```
+User selects PDF
+  → fetch POST /upload   (file + filename)  → server saves to static/docs
+  → fetch POST /analyze  (pdf_filename)     → pipeline runs → static/output/QA.csv
+  → download button href = ../<output_file>
+```
+
+**Gotchas & improvements**
+- `/analyze` runs the whole LLM pipeline **synchronously** inside the request; long PDFs can time out. Move it to a background job/queue (see [queued RAG](../03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md)) and return a job ID.
+- A single fixed output name `QA.csv` means concurrent users overwrite each other's results — use unique filenames per request.
+- Validate that `pdf_filename` is inside `static/docs/` before opening it (path traversal).
+- Use `UploadFile` for streaming large uploads instead of reading the whole file into memory.
+
+```python
+from fastapi import UploadFile, File, HTTPException
+from pathlib import Path
+import uuid
+
+UPLOAD_DIR = Path("static/docs").resolve()
+
+async def save_pdf(pdf_file: UploadFile = File(...)):
+    if pdf_file.content_type != "application/pdf":
+        raise HTTPException(400, "Only PDF files are accepted")
+    safe_name = f"{uuid.uuid4().hex}.pdf"          # ignore client-supplied filename
+    dest = UPLOAD_DIR / safe_name
+    with dest.open("wb") as f:
+        while chunk := await pdf_file.read(1024 * 1024):
+            f.write(chunk)
+    return dest
+```
+
+### 5.2 Chainlit lifecycle & per-session state
+
+```python
+import chainlit as cl
+from openai import AsyncOpenAI
+
+client = AsyncOpenAI()
+
+@cl.on_chat_start
+async def start():
+    # Runs once per chat session → per-session history
+    cl.user_session.set("messages", [{"role": "system", "content": system_instruction}])
+
+@cl.on_message
+async def main(message: cl.Message):
+    messages = cl.user_session.get("messages")
+    messages.append({"role": "user", "content": message.content})
+    response = await client.chat.completions.create(model="gpt-4o-mini", messages=messages, temperature=0)
+    reply = response.choices[0].message.content
+    messages.append({"role": "assistant", "content": reply})
+    cl.user_session.set("messages", messages)
+    await cl.Message(content=reply).send()
+```
+
+- `@cl.on_chat_start` initializes state for each session; `cl.user_session` isolates users.
+- Use `AsyncOpenAI` (or async LangChain calls) so one slow request doesn't block other sessions.
+- `.chainlit/config.toml` in the reference sets UI name ("Chatbot for Zomato"), enables the prompt playground and multimodal uploads, and shows `chainlit.md` as the welcome screen.
+
+### 5.3 Telegram bot: async & state
+
+- Telegram bots receive updates via **long polling** (`start_polling`) or **webhooks**; polling is simplest for development.
+- Handlers are `async` — use async HTTP clients for LLM calls to avoid blocking the event loop.
+- Keep state **per `chat.id`** (dict, Redis, or DB). The reference stores one global last reply.
+- `skip_updates` controls whether messages received while the bot was offline are processed.
+- Modern `aiogram` 3.x uses `Router`, `Dispatcher.start_polling(bot)`, and filters instead of `executor.start_polling` and `@dispatcher.message_handler`.
+
+### 5.4 Flask audio/image demos
+
+- Flask routes handle form uploads (`request.files["file"]`) and return `jsonify(...)`.
+- `debug=True` enables the interactive debugger — **never** enable it in production (remote code execution risk).
+- The DALL·E demo puts the prompt in the URL path (`/generateimages/<prompt>`); long prompts with special characters are safer in a POST body or query parameter.
+- Close uploaded files (use `with open(...)`) to avoid leaking file handles.

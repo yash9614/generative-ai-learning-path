@@ -19,5 +19,8 @@ Adapted from the `generative-ai-mastery/Materials` reference (HF + LangChain, Fa
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → Open models & fine-tuning](../IMPORTANT-QUESTIONS.md#12-open-models-quantization--fine-tuning)
 
+## Deep Dive (Iteration 2)
+[FINE-TUNING-QLORA-AND-CLASSIFICATION.md → LoRA Configuration, Memory & Merging](FINE-TUNING-QLORA-AND-CLASSIFICATION.md#5-deep-dive-lora-configuration-memory--merging-iteration-2) — `target_modules`, `use_cache=False`, tokenizer padding, merging into an FP16 base, inference and evaluation gotchas; plus [classification details](FINE-TUNING-QLORA-AND-CLASSIFICATION.md#6-deep-dive-fine-tuned-classification-details-iteration-2) (JSONL, separators, logprobs → probabilities, chat-format fine-tuning data).
+
 ## Recommendation
 Master RAG and agents first. Fine-tuning is useful when you need a model that consistently follows a specific style or domain format that prompting + RAG cannot achieve.
