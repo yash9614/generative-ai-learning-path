@@ -17,6 +17,14 @@ Move from simple chains to **stateful agents** that can use tools and make decis
 - Multi-agent: supervisor, handoffs, deep agents
 - Streaming modes (values, debug, checkpoint, tasks, messages)
 
+## New: Full-Stack AI Agent Materials
+Adapted from the `full-stack-ai-with-python` reference (`langraph_learn`, `weather_agent`, `mem_agent`):
+- **[LANGGRAPH-WORKFLOWS-CHECKPOINTING.md](LANGGRAPH-WORKFLOWS-CHECKPOINTING.md)** — linear graph with the `add_messages` reducer, conditional edges for evaluate/fallback routing, checkpointing with MongoDB (`thread_id`, streaming)
+- **[COT-TOOL-AGENT.md](COT-TOOL-AGENT.md)** — build an agent from scratch: START → PLAN → TOOL → OBSERVE → OUTPUT loop, Pydantic structured output, weather tool, tool-safety warning, comparison with native tool calling
+- **[MEMORY-AGENT-MEM0.md](MEMORY-AGENT-MEM0.md)** — long-term memory agent with mem0 (Qdrant vector store, optional Neo4j graph store), per-user memory
+
+**Important questions:** [IMPORTANT-QUESTIONS.md → Agents & LangGraph](../IMPORTANT-QUESTIONS.md#4-agents--langgraph) · [Memory](../IMPORTANT-QUESTIONS.md#5-memory-enabled-agents)
+
 ## Complementary Resources
 
 - Progressive notebooks: [sourangshupal/langraph-tutorials](https://github.com/sourangshupal/langraph-tutorials)

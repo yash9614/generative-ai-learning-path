@@ -17,6 +17,15 @@ Master the core abstractions before building agents.
 
 Use `uv` for environments (preferred over plain venv in the course).
 
+## New: Prompt Engineering Patterns
+**[PROMPT-ENGINEERING-PATTERNS.md](PROMPT-ENGINEERING-PATTERNS.md)** — adapted from the `full-stack-ai-with-python/prompts` reference:
+- Zero-shot, few-shot, chain-of-thought (step-by-step JSON loop), and persona prompting
+- Structured JSON output (JSON mode, Pydantic structured outputs)
+- Prompt formats / chat templates: Alpaca, ChatML, INST
+- Gotchas found in reference examples (mislabelled examples, invalid JSON in prompts)
+
+**Important questions:** [IMPORTANT-QUESTIONS.md → Prompt Engineering](../IMPORTANT-QUESTIONS.md#2-prompt-engineering--structured-outputs)
+
 ## Must-Do Notebook
 - `chatbots-with-memory.ipynb` — Complete this first.
 

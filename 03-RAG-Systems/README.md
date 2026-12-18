@@ -25,6 +25,14 @@ Naive RAG breaks under real data and users. Production systems add:
 
 **Handbook extract:** Clean technical overview of hybrid RRF, parent-child chunking, RAGAS, GraphRAG, and related topics is in the companion agentic path: [PYTHON-FOR-GENAI-CONCEPTS.md](https://github.com/yash9614/agentic-ai-learning-path/blob/main/reference/PYTHON-FOR-GENAI-CONCEPTS.md).
 
+## New: Qdrant RAG & Async Queued RAG
+**[QDRANT-RAG-AND-ASYNC-QUEUE.md](QDRANT-RAG-AND-ASYNC-QUEUE.md)** — adapted from the `full-stack-ai-with-python/rag` and `rag_queue` reference:
+- Two-phase RAG: offline indexing (`PyPDFLoader` → `RecursiveCharacterTextSplitter` → embeddings → Qdrant) and online querying with page-number citations
+- Serving RAG through FastAPI, then moving heavy work to background workers with **RQ + Redis/Valkey** (`POST /chat` → `job_id`, `GET /job-status`)
+- Reference-code gotchas (`async def` RQ jobs, missing job-status checks) and sync vs async vs queue trade-offs
+
+**Important questions:** [IMPORTANT-QUESTIONS.md → RAG](../IMPORTANT-QUESTIONS.md#3-rag-systems--queued-rag)
+
 ## External Resources
 - **Query transformations**: [d-hackmt/query-transformations](https://github.com/d-hackmt/query-transformations)
 - **RAGAS evaluation**: [divesh-sse/RAGAS](https://github.com/divesh-sse/RAGAS)
