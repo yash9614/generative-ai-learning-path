@@ -48,3 +48,9 @@ Use `uv` for environments (preferred over plain venv in the course).
 **Next:** `03-RAG-Systems`.
 
 **Related practice:** [Hosted vs local Hugging Face models in LangChain](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#6-hosted-vs-local-hugging-face-models-in-langchain) · [Mock Interview Track A](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-a--foundations--prompting-30-min)
+
+## LangChain Cross-Repo: LangChain 1.0, Runnables, Loaders & Splitters
+
+[LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md](LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) — LangChain 1.0 package layout (including `langchain-classic` for legacy APIs), raw HTTP vs SDK vs LangChain chat models, messages and `usage_metadata`, `Document` and metadata, the Runnable interface (`invoke`/`batch`/`stream`/async), `RunnableLambda`, `RunnablePassthrough` and `RunnableParallel` in RAG chains, parsers vs structured output, streaming and image input, loaders (`load` vs `lazy_load`, JSON jq, `DirectoryLoader`), splitter choices and overlap, and Pydantic `args_schema`.
+
+Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshupal/genai-langchain-tutorials) (Sourangshu Pal, Krish Naik Academy), [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) (Telusko), and [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path). Interview questions: [IMPORTANT-QUESTIONS.md §16](../IMPORTANT-QUESTIONS.md#16-langchain-10-runnables-retrieval--agents-cross-repo).

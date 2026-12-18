@@ -185,3 +185,15 @@ Materials curated and rearranged from the course dump at [zaap_corse](https://gi
 API keys have been removed and replaced with placeholders.
 
 Happy learning! Start with `01-Foundations/README.md`.
+
+## LangChain Cross-Repo Materials (Sourangshu Pal + Telusko + Agentic Learning Path)
+
+Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshupal/genai-langchain-tutorials) (Sourangshu Pal, Krish Naik Academy), [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) (Telusko), and [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path).
+
+| Guide | Topic |
+|-------|-------|
+| [02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) | LangChain 1.0 package layout, raw HTTP vs SDK vs chat models, messages and token usage, Documents & metadata, Runnables (`RunnableLambda`, `RunnablePassthrough`, `RunnableParallel`), parsers, streaming & multimodal, loaders, splitters, Pydantic validation |
+| [03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) | FAISS deserialization safety, arXiv/Wikipedia/Tavily retrievers, multi-source RAG, fusion (score-based vs RRF), LLM vs cross-encoder reranking, query transformations, local Ollama RAG, RAGAS |
+| [04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) | `@tool`, `bind_tools`, manual loop, `create_agent`, `thread_id` memory, streaming, structured output, middleware (HITL, summarization, retry, PII, dynamic routing), Deep Agents, CrewAI vs LangGraph |
+| [IMPORTANT-QUESTIONS.md §16](IMPORTANT-QUESTIONS.md#16-langchain-10-runnables-retrieval--agents-cross-repo) | 36 answered LangChain questions (L1–L36) |
+| [IMPORTANT-QUESTIONS.md §17](IMPORTANT-QUESTIONS.md#17-langchain-spot-the-bug-scenarios-cross-repo) | 14 LangChain Spot-the-Bug scenarios (S25–S38) |

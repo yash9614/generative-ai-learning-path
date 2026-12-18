@@ -247,3 +247,33 @@ These builds come from [generative-ai-mastery/Materials](https://github.com/yash
 - Write a short note for yourself explaining the data flow.
 - Use LangSmith for tracing once you have a key.
 - For RAG, always measure before/after when you add hybrid search or reranking.
+
+## LangChain Cross-Repo Practice (Sourangshu Pal + Telusko + Agentic Learning Path)
+
+### 24. LCEL Chain & Ingestion Pipeline
+**Guide:** [LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md)  
+**Deliverable:** A `RunnableLambda` chain run with `invoke`/`batch`; load PDF, CSV and JSON (jq) sources keeping metadata; compare splitters with and without overlap.
+
+### 25. Multi-Source Research RAG
+**Guide:** [LANGCHAIN-RETRIEVAL-PATTERNS.md](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md)  
+**Deliverable:** LCEL RAG over Wikipedia/arXiv plus a private vector store with `RunnableParallel`, deduplicated context, citations, error handling; compare dense, BM25 and fused retrieval, then add reranking.
+
+### 26. Local RAG with Ollama
+**Guide:** [Local RAG §6](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md#6-local-rag-with-ollama)  
+**Deliverable:** Offline PDF Q&A with Ollama embeddings, persistent Chroma, and `ChatOllama`; compare two embedding models.
+
+### 27. Support Agent with `create_agent`
+**Guide:** [LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md)  
+**Deliverable:** Manual tool loop with a step limit, then `create_agent` with validated tools, memory per `thread_id`, streamed steps, and structured output with `needs_human`.
+
+### 28. Approval-Gated & Hardened Agent
+**Guide:** [HITL approval](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md#human-in-the-loop-approval)  
+**Deliverable:** `HumanInTheLoopMiddleware` on an action tool with approve/edit/reject on the same thread, plus summarization, tool retry and PII redaction.
+
+### 29. Deep Research Agent
+**Guide:** [Deep Agents §10](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md#10-deep-agents)  
+**Deliverable:** A deep agent that plans with todos, writes notes to its virtual filesystem, delegates to a subagent, and returns a structured brief; compare steps and cost with `create_agent`.
+
+### 30. LangChain Interview & Debugging Drill
+**Guide:** [IMPORTANT-QUESTIONS.md §16](IMPORTANT-QUESTIONS.md#16-langchain-10-runnables-retrieval--agents-cross-repo) and [§17](IMPORTANT-QUESTIONS.md#17-langchain-spot-the-bug-scenarios-cross-repo)  
+**Deliverable:** Answer L1–L36 aloud and fix S25–S38, writing root cause → fix for each.

@@ -75,3 +75,9 @@ Implement a small RAG system over your own documents, then upgrade it step-by-st
 - [Architecture diagrams: RAG ingestion vs query, LlamaIndex flow](../ARCHITECTURE-DIAGRAMS.md#1-rag-ingestion-vs-query)
 - [Financial news metadata, boilerplate filtering, OpenAI vs Gemini RAG](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#1-financial-news-analysis-with-llamaindex)
 - [Mock Interview Track B](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-b--rag--agents-systems-design-45-min)
+
+## LangChain Cross-Repo: Retrieval Patterns
+
+[LANGCHAIN-RETRIEVAL-PATTERNS.md](LANGCHAIN-RETRIEVAL-PATTERNS.md) — vector stores and FAISS `allow_dangerous_deserialization`, external retrievers (arXiv, Wikipedia, Tavily), multi-source RAG with `RunnableParallel`, fusion retrieval (score-based vs RRF), LLM vs cross-encoder reranking, query transformations (rewriting, step-back, decomposition, multi-query, HyDE), local RAG with Ollama, and RAGAS faithfulness vs answer relevancy.
+
+Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshupal/genai-langchain-tutorials) (Sourangshu Pal, Krish Naik Academy), [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) (Telusko), and [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path). Interview questions: [IMPORTANT-QUESTIONS.md §16](../IMPORTANT-QUESTIONS.md#16-langchain-10-runnables-retrieval--agents-cross-repo).

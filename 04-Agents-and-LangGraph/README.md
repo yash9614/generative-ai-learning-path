@@ -60,3 +60,9 @@ Adapted from the `full-stack-ai-with-python` reference (`langraph_learn`, `weath
 **Next:** Advanced projects. For deeper agentic patterns see the companion [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path).
 
 **Related practice:** [Agent loop & memory diagrams](../ARCHITECTURE-DIAGRAMS.md#6-agent-loop-with-tools) · [Mock Interview Track B](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-b--rag--agents-systems-design-45-min)
+
+## LangChain Cross-Repo: Agents, Middleware & Deep Agents
+
+[LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md](LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) — agent evolution from legacy prompt-based ReAct to `create_agent` and Deep Agents, `@tool` definitions, the `eval` calculator pitfall with an AST-based alternative, `bind_tools`, the manual tool loop, memory per `thread_id`, streaming steps, structured output, middleware hooks and built-ins (human approval pause/resume, summarization `trigger`/`keep`, retries, PII, dynamic model/prompt/tool selection), agent architectures, and CrewAI vs LangGraph.
+
+Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshupal/genai-langchain-tutorials) (Sourangshu Pal, Krish Naik Academy), [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) (Telusko), and [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path). Interview questions: [IMPORTANT-QUESTIONS.md §16](../IMPORTANT-QUESTIONS.md#16-langchain-10-runnables-retrieval--agents-cross-repo).

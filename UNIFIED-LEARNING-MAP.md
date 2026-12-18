@@ -166,3 +166,15 @@ uv run jupyter lab
 **Purpose:** Cross-repo compass for the Generative AI Learning Path. Update when new high-signal notebooks appear.
 
 Happy learning! Start with `01-Foundations/README.md` and this map. 🤖
+
+## 🧱 LangChain Cross-Repo Materials → This Repo Mapping
+
+Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshupal/genai-langchain-tutorials) (Sourangshu Pal, Krish Naik Academy), [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) (Telusko), and [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path).
+
+| Reference material | Goes to |
+|--------------------|---------|
+| sourangshupal `01_Introduction_and_Fundamentals`, `02_Document_Loaders`, `03_Text_Splitting_Strategies`; Telusko `Getting Started with LangChain` (23-08, 29-08-2026), `Data Modeling with Pydantic` | [LangChain 1.0 Runnables, Loaders & Splitters](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) |
+| sourangshupal `05_Vector_Stores`, `08_External_Index_Retrievers`, `02_fusion_retrieval`, `03_reranking`, `04_query_transformations`, `simple_rag_langchain`, `local_rag_ollama`, RAGAS notebooks; Telusko RAG sessions | [LangChain Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) |
+| sourangshupal `06_AI_Agents_with_LangChain`; Telusko `LangChain Tools and Agents`, `Tool Calling (Part-2)`, `Agent Middleware` (06-09, 12-09-2026), CrewAI sessions | [LangChain Agents, Middleware & Deep Agents](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) |
+| agentic-ai-learning-path LangChain guides (core building blocks, runnables/loaders/retrievers, tools/`create_agent`/middleware, ReAct → Deep Agents, CrewAI) | Rewritten and merged into the three guides above |
+| Interview questions | [IMPORTANT-QUESTIONS.md §16](IMPORTANT-QUESTIONS.md#16-langchain-10-runnables-retrieval--agents-cross-repo) and [§17](IMPORTANT-QUESTIONS.md#17-langchain-spot-the-bug-scenarios-cross-repo) |
