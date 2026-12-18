@@ -24,3 +24,9 @@ Adapted from the `generative-ai-mastery/Materials` reference (HF + LangChain, Fa
 
 ## Recommendation
 Master RAG and agents first. Fine-tuning is useful when you need a model that consistently follows a specific style or domain format that prompting + RAG cannot achieve.
+
+## Iteration 3
+- [Starter 06 — QLoRA fine-tuning template](../starter-templates/06_qlora_finetune_template.py)
+- [QLoRA training & merge diagram](../ARCHITECTURE-DIAGRAMS.md#8-qlora-training-and-merge-flow)
+- [Hosted vs local HF pipelines, generation-parameter gotchas](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#6-hosted-vs-local-hugging-face-models-in-langchain)
+- [Mock Interview Track C](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-c--open-models--fine-tuning-30-min)

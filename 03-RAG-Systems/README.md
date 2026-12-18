@@ -68,3 +68,10 @@ Full summary also lives in the companion agentic path: `reference/EXTERNAL-RAG-R
 Implement a small RAG system over your own documents, then upgrade it step-by-step to production quality (query transform → hybrid → rerank → eval).
 
 **Next:** `04-Agents-and-LangGraph`.
+
+## Iteration 3: Starters, Diagrams & Project Details
+- [Starter 01 — LCEL RAG with Chroma persistence & citations](../starter-templates/01_rag_chroma_citations.py)
+- [Starter 05 — LlamaIndex persisted query engine](../starter-templates/05_llamaindex_persisted_query_engine.py)
+- [Architecture diagrams: RAG ingestion vs query, LlamaIndex flow](../ARCHITECTURE-DIAGRAMS.md#1-rag-ingestion-vs-query)
+- [Financial news metadata, boilerplate filtering, OpenAI vs Gemini RAG](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#1-financial-news-analysis-with-llamaindex)
+- [Mock Interview Track B](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-b--rag--agents-systems-design-45-min)

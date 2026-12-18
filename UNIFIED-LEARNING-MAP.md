@@ -79,6 +79,9 @@
 | Second pass: fine-tuning & app projects | LoRA details, classification logprobs, safe uploads, per-session state | Deep-dive sections in [FINE-TUNING-QLORA-AND-CLASSIFICATION.md](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) and [GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md) |
 | All references | Decision matrices & production checklist | [CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md) |
 | All references | Debugging scenarios | [IMPORTANT-QUESTIONS.md §13](IMPORTANT-QUESTIONS.md#13-spot-the-bug--production-debugging-scenarios) |
+| Third pass: financial news, RAG-gemini, Flask demos, Interview Question Creator, Telegram, HF notebooks | Remaining project details & fixes | [05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md](05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md) |
+| Best reference projects | Starter templates | [starter-templates/](starter-templates/README.md) |
+| All references | Architecture diagrams & mock interviews | [ARCHITECTURE-DIAGRAMS.md](ARCHITECTURE-DIAGRAMS.md) · [MOCK-INTERVIEWS-AND-RUBRICS.md](MOCK-INTERVIEWS-AND-RUBRICS.md) |
 
 ---
 

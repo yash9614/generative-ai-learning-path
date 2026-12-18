@@ -1,6 +1,6 @@
 # ❓ Important Interview & Practice Questions
 
-A master question bank for this learning path, organised by stage. Sections 1–8 cover the core path and `full-stack-ai-with-python`; sections 9–12 add topics from `generative-ai-mastery/Materials`; sections 13–14 add debugging scenarios and deep-dive follow-ups. Each answer is written to be said out loud in an interview: a crisp core answer, then trade-offs and practical gotchas.
+A master question bank for this learning path, organised by stage. Sections 1–8 cover the core path and `full-stack-ai-with-python`; sections 9–12 add topics from `generative-ai-mastery/Materials`; sections 13–14 add debugging scenarios and deep-dive follow-ups. For timed practice, use the [Mock Interviews & Grading Rubrics](MOCK-INTERVIEWS-AND-RUBRICS.md); for code to practise on, see the [Starter Templates](starter-templates/README.md). Each answer is written to be said out loud in an interview: a crisp core answer, then trade-offs and practical gotchas.
 
 **How to use:** after finishing each stage, answer the questions without looking, then compare. Questions marked 🧪 are hands-on practice tasks.
 
@@ -578,5 +578,37 @@ Long polling repeatedly asks Telegram for updates (simple, good for dev). Webhoo
 It discards per-page metadata, so answers can't cite pages accurately.
 
 ---
+
+## 15. Materials Project Follow-ups (Iteration 3)
+
+See [Materials Project Deep Dive](05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md).
+
+**Q1. Why should financial news HTML files be filtered before indexing?**  
+Many downloaded pages contain only boilerplate (related tickers, copyright footers). Indexing them adds noise that can fill top-k results. Drop very short documents and attach ticker/date metadata parsed from filenames.
+
+**Q2. Why can a query for `NVDA` miss relevant Nvidia articles?**  
+Articles usually use the company name, not the ticker. Expand the query with the company name or filter by ticker metadata extracted from filenames.
+
+**Q3. What changes when moving a RAG app from OpenAI to Gemini?**  
+Mainly embeddings, LLM and API key (`GOOGLE_API_KEY`). The index must be rebuilt with the new embedding model — vectors from different models are not comparable.
+
+**Q4. What is wrong with the reference Flask Whisper demo saving the upload and then opening `static/Recording.mp3`?**  
+It always transcribes the hardcoded file, ignoring the upload. Open the saved file (with a generated name) instead, validate type/size, and delete temp files afterwards.
+
+**Q5. Why does a refine prompt include "If the context is not helpful, provide the original questions"?**  
+So later chunks cannot erase questions generated from earlier chunks; the running result is preserved and only extended when needed.
+
+**Q6. Why does refine-chain cost grow with document length, and why can't it be parallelised?**  
+Each chunk is one LLM call, and each call depends on the running output of the previous one, so calls are sequential. Map-reduce processes chunks independently and can run in parallel.
+
+**Q7. Why is storing only the last assistant reply poor Telegram bot memory?**  
+The user's previous messages are lost, and one global value is shared by all chats. Keep full per-`chat.id` history with both roles, trimmed to a budget.
+
+**Q8. When do you use `text2text-generation` vs `text-generation` pipelines?**  
+`text2text-generation` for seq2seq encoder-decoder models (FLAN-T5); `text-generation` for decoder-only models (Falcon, Llama).
+
+---
+
+**Practise under time pressure:** [Mock Interviews & Grading Rubrics](MOCK-INTERVIEWS-AND-RUBRICS.md)
 
 **Back to:** [README](README.md) · [Must-Do Projects](MUST-DO-PROJECTS.md) · [Unified Learning Map](UNIFIED-LEARNING-MAP.md)

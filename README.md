@@ -26,6 +26,15 @@ This repository rearranges high-value course materials into a clear learning jou
 
 ---
 
+## 🧰 Starter Templates, Diagrams & Mock Interviews
+
+- **[starter-templates/](starter-templates/README.md)** — six runnable-style Python starters adapted from the reference projects: LCEL RAG with Chroma persistence & citations, safe FastAPI PDF → Q&A → CSV service, Chainlit per-session chatbot, Telegram per-chat bot, LlamaIndex persisted query engine, and a QLoRA fine-tuning template, plus a placeholder [`.env.example`](starter-templates/.env.example).
+- **[ARCHITECTURE-DIAGRAMS.md](ARCHITECTURE-DIAGRAMS.md)** — Mermaid diagrams for RAG ingestion vs query, queued RAG, LlamaIndex internals, app request lifecycles, agents, memory layers, QLoRA and voice agents.
+- **[MOCK-INTERVIEWS-AND-RUBRICS.md](MOCK-INTERVIEWS-AND-RUBRICS.md)** — three timed mock interview tracks with scoring rubrics, strong vs weak answers and follow-up probes.
+- **[05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md](05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md)** — remaining reference details: financial news files & metadata, OpenAI vs Gemini RAG, Flask upload patterns, refine prompts & token budgets, Telegram lifecycle, hosted vs local HF pipelines.
+
+---
+
 ## How to Use This Repo
 
 1. Follow the numbered folders in order.
@@ -36,6 +45,7 @@ This repository rearranges high-value course materials into a clear learning jou
 6. Use the [Unified Learning Map](UNIFIED-LEARNING-MAP.md) as your external navigation compass.
 7. Revise with **[IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)** — interview & practice questions with answers for every stage, including debugging scenarios.
 8. Use **[CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md)** for quick decisions (RAG vs fine-tuning, vector stores, memory, serving, pitfalls).
+9. Build from the **[starter templates](starter-templates/README.md)** and test yourself with the **[mock interviews](MOCK-INTERVIEWS-AND-RUBRICS.md)**.
 
 ### Recommended Setup
 ```bash
@@ -147,6 +157,8 @@ Additional materials adapted from [Nrish_Karik_SataDience/generative-ai-mastery/
 | All of the above | Interview & practice questions (sections 9–12) | [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md) |
 | Second pass over all materials | Vector DB operations, LlamaIndex internals, fine-tuning details, app engineering | [03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · deep-dive sections in [FINE-TUNING-QLORA-AND-CLASSIFICATION.md](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) and [GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md) |
 | Second pass over all materials | Decision matrices + debugging scenarios (sections 13–14) | [CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md) · [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md#13-spot-the-bug--production-debugging-scenarios) |
+| Third pass: financial stock analysis, `RAG-gemini`, Flask audio/DALL·E, Interview Question Creator, Telegram bot, HF + LangChain notebooks | File metadata & boilerplate, provider swap, upload handling, refine prompts, bot lifecycle, hosted vs local pipelines | [05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md](05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md) |
+| Best reference projects | Starter templates, architecture diagrams, mock interviews | [starter-templates/](starter-templates/README.md) · [ARCHITECTURE-DIAGRAMS.md](ARCHITECTURE-DIAGRAMS.md) · [MOCK-INTERVIEWS-AND-RUBRICS.md](MOCK-INTERVIEWS-AND-RUBRICS.md) |
 
 ---
 
