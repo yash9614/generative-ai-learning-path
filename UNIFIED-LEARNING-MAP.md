@@ -3,7 +3,7 @@
 > **Cross-resource compass** for this Generative AI Learning Path.  
 > Synthesizes high-signal materials from sunnysavita10, CampusX (campusx-official + Yash-Kavaiya/CampusX-courses), Telusko, and complementary tutorials so you can jump straight to the right notebook or folder.
 
-**Use this alongside the stage folders in this repo.** Pair it with [MUST-DO-PROJECTS.md](MUST-DO-PROJECTS.md) and the companion [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path).
+**Use this alongside the stage folders in this repo.** For interview prep, use the in-repo [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md). Pair it with [MUST-DO-PROJECTS.md](MUST-DO-PROJECTS.md) and the companion [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path).
 
 ---
 
@@ -34,6 +34,7 @@
 | [campusx-official/chatbot-in-langgraph](https://github.com/campusx-official/chatbot-in-langgraph) | End-to-end chatbot project | Real chatbot with LangGraph features | Pair with Stage 04 tool-calling agent |
 | [Yash-Kavaiya/CampusX-courses](https://github.com/Yash-Kavaiya/CampusX-courses) | Curated CampusX course collection | GenAI with LangChain, RAG, LlamaIndex, Vision GenAI, etc. | Supplemental project ideas and structured courses |
 | This repo | Structured stages + must-do projects | Clear progression + production RAG guide | Work stages in order |
+| [yash9614/Nrish_Karik_SataDience → full-stack-ai-with-python](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/full-stack-ai-with-python) | Code-first Python scripts | Tokenization, prompt patterns, Qdrant RAG, queued RAG, LangGraph + MongoDB checkpoints, mem0 memory, CoT tool agent, voice agent, Ollama + FastAPI, HF pipelines | Adapted into stage notes — see the table below |
 
 ### Related (Your Ecosystem)
 
@@ -42,6 +43,22 @@
 - [mcp-learning-path](https://github.com/yash9614/mcp-learning-path)
 
 **Recommended order:** Foundations (Stage 01 + sunnysavita early) → LangChain (Stage 02 + CampusX) → RAG (Stage 03 + sunnysavita RAG) → Agents/LangGraph (Stage 04 + CampusX LangGraph) → Advanced projects & fine-tuning.
+
+---
+
+## 🧱 Full-Stack AI with Python → This Repo Mapping
+
+| Reference folder | Concept | In-repo notes |
+|------------------|---------|---------------|
+| `01_tokenization`, `hello_world`, `image` | Tokenization, LLM API calls, multimodal input | [01-Foundations/TOKENIZATION-AND-LLM-APIS.md](01-Foundations/TOKENIZATION-AND-LLM-APIS.md) |
+| `prompts` | Zero-shot, few-shot, CoT, persona, prompt styles | [02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md) |
+| `rag`, `rag_queue` | Qdrant RAG with citations, queued RAG (FastAPI + RQ) | [03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md) |
+| `langraph_learn` | LangGraph state, conditional edges, MongoDB checkpointing | [04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) |
+| `weather_agent` | CoT + tool-calling agent | [04-Agents-and-LangGraph/COT-TOOL-AGENT.md](04-Agents-and-LangGraph/COT-TOOL-AGENT.md) |
+| `mem_agent` | Memory agent with mem0 | [04-Agents-and-LangGraph/MEMORY-AGENT-MEM0.md](04-Agents-and-LangGraph/MEMORY-AGENT-MEM0.md) |
+| `voice_agent`, `ollama_fastapi`, `todo_app` | Voice agents, local LLM serving | [05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md) |
+| `hf_basic` | Hugging Face multimodal pipeline | [06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) |
+| — | Interview & practice questions for all of the above | [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md) |
 
 ---
 
@@ -109,6 +126,7 @@ uv run jupyter lab
 ## 📎 Quick Links
 
 - [MUST-DO-PROJECTS.md](MUST-DO-PROJECTS.md)
+- [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)
 - [sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0)
 - [sunnysavita10/Generative-AI-Indepth-Basic-to-Advance](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance)
 - [campusx-official/langgraph-tutorials](https://github.com/campusx-official/langgraph-tutorials)

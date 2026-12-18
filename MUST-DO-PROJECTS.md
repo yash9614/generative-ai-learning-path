@@ -76,6 +76,64 @@ Define multiple specialized agents, assign tasks, and let them collaborate using
 
 ---
 
+## Full-Stack AI Practice Projects (from the reference repo)
+
+These hands-on builds come from [full-stack-ai-with-python](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/full-stack-ai-with-python). Do them alongside the core list.
+
+### 7. CoT Tool-Calling Agent from Scratch (Weather Agent)
+**Guide:** [04-Agents-and-LangGraph/COT-TOOL-AGENT.md](04-Agents-and-LangGraph/COT-TOOL-AGENT.md)
+
+**What you learn:** START → PLAN → TOOL → OBSERVE → OUTPUT loop, structured output with Pydantic, tool registry, feeding observations back to the model, safe tool design.
+
+**Challenge:** Add a second safe tool and a max-step guard; then rebuild it with native tool calling or LangGraph.
+
+---
+
+### 8. Qdrant RAG API with a Job Queue
+**Guide:** [03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md)
+
+**What you learn:** Separate indexing and querying, page-citation prompts, FastAPI endpoints, background jobs with RQ + Redis/Valkey, polling job status.
+
+**Challenge:** Return job status (`queued`/`started`/`finished`/`failed`) and handle unknown job IDs gracefully.
+
+---
+
+### 9. LangGraph Chatbot with MongoDB Checkpointing
+**Guide:** [04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md)
+
+**What you learn:** State + `add_messages` reducer, conditional routing/fallback, persistent threads with `thread_id`.
+
+**Challenge:** Add an evaluator that routes weak answers from a small model to a stronger one.
+
+---
+
+### 10. Long-Term Memory Agent (mem0)
+**Guide:** [04-Agents-and-LangGraph/MEMORY-AGENT-MEM0.md](04-Agents-and-LangGraph/MEMORY-AGENT-MEM0.md)
+
+**What you learn:** Retrieve relevant user memories → inject into system prompt → answer → store new memories, per-user isolation.
+
+**Challenge:** Add a "forget me" command that deletes a user's memories.
+
+---
+
+### 11. Voice Agent (STT → LLM → TTS)
+**Guide:** [05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md)
+
+**What you learn:** Microphone capture, speech-to-text, conversational history, text-to-speech playback, voice-friendly prompts, adding tools to a voice agent.
+
+**Challenge:** Let the voice agent answer live weather questions and speak the result.
+
+---
+
+### 12. Local LLM API with Ollama + FastAPI
+**Guide:** [05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md)
+
+**What you learn:** Running an open model locally, wrapping it in a `/chat` endpoint, calling it from a client.
+
+**Challenge:** Add streaming responses or conversation history.
+
+---
+
 ### Tips for Success
 - Run every notebook end-to-end.
 - Modify something (change the model, add a tool, change the prompt).

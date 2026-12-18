@@ -14,6 +14,12 @@ This repository rearranges high-value course materials into a clear learning jou
 
 ---
 
+## ❓ Important Interview & Practice Questions
+
+**[IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)** — Master question bank with crisp answers, trade-offs, and practical gotchas covering foundations & tokenization, prompt engineering, RAG & queued RAG, agents & LangGraph, memory, voice agents, local serving, Hugging Face, and full-stack AI system design.
+
+---
+
 ## How to Use This Repo
 
 1. Follow the numbered folders in order.
@@ -22,6 +28,7 @@ This repository rearranges high-value course materials into a clear learning jou
 4. Use environment variables (`.env`) for all API keys — never hardcode them.
 5. Complete the **Must-Do Projects** listed at the bottom and in `MUST-DO-PROJECTS.md`.
 6. Use the [Unified Learning Map](UNIFIED-LEARNING-MAP.md) as your external navigation compass.
+7. Revise with **[IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)** — interview & practice questions with answers for every stage.
 
 ### Recommended Setup
 ```bash
@@ -49,12 +56,12 @@ LANGCHAIN_API_KEY=your_langsmith_key
 
 | Stage | Folder | Focus | Time Estimate |
 |-------|--------|-------|---------------|
-| 1 | `01-Foundations` | NLP basics, embeddings, RNNs, transformers | 1–2 weeks |
+| 1 | `01-Foundations` | NLP basics, **tokenization**, embeddings, RNNs, transformers, first LLM API calls | 1–2 weeks |
 | 2 | `02-LangChain-Basics` | Chains, prompts, memory, LCEL, OpenAI SDK, Pydantic structured output | 1 week |
 | 3 | `03-RAG-Systems` | Document Q&A, conversational RAG, **production RAG** (hybrid, rerank, eval) | 1–2 weeks |
 | 4 | `04-Agents-and-LangGraph` | Tool calling, stateful agents, reducers, subgraphs, HITL, routing | 1–2 weeks |
 | 5 | `05-Advanced-Projects` | Multi-agent (CrewAI), SQL chat, search engines | 1 week |
-| 6 | `06-Fine-tuning-HuggingFace` | HF endpoints, fine-tuning Gemma | Optional |
+| 6 | `06-Fine-tuning-HuggingFace` | HF endpoints, HF pipelines (multimodal), fine-tuning Gemma | Optional |
 
 ---
 
@@ -85,7 +92,31 @@ These give the highest learning ROI. Complete them in order.
 - LangGraph state graphs, nodes, edges, reducers, subgraphs, Commands
 - Human-in-the-loop interrupts and checkpointers
 - Agent patterns (ReAct, routing, multi-agent)
-- Prompt engineering for reliability
+- Prompt engineering for reliability (zero-shot, few-shot, CoT, persona, structured outputs)
+- Tokenization and token counting
+- Multimodal (image) inputs
+- Vector DBs (Qdrant) and async/queued RAG with FastAPI + RQ
+- Long-term memory agents (mem0)
+- Voice agents (STT → LLM → TTS) and local LLM serving (Ollama + FastAPI)
+
+---
+
+## Full-Stack AI with Python — Reference Materials
+
+Practical, code-first materials adapted from [Nrish_Karik_SataDience/full-stack-ai-with-python](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/full-stack-ai-with-python):
+
+| Reference folder | Topic | Where it lives here |
+|------------------|-------|---------------------|
+| `01_tokenization`, `hello_world`, `image` | Tokenization, first LLM calls, Gemini via OpenAI-compatible API, image input | [01-Foundations/TOKENIZATION-AND-LLM-APIS.md](01-Foundations/TOKENIZATION-AND-LLM-APIS.md) |
+| `prompts` | Zero-shot, few-shot, CoT, persona, prompt styles, structured output | [02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md) |
+| `rag`, `rag_queue` | Qdrant RAG with citations, FastAPI + RQ queued RAG | [03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md) |
+| `langraph_learn` | LangGraph state, conditional edges, MongoDB checkpointing | [04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) |
+| `weather_agent` | CoT + tool-calling agent from scratch | [04-Agents-and-LangGraph/COT-TOOL-AGENT.md](04-Agents-and-LangGraph/COT-TOOL-AGENT.md) |
+| `mem_agent` | Long-term memory agent with mem0 | [04-Agents-and-LangGraph/MEMORY-AGENT-MEM0.md](04-Agents-and-LangGraph/MEMORY-AGENT-MEM0.md) |
+| `voice_agent`, `ollama_fastapi`, `todo_app` | Voice agents, local LLM serving, front-end UI | [05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md) |
+| `hf_basic` | Hugging Face multimodal pipeline | [06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) |
+
+All examples use environment variables for keys — no secrets were copied from the reference.
 
 ---
 
