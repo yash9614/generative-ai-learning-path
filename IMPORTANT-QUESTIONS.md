@@ -1,6 +1,6 @@
 # ❓ Important Interview & Practice Questions
 
-A master question bank for this learning path, organised by stage. Each answer is written to be said out loud in an interview: a crisp core answer, then trade-offs and practical gotchas.
+A master question bank for this learning path, organised by stage. Sections 1–8 cover the core path and `full-stack-ai-with-python`; sections 9–12 add topics from `generative-ai-mastery/Materials`. Each answer is written to be said out loud in an interview: a crisp core answer, then trade-offs and practical gotchas.
 
 **How to use:** after finishing each stage, answer the questions without looking, then compare. Questions marked 🧪 are hands-on practice tasks.
 
@@ -14,6 +14,10 @@ A master question bank for this learning path, organised by stage. Each answer i
 | [6. Voice Agents & Full-Stack Serving](#6-voice-agents--full-stack-serving) | [05-Advanced-Projects](05-Advanced-Projects/README.md) · [Voice & Local LLM Serving](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md) |
 | [7. Hugging Face & Fine-Tuning](#7-hugging-face--fine-tuning) | [06-Fine-tuning-HuggingFace](06-Fine-tuning-HuggingFace/README.md) · [HF Pipeline Basics](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) |
 | [8. Full-Stack AI System Design](#8-full-stack-ai-system-design-rapid-fire) | Across stages |
+| [9. LangChain Building Blocks, Chains & Memory Types](#9-langchain-building-blocks-chains--memory-types) | [LangChain Building Blocks & Memory](02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md) |
+| [10. Vector Stores, LlamaIndex & RAG Apps](#10-vector-stores-llamaindex--rag-apps) | [Vector Stores, LlamaIndex & RAG Apps](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md) |
+| [11. GenAI App Projects & Deployment Patterns](#11-genai-app-projects--deployment-patterns) | [GenAI App Projects](05-Advanced-Projects/GENAI-APP-PROJECTS.md) · [DataFrame Agents](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) |
+| [12. Open Models, Quantization & Fine-Tuning](#12-open-models-quantization--fine-tuning) | [Open Models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) · [QLoRA & Classification](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) |
 
 ---
 
@@ -252,6 +256,173 @@ Keep keys in env vars, validate inputs/outputs, treat retrieved text and tool ou
 
 **Q6. How do you make a system provider-agnostic?**  
 Use OpenAI-compatible endpoints or abstraction layers (LangChain `init_chat_model`), isolate provider config, and test feature differences (structured output, tools) per provider.
+
+---
+
+## 9. LangChain Building Blocks, Chains & Memory Types
+
+*From `generative-ai-mastery/Materials` (LangChain complete notebook).*
+
+**Q1. What is a prompt template and why use one?**  
+A reusable prompt with placeholders (e.g. `{cuisine}`) filled with user input at runtime. It separates fixed instructions from variable input, keeps prompts consistent, and makes them easier to maintain and test.
+
+**Q2. What is a chain?**  
+A composition of components — prompt template → model → output parser (and possibly more steps). In modern LangChain this is done with LCEL (`prompt | llm | parser`) instead of the legacy `LLMChain`.
+
+**Q3. SimpleSequentialChain vs SequentialChain?**  
+Both feed one chain's output into the next. `SimpleSequentialChain` handles a single input/output and returns **only the final** result; `SequentialChain` uses named keys and can return **intermediate** outputs as well. In LCEL, use `RunnablePassthrough.assign(...)` to keep intermediate values.
+
+**Q4. What does temperature do?**  
+Controls randomness in token sampling. Low values give focused, repeatable outputs (good for factual tasks, extraction, classification); high values give more diverse, creative outputs with more risk of errors.
+
+**Q5. LLM vs chat model in LangChain?**  
+LLMs take and return plain strings; chat models take a list of role-based messages and return a message. Most current models are chat models.
+
+**Q6. ConversationBufferMemory vs ConversationBufferWindowMemory?**  
+Buffer memory keeps the whole conversation (complete context, but unbounded growth → cost and context-limit problems). Window memory keeps only the last *k* interactions (bounded, but forgets older information).
+
+**Q7. What other memory strategies exist?**  
+Summary memory (summarize older turns), summary-buffer (recent turns verbatim + summary of older ones), token-based trimming, entity memory, and external long-term memory retrieved by relevance (e.g. mem0). Modern LangChain uses message history per `session_id`; LangGraph uses checkpointers per `thread_id`.
+
+**Q8. Why does a chatbot need memory at all if the model is smart?**  
+The model is stateless: each request is independent. The application must resend prior messages (or a summary/retrieved memories) for the model to use earlier context.
+
+**Q9. What are the pieces of a LangChain agent?**  
+An LLM (reasoning), tools (actions such as search, math, database lookup), and the agent loop that chooses actions, executes them, observes results and repeats until done.
+
+🧪 Build a two-step sequential chain (name → menu) that returns both intermediate and final outputs.
+
+---
+
+## 10. Vector Stores, LlamaIndex & RAG Apps
+
+*From `generative-ai-mastery/Materials` (Chroma, Pinecone, Weaviate demos, website chatbot, RAG demos, LlamaIndex notebooks).*
+
+**Q1. Compare FAISS, Chroma, Qdrant, Pinecone and Weaviate.**  
+FAISS is a local similarity-search library (you manage persistence). Chroma is an easy embedded/local vector DB with persistence. Qdrant is a server/cloud DB with strong filtering. Pinecone is fully managed cloud. Weaviate offers schema-based classes, hybrid search, self-hosted or cloud. Choose by scale, ops capacity, filtering needs, cost and data residency.
+
+**Q2. Why persist a vector store?**  
+So you don't re-embed documents on every run. Build and persist once (e.g. Chroma `persist_directory`, FAISS `save_local`, LlamaIndex `storage_context.persist()`), then reload for querying.
+
+**Q3. What is a retriever and what does `k` control?**  
+A retriever is the interface that returns relevant documents for a query (`vectorstore.as_retriever()`). `k` is how many chunks to return: too few misses context, too many adds noise and cost.
+
+**Q4. What is MMR search?**  
+Maximal Marginal Relevance selects results that are relevant to the query but diverse from each other, reducing redundant chunks.
+
+**Q5. Explain `create_stuff_documents_chain` and `create_retrieval_chain`.**  
+The stuff chain inserts all retrieved documents into the prompt and asks the LLM. The retrieval chain connects a retriever to a combine-documents chain and returns both `answer` and the retrieved `context`.
+
+**Q6. Stuff vs map-reduce vs refine for combining documents?**  
+Stuff: one call with all docs (simple, limited by context size). Map-reduce: answer per chunk, then combine (parallelizable, more calls). Refine: iterate over chunks updating an answer (sequential, more calls).
+
+**Q7. How do you return sources/citations in RAG?**  
+Keep metadata (`source`, page) on chunks, request source documents (`return_source_documents=True`, `RetrievalQAWithSourcesChain`, or the `context` field of retrieval chains) and show or cite them with the answer.
+
+**Q8. What are challenges of building a chatbot over websites?**  
+Noisy page content (menus, footers), JavaScript-rendered pages, changing content (need re-indexing), and legal/terms restrictions on scraping.
+
+**Q9. LangChain vs LlamaIndex?**  
+Both build LLM apps over data. LlamaIndex focuses on data ingestion, indexing and retrieval (`SimpleDirectoryReader`, `VectorStoreIndex`, `as_query_engine`); LangChain offers broader orchestration (chains, agents, integrations). They can be combined.
+
+**Q10. Why separate indexing and querying in projects like the financial news analyzer?**  
+Indexing (fetch → load → embed → persist) is slow and only needed when data changes; querying loads the persisted index and answers many questions quickly.
+
+**Q11. Why use `st.cache_resource` in a Streamlit RAG app?**  
+Streamlit reruns the script on every interaction; without caching, the documents would be loaded, embedded and indexed again for every question.
+
+**Q12. Why is `allow_dangerous_deserialization=True` needed to load a saved FAISS index?**  
+FAISS loading unpickles stored data, which can execute code if the file is malicious. Only load indexes you created or trust.
+
+🧪 Build the same RAG app with FAISS and Chroma; compare setup, persistence and results.
+
+---
+
+## 11. GenAI App Projects & Deployment Patterns
+
+*From `generative-ai-mastery/Materials` (Interview Question Creator, Chainlit OrderBot, Telegram bot, pandas agents).*
+
+**Q1. Describe the Interview Question Creator pipeline.**  
+Upload a PDF → extract text → split into large chunks for question generation and small chunks for answer retrieval → generate questions with a refine summarization chain → answer each question with RetrievalQA over a FAISS index → save Question/Answer pairs to CSV for download.
+
+**Q2. Why use different chunk sizes for question generation and answering?**  
+Large chunks give the question generator broad context with fewer calls; small chunks give the answer retriever precise, focused context.
+
+**Q3. How does the refine chain work, and what is its trade-off?**  
+It generates from the first chunk, then refines the result with each subsequent chunk. It handles long documents, but makes one sequential LLM call per chunk, so it is slower and costlier than a single call.
+
+**Q4. Why use `TokenTextSplitter` instead of a character splitter?**  
+It splits by tokens for a given model's tokenizer, matching context-window limits more accurately.
+
+**Q5. What security issue exists with file uploads?**  
+Using the client-supplied filename directly can allow path traversal or overwriting files. Sanitize filenames, validate type and size, and store outside executable paths.
+
+**Q6. How do you design a task-oriented chatbot like an OrderBot?**  
+A detailed system prompt defines role, conversation steps (greet → collect → summarize → confirm → address → payment), style, and reference data (menu with prices). Keep temperature low, keep per-session history, and verify critical logic (totals) in code.
+
+**Q7. What is wrong with storing conversation history in a global variable?**  
+All users share it, so context leaks between users and sessions. Store history per session/user/chat ID.
+
+**Q8. Streamlit vs Chainlit vs FastAPI for LLM apps?**  
+Streamlit: quick demos and data apps (watch reruns). Chainlit: chat-first apps with sessions and streaming. FastAPI: production APIs with custom frontends, auth and background jobs.
+
+**Q9. How does a pandas DataFrame agent answer questions?**  
+The LLM writes pandas code, the code is executed, and the result is fed back to produce the answer. It can work with several DataFrames passed as a list.
+
+**Q10. Why does `create_pandas_dataframe_agent` require `allow_dangerous_code=True`?**  
+Because it executes LLM-generated Python, which can be harmful if manipulated. Use sandboxing, read-only data, and restricted environments.
+
+**Q11. DataFrame agent vs text-to-SQL agent?**  
+DataFrame agents operate on in-memory pandas data via Python code; SQL agents query databases via SQL. Both generate and execute code, so both need safety controls (e.g. read-only DB users).
+
+🧪 Build the question-creator pipeline and check 10 generated Q&A pairs for correctness against the PDF.
+
+---
+
+## 12. Open Models, Quantization & Fine-Tuning
+
+*From `generative-ai-mastery/Materials` (HF + LangChain, Falcon, Llama 2, llama.cpp, QLoRA, fine-tuned classification).*
+
+**Q1. Hosted HF inference vs local pipelines vs llama.cpp?**  
+Hosted: no GPU needed but network/cost/limits. Local Transformers pipelines: full control and privacy but need hardware. llama.cpp with quantized models: efficient CPU/consumer-GPU inference with some quality loss.
+
+**Q2. What is quantization?**  
+Representing model weights with fewer bits (e.g. 8-bit, 4-bit) to cut memory and increase speed, trading off some accuracy. NF4 is a 4-bit data type designed for normally distributed weights.
+
+**Q3. GGML vs GGUF?**  
+File formats for llama.cpp models; GGUF replaced GGML and is the current standard.
+
+**Q4. Explain `top_k`, `top_p`, `do_sample` and `repeat_penalty`.**  
+`do_sample=False` picks the most likely token (greedy). With sampling, `top_k` limits candidates to the k most likely tokens, `top_p` limits to the smallest set whose probabilities sum to p, and `repeat_penalty` discourages repetition.
+
+**Q5. Why do chat templates matter for open models?**  
+Instruct models were trained with specific formats (e.g. Llama 2 `[INST] ... [/INST]`, Mistral `<|USER|> ... <|ASSISTANT|>`). Wrong formatting reduces quality. Use `apply_chat_template`.
+
+**Q6. What is LoRA?**  
+Low-Rank Adaptation freezes the pretrained weights and trains small low-rank matrices inserted into layers, drastically reducing trainable parameters and memory.
+
+**Q7. What is QLoRA?**  
+LoRA applied to a base model loaded in 4-bit precision (with techniques such as NF4, double quantization and paged optimizers), enabling fine-tuning of large models on modest GPUs.
+
+**Q8. What do LoRA `r` and `lora_alpha` control?**  
+`r` is the rank (capacity) of the adapter matrices; `lora_alpha` scales their contribution. Higher rank = more trainable parameters.
+
+**Q9. Why merge LoRA adapters after training?**  
+Merging (`merge_and_unload`) produces a standalone model with adapter weights folded in, simplifying deployment. Alternatively, keep adapters separate and load them on the base model, which allows swapping task adapters.
+
+**Q10. What is `SFTTrainer`?**  
+A TRL trainer for supervised fine-tuning on instruction/chat datasets, with PEFT integration and options like packing.
+
+**Q11. How do you prepare data for fine-tuned classification, and why use a separator?**  
+Use prompt (text) + completion (label) examples, e.g. JSONL. A consistent separator marks the end of the input so the model learns to output the label; at inference, append the same separator, use temperature 0 and a short `max_tokens`.
+
+**Q12. What are `logprobs` useful for in classification?**  
+They show the model's confidence for candidate labels, useful for thresholding and analysis.
+
+**Q13. Fine-tuning vs RAG vs prompting — how to choose?**  
+Prompting for quick behaviour changes; RAG for external, changing knowledge with citations; fine-tuning for consistent style/format/task behaviour when you have quality data.
+
+🧪 Fine-tune with QLoRA, then compare base vs fine-tuned outputs on the same prompts using the correct chat template.
 
 ---
 

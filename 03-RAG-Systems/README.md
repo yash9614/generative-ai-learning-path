@@ -33,6 +33,17 @@ Naive RAG breaks under real data and users. Production systems add:
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → RAG](../IMPORTANT-QUESTIONS.md#3-rag-systems--queued-rag)
 
+## New: Vector Stores, LlamaIndex & RAG Apps
+**[VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md](VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md)** — adapted from the `generative-ai-mastery/Materials` reference (Chroma, Pinecone and Weaviate demos, website chatbot, RAG demos, LlamaIndex notebooks):
+- The common RAG skeleton and a comparison of FAISS, Chroma, Qdrant, Pinecone, Weaviate
+- Persistence, retrievers and `k`, returning sources
+- Modern LCEL RAG (`create_retrieval_chain` + `create_stuff_documents_chain`), swapping to Gemini
+- Custom chatbot for any website (URL loader + FAISS)
+- LlamaIndex basics, persistence, local Mistral, financial news analysis project pattern
+- Streamlit RAG UIs and `st.cache_resource`
+
+**Important questions:** [IMPORTANT-QUESTIONS.md → Vector stores & RAG apps](../IMPORTANT-QUESTIONS.md#10-vector-stores-llamaindex--rag-apps)
+
 ## External Resources
 - **Query transformations**: [d-hackmt/query-transformations](https://github.com/d-hackmt/query-transformations)
 - **RAGAS evaluation**: [divesh-sse/RAGAS](https://github.com/divesh-sse/RAGAS)
