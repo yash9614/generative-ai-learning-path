@@ -1,3 +1,8 @@
+
+---
+
+**Target-role additions (start here for revision):** [INTERVIEW-ADDITIONS-TARGET-ROLES.md](INTERVIEW-ADDITIONS-TARGET-ROLES.md)
+
 # ❓ Important Interview & Practice Questions
 
 A master question bank for this learning path, organised by stage. Sections 1–8 cover the core path and `full-stack-ai-with-python`; sections 9–12 add topics from `generative-ai-mastery/Materials`; sections 13–14 add debugging scenarios and deep-dive follow-ups; sections 16–17 add cross-repo LangChain questions and debugging scenarios. For timed practice, use the [Mock Interviews & Grading Rubrics](MOCK-INTERVIEWS-AND-RUBRICS.md); for code to practise on, see the [Starter Templates](starter-templates/README.md). Each answer is written to be said out loud in an interview: a crisp core answer, then trade-offs and practical gotchas.
