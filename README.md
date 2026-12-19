@@ -208,3 +208,12 @@ Source: [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https:
 | [04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) | RAG as a LangGraph graph, agentic RAG, Corrective RAG, Adaptive RAG, self-reflection, iterative retrieval, CoT/query planning, multi-source answer synthesis, persistent memory, multi-agent RAG, guardrails, LLM gateway, LangSmith tracing & evaluation |
 | [IMPORTANT-QUESTIONS.md §18](IMPORTANT-QUESTIONS.md#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered) | 29 answered RAG bootcamp questions (R1–R29) |
 | [IMPORTANT-QUESTIONS.md §19](IMPORTANT-QUESTIONS.md#19-rag-bootcamp-spot-the-bug-scenarios) | 14 RAG Spot-the-Bug scenarios (S39–S52) |
+
+---
+
+## Target-role additions (priority)
+
+- **[INTERVIEW-ADDITIONS-TARGET-ROLES.md](INTERVIEW-ADDITIONS-TARGET-ROLES.md)** — LangGraph depth, MCP/A2A, project story, LLM fundamentals, eval, security, production. Includes a top-40 start list. Prefer this over the full bank for revision.
+- **[DIAGRAMS-TARGET-ROLES.md](DIAGRAMS-TARGET-ROLES.md)** — Transformer, hybrid→rerank, LangGraph, interrupt/resume, supervisor, MCP, FastAPI+Docker+pgvector, guardrails, eval loop.
+
+Priority stack for practice: **LangGraph, RAG, FastAPI, eval** — ahead of CrewAI / Chat-with-SQL / fine-tuning.
