@@ -55,3 +55,12 @@ pip install torch transformers datasets accelerate peft trl bitsandbytes tensorb
 - Outputs per job, not shared filenames.
 
 **Back to:** [Main README](../README.md) · [Architecture Diagrams](../ARCHITECTURE-DIAGRAMS.md) · [Mock Interviews](../MOCK-INTERVIEWS-AND-RUBRICS.md)
+
+## Latest GenAI Trends (December 2026)
+| # | Template | What it demonstrates |
+|---|----------|----------------------|
+| 07 | [`07_verify_modern_genai_concepts.py`](07_verify_modern_genai_concepts.py) | 100% offline, standard-library checks (no API keys): KV-cache sizing and GQA/MLA savings, GRPO group-relative advantages, speculative decoding expected tokens per step, prompt-cache cost math, MoE active-vs-total ratio and weight memory, best-of-N probability, LoRA parameter count |
+
+```bash
+python starter-templates/07_verify_modern_genai_concepts.py
+```

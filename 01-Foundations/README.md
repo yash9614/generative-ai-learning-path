@@ -46,3 +46,8 @@ Spend time on the Transformer intuition notes above so attention and multi-head 
 **Next:** Move to `02-LangChain-Basics`.
 
 **Related practice:** [Flask upload & temp-file patterns](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#3-flask-upload-mime-and-temp-file-patterns) · [Mock Interview Track A](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-a--foundations--prompting-30-min)
+
+## Latest GenAI Trends: Reasoning Models & Modern Architectures (December 2026)
+**[REASONING-MODELS-AND-MODERN-ARCHITECTURES.md](REASONING-MODELS-AND-MODERN-ARCHITECTURES.md)** — reasoning models and test-time compute, RLVR and GRPO, reasoning distillation, sparse Mixture-of-Experts, KV-cache sizing with GQA/MQA/MLA, hybrid linear-attention/SSM models, long context (RoPE, YaRN, sparse attention), FP8/FP4/INT4 quantization, Diffusion Transformers and rectified flow, native multimodal/omni models, and a December 2026 open-weight landscape with Groq / Hugging Face / Ollama options.
+
+**Important questions:** [IMPORTANT-QUESTIONS.md §20](../IMPORTANT-QUESTIONS.md#reasoning-models--test-time-compute)

@@ -30,3 +30,8 @@ Master RAG and agents first. Fine-tuning is useful when you need a model that co
 - [QLoRA training & merge diagram](../ARCHITECTURE-DIAGRAMS.md#8-qlora-training-and-merge-flow)
 - [Hosted vs local HF pipelines, generation-parameter gotchas](../05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md#6-hosted-vs-local-hugging-face-models-in-langchain)
 - [Mock Interview Track C](../MOCK-INTERVIEWS-AND-RUBRICS.md#track-c--open-models--fine-tuning-30-min)
+
+## Latest GenAI Trends (December 2026)
+- [Modern post-training: SFT, DPO, RLVR/GRPO, LoRA/QLoRA/DoRA](../02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md#3-modern-post-training)
+- [Quantization formats FP8 / MXFP4 / NVFP4 / INT4 and open-weight landscape](../01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md#4-quantization-fp8-fp4-int4)
+- [Reasoning models, RLVR and GRPO](../01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md#2-reasoning-models-and-test-time-compute)

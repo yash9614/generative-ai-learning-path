@@ -14,6 +14,7 @@ A quick-reference for choosing approaches and avoiding common production pitfall
 | 8 | [UI Framework Choice](#8-ui-framework-choice) |
 | 9 | [Generation Parameters](#9-generation-parameters) |
 | 10 | [Production GenAI Pitfalls Checklist](#10-production-genai-pitfalls-checklist) |
+| 13 | [Latest GenAI Trends Decision Matrices (December 2026)](#13-latest-genai-trends-decision-matrices-december-2026) |
 
 ---
 
@@ -293,3 +294,59 @@ Guides: [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOAD
 | Retrieval relevance | No | Poor retrieval |
 
 Guides: [RAG Bootcamp Ingestion & Alternatives](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) · [LangGraph RAG & LangSmith](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md)
+
+---
+
+## 13. Latest GenAI Trends Decision Matrices (December 2026)
+
+Guides: [Reasoning Models & Modern Architectures](01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md) · [Modern Inference & Serving](05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md) · [Context Engineering & Modern Post-Training](02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md) · questions: [IMPORTANT-QUESTIONS.md §20](IMPORTANT-QUESTIONS.md#20-latest-genai-trends-december-2026-reasoning-architectures-inference-context--post-training).
+
+### Reasoning model vs standard instruct model
+
+| Situation | Prefer |
+|-----------|--------|
+| Multi-step math, code debugging, planning | Reasoning model (medium/high effort) |
+| Classification, extraction, formatting, simple Q&A | Instruct model or reasoning with low effort / thinking off |
+| Latency-critical chat | Instruct or low-effort reasoning; stream output |
+| Hard task, accuracy over latency | Reasoning + test-time scaling (best-of-N with verifier) |
+| Local / free tier with limited compute | Small distilled reasoning model or small instruct model |
+
+### Quantization format
+
+| Situation | Prefer |
+|-----------|--------|
+| Datacenter GPU serving, quality-sensitive | FP8 (or BF16 if memory allows) |
+| GPU serving with tight memory | INT4 AWQ / GPTQ, or FP4 (MXFP4/NVFP4) on supported hardware |
+| Laptop / CPU / Ollama | GGUF (e.g. Q4_K_M, Q5_K_M) |
+| Fine-tuning on a small GPU | QLoRA (bitsandbytes NF4 base + LoRA adapters) |
+| Long context / large batches | Also consider FP8 KV cache |
+
+### Serving engine
+
+| Need | Prefer |
+|------|--------|
+| Quick local experiments | Ollama |
+| CPU / edge, GGUF | llama.cpp |
+| High-throughput multi-user GPU serving | vLLM |
+| Heavy prefix reuse (agents, multi-turn), structured generation | SGLang |
+| No local GPU | Groq / Hugging Face Inference Providers (open-weight models) |
+
+### Post-training method
+
+| Goal | Prefer |
+|------|--------|
+| Teach format, style, domain tasks with examples | SFT (LoRA / QLoRA / DoRA) |
+| Align to preferences (chosen vs rejected) | DPO or variants |
+| Improve checkable reasoning (math, code) | RLVR with GRPO |
+| Bring reasoning to a small model | Distillation from a reasoning model |
+| Add changing knowledge | RAG / context engineering before fine-tuning |
+
+### Evaluation method
+
+| Output type | Prefer |
+|-------------|--------|
+| Exact answers, code, structured data | Programmatic checks (match, unit tests, schema) |
+| Open-ended text quality | LLM-as-a-judge with rubric, calibrated to humans |
+| Comparing two systems | Pairwise judge with randomized order + human spot checks |
+| RAG | Retrieval metrics (Hit@K) + groundedness/faithfulness judges |
+
