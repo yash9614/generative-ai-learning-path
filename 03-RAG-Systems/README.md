@@ -2,6 +2,24 @@
 
 Retrieval-Augmented Generation is the most practical skill for real applications.
 
+## Krish Naik RAG Bootcamp Guide (Recommended Start)
+
+**[KRISH-NAIK-RAG-BOOTCAMP-GUIDE.md](KRISH-NAIK-RAG-BOOTCAMP-GUIDE.md)** — Structured learning path based on the Ultimate RAG Bootcamp (LangChain + LangGraph + LangSmith).
+
+It organizes the full bootcamp into a clear progression:
+1. Data Ingestion & Parsing
+2. Chunking Strategies (including semantic chunking)
+3. Embeddings & Vector Stores
+4. Retrieval Techniques (dense, sparse, hybrid, MMR, reranking)
+5. Query Transformation (expansion, decomposition, HyDE)
+6. Advanced RAG Patterns (Corrective, Adaptive, Self-reflection, Multimodal, PageIndex, CAG)
+7. Agentic & LangGraph RAG
+8. Evaluation with LangSmith
+
+Includes a notebook map and recommended practice order.
+
+---
+
 ## Core Pipeline (Naive)
 1. Load documents
 2. Split into chunks (with overlap)
