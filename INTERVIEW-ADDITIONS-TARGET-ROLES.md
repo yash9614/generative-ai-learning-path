@@ -3,6 +3,8 @@
 > Fills gaps called out in review. Use with [IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md).  
 > Tag key: **Must** / **Good** / **Skip**
 
+**Answers:** [INTERVIEW-MUST-ANSWERS.md](INTERVIEW-MUST-ANSWERS.md) — 4–6 line answers for all 40 questions.
+
 ---
 
 ## Top 40 (start here)
@@ -65,6 +67,20 @@ Must-priority topics for target roles:
 31. How do you set latency and cost budgets?
 32. Why pgvector (or similar) in the same Postgres as app data?
 
+## H. RAG Hybrid / Eval (Must)
+
+33. When does hybrid search (dense + BM25) help?
+34. What does a reranker do and where does it sit?
+35. How do you measure retrieval quality?
+36. What is a practical way to evaluate generation groundedness?
+
+## I. Agent Design (Must)
+
+37. When would you use a single agent vs a multi-agent system?
+38. How do you design the escalation path in a support agent?
+39. What belongs in the agent’s system prompt vs in code?
+40. How do you debug an agent that took the wrong path?
+
 ---
 
 ## Legacy note
@@ -72,3 +88,5 @@ Questions about `SimpleSequentialChain`, `ConversationBufferMemory`, and older `
 
 ## Off-target (Skip unless asked)
 Fine-tuning deep dives, voice agents, Telegram bots, DataFrame agents — appendix material, not core for the target stack.
+
+Model-internals topics (MoE, MLA, speculative decoding, disaggregated prefill, FP4, rectified flow) are research/inference-engineer material and are **not** required for most app-layer GenAI roles. Keep them in an appendix if present.
