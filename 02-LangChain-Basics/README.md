@@ -58,3 +58,8 @@ Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshu
 ## RAG Bootcamp: Guardrails, Gateway & Updated LangChain
 
 The bootcamp's `langchain_updated/` notebooks (models, tools, messages, structured output, middleware) overlap the LangChain guides above. Its guardrails crash course and LiteLLM gateway tutorial are summarized in [LangGraph RAG Architectures & LangSmith Evaluation §10–11](../04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md#10-guardrails-with-langchain). Source: [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https://github.com/yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith) (RAG bootcamp course dump).
+
+## Latest GenAI Trends: Context Engineering, Protocols, Post-Training, Evaluation & Guardrails (December 2026)
+**[CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md](CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md)** — context engineering vs prompt engineering and the write/select/compress/isolate strategies, MCP and A2A overview, modern post-training (SFT → DPO → RLVR/GRPO), LoRA/QLoRA/DoRA with a TRL example, verifiable evaluation and LLM-as-a-judge (open-weight judge on Groq), and layered guardrails against prompt injection.
+
+**Important questions:** [IMPORTANT-QUESTIONS.md §20](../IMPORTANT-QUESTIONS.md#context-engineering-protocols-post-training-evaluation--guardrails)

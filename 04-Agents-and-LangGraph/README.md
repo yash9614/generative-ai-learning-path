@@ -71,3 +71,7 @@ Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshu
 
 - [LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md](LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) — RAG as a LangGraph graph and the modular end-to-end project, agentic RAG with retriever tools, Corrective RAG, Adaptive RAG, self-reflection, iterative retrieval, chain-of-thought and query-planning RAG, multi-source answer synthesis, RAG with persistent memory, multi-agent RAG patterns, guardrails, an LLM gateway with LiteLLM, and LangSmith tracing, datasets and evaluators.
 - Source: [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https://github.com/yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith) (RAG bootcamp course dump). Questions: [IMPORTANT-QUESTIONS.md §18](../IMPORTANT-QUESTIONS.md#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered).
+
+## Latest GenAI Trends (December 2026)
+- [Context engineering for agents, MCP & A2A overview, guardrails & prompt-injection defenses](../02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md)
+- [Modern inference & serving: prefix caching, structured outputs, speculative decoding](../05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md)

@@ -217,3 +217,18 @@ Source: [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https:
 - **[DIAGRAMS-TARGET-ROLES.md](DIAGRAMS-TARGET-ROLES.md)** — Transformer, hybrid→rerank, LangGraph, interrupt/resume, supervisor, MCP, FastAPI+Docker+pgvector, guardrails, eval loop.
 
 Priority stack for practice: **LangGraph, RAG, FastAPI, eval** — ahead of CrewAI / Chat-with-SQL / fine-tuning.
+
+---
+
+## Latest GenAI Trends & Up-to-Date Concepts (December 2026)
+
+Modern concepts that were missing or dated in the path, written open-weight first (Groq, Hugging Face, Ollama, vLLM, SGLang):
+
+| Guide | Topic |
+|-------|-------|
+| [01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md](01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md) | Reasoning models & test-time compute, RLVR, GRPO, reasoning distillation, sparse MoE, GQA/MLA KV cache, hybrid linear-attention/SSM models, RoPE/YaRN & sparse attention, FP8/FP4/INT4 quantization, Diffusion Transformers & rectified flow, native multimodal/omni models, December 2026 open-weight landscape |
+| [05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md](05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md) | vLLM (PagedAttention, continuous batching), SGLang (RadixAttention), KV-cache sizing & quantization, prefix/prompt caching cost math, prefill/decode disaggregation, speculative decoding (EAGLE, MTP, n-gram), structured & grammar-constrained outputs, serving metrics |
+| [02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md](02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md) | Context engineering vs prompt engineering (write/select/compress/isolate), MCP & A2A overview, post-training (SFT, DPO, RLVR/GRPO), LoRA/QLoRA/DoRA, verifiable evaluation & LLM-as-a-judge, guardrails & prompt-injection defenses |
+| [IMPORTANT-QUESTIONS.md §20](IMPORTANT-QUESTIONS.md#20-latest-genai-trends-december-2026-reasoning-architectures-inference-context--post-training) | 35 answered questions (T1–T35) and 9 Spot-the-Bug scenarios (S53–S61) |
+| [CHEATSHEET-AND-DECISION-MATRICES.md §13](CHEATSHEET-AND-DECISION-MATRICES.md#13-latest-genai-trends-decision-matrices-december-2026) | Reasoning vs instruct, quantization format, serving engine, post-training method, evaluation method |
+| [starter-templates/07_verify_modern_genai_concepts.py](starter-templates/07_verify_modern_genai_concepts.py) | Offline stdlib checks of KV-cache/MLA sizing, GRPO advantages, speculative decoding, prompt-cache cost, MoE ratios, best-of-N, LoRA parameter count |
