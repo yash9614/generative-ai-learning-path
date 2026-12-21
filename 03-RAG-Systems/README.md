@@ -2,7 +2,21 @@
 
 Retrieval-Augmented Generation is the most practical skill for real applications.
 
-## Krish Naik RAG Bootcamp Guide (Recommended Start)
+## Start Here (Recommended for Transition / Junior Roles)
+
+**[SIMPLE-RAG-PROJECT-GUIDE.md](SIMPLE-RAG-PROJECT-GUIDE.md)** — A clean, practical end-to-end RAG project you can build and explain.
+
+Includes:
+- Short, clear explanations of chunking, embeddings, retrieval, citations, and hallucination
+- A simple pipeline you can implement
+- A 30–45 second interview explanation
+- Common interview questions with short, speakable answers
+
+This is the highest-value starting point if you are moving from a non-technical background into Python / GenAI roles.
+
+---
+
+## Krish Naik RAG Bootcamp Guide (Full Curriculum)
 
 **[KRISH-NAIK-RAG-BOOTCAMP-GUIDE.md](KRISH-NAIK-RAG-BOOTCAMP-GUIDE.md)** — Structured learning path based on the Ultimate RAG Bootcamp (LangChain + LangGraph + LangSmith).
 
