@@ -1,9 +1,13 @@
 # Production RAG Guide
 
-**Naive RAG** = Retrieve + Generate.  
-**Production RAG** = Better Retrieval + Better Context + Reliable Generation + Evaluation + Monitoring.
+**Level 1 (starter):** See [SIMPLE-RAG-PROJECT-GUIDE.md](SIMPLE-RAG-PROJECT-GUIDE.md) for a minimal load → chunk → embed → retrieve → generate flow with citations.
 
-## Why Naive Fails
+**Level 2 (production):** This guide covers hybrid retrieval, reranking, evaluation with numbers, and operational practices that differentiate a real system from a demo.
+
+---
+
+## Why Naive RAG Fails
+
 | Problem | Symptom | Fix |
 |---------|---------|-----|
 | Vocabulary mismatch | Right doc exists but not retrieved | Query rewrite + hybrid search |
@@ -13,12 +17,13 @@
 | Unstable updates | Duplicate or missing chunks | Deterministic chunk IDs |
 
 ## Production Pipeline
-```
+
+```text
 User Query
    ↓
 Query Rewrite / Expansion
    ↓
-Hybrid Retrieval (dense + sparse)
+Hybrid Retrieval (dense + BM25)
    ↓
 Metadata Filtering
    ↓
@@ -31,70 +36,69 @@ LLM Generation
 Evaluation / Logging / Guardrails
 ```
 
-## Key Techniques (from modular scripts)
+---
 
-### 1. Ingestion & Stable IDs
-- Load PDF/TXT/MD
-- Add rich metadata (source, path, type, chunk_index)
-- Generate deterministic IDs: `sha256(source_path | position | content)`
-- Batch upsert into Pinecone (or any vector DB)
-- Use namespaces for isolation
+## 1. Hybrid Search (Dense + BM25 + RRF)
 
-### 2. Chunking
-- Prefer `RecursiveCharacterTextSplitter` (respects paragraphs → sentences → words)
-- Always use overlap (150–200 chars typical)
-- Structure-aware options: MarkdownHeaderTextSplitter, parent-child, semantic
+- **Dense retrieval** finds chunks with similar meaning.
+- **BM25** finds chunks with exact keyword matches.
+- **Reciprocal Rank Fusion (RRF)** combines the two ranked lists:
 
-### 3. Hybrid Search + Reciprocal Rank Fusion
 ```python
-# Dense (Pinecone) + Sparse (BM25)
-# Then RRF:
 score[doc] += 1 / (k + rank)   # k usually 60
 ```
-RRF is robust when the two retrievers disagree.
 
-### 4. Metadata Filtering
-Filter before or after retrieval:
-```python
-store.similarity_search(query, filter={"department": "support", "status": "active"})
-```
+RRF is robust when the retrievers disagree. In practice, hybrid + RRF often improves Hit@5 by 5–15 points over pure dense on mixed keyword/semantic queries.
 
-### 5. Reranking
-Retrieve top 20–50 with hybrid, then re-score with a cross-encoder (e.g. `BAAI/bge-reranker-v2-m3`) and keep top 5.
+## 2. Reranking
 
-### 6. Query Transformation
-Rewrite vague queries into clear search queries before embedding.
+Retrieve 20–50 candidates with hybrid search, then re-score them with a cross-encoder (e.g. `BAAI/bge-reranker-v2-m3`) and keep the top 5.
 
-### 7. Citations
-Return sources with the answer so users (and evaluators) can verify.
+Cross-encoders are slower but more accurate because they see the query and document together. The typical pattern is:
 
-### 8. Evaluation
-- **Retrieval**: Hit@K, MRR, nDCG against labeled questions
-- **Generation**: LLM-as-judge for groundedness + relevance + score (1–5)
-- Track latency, cost, and user feedback in production
+- Fast first-stage retrieval (hybrid) → high recall
+- Slower reranker → higher precision in the final context
 
-### 9. Multimodal
-Convert tables/charts into concise text descriptions before embedding so they become searchable.
+## 3. Evaluation with Numbers
 
-## Stack Used in the Reference Scripts
-- LangChain + LangChain-Pinecone
-- Pinecone (vector store + embeddings)
-- Groq (LLM)
-- rank-bm25 + sentence-transformers (hybrid + rerank)
-- Pydantic for structured judge output
+Build a golden set of 30–50 questions with known relevant chunks.
 
-## Interview Framing
-- “How do you improve retrieval quality?” → Hybrid + RRF + reranking + query rewrite
-- “How do you know your RAG is working?” → Evaluation set + LLM judge + monitoring
-- “How do you keep the index fresh?” → Stable IDs + incremental upserts + namespaces
-- “How do you reduce hallucinations?” → Citations + groundedness checks + better retrieval
+**Retrieval metrics:**
+- Hit@5: fraction of questions where at least one relevant chunk is in the top 5
+- MRR: average of 1/rank of the first relevant chunk
 
-## Must-Do Upgrade Path
-1. Build basic RAG (load → chunk → embed → retrieve → generate)
+**Generation metrics (RAGAS or LLM-as-judge):**
+- Faithfulness: is the answer supported by the context?
+- Answer Relevancy: does it address the question?
+
+Track these before and after adding hybrid search or a reranker so you can show improvement.
+
+Example interview line:  
+“Adding hybrid search and a reranker raised Hit@5 from 0.72 to 0.89 on our 40-question golden set.”
+
+## 4. Other Production Practices
+
+- **Stable chunk IDs:** `sha256(source | position | content)` so re-indexing updates instead of duplicating.
+- **Metadata filters:** department, status, version, date.
+- **Citations:** include source and page in the context and instruct the model to cite them.
+- **Query rewriting:** turn vague user questions into clearer search queries before retrieval.
+
+## 5. Upgrade Path
+
+1. Level 1: basic RAG with citations ([SIMPLE-RAG-PROJECT-GUIDE.md](SIMPLE-RAG-PROJECT-GUIDE.md))
 2. Add stable IDs + metadata
 3. Add hybrid search + RRF
 4. Add cross-encoder reranking
-5. Add a small evaluation set and measure Hit@5 + generation score
-6. Add citations and query rewriting
+5. Build a 30–50 question golden set and measure Hit@5 + Faithfulness
+6. Add query rewriting if needed
 
-This progression turns a demo into something you can confidently discuss in interviews and run for real users.
+This progression is what interviewers want to hear for production RAG roles.
+
+---
+
+## Interview Framing
+
+- “How do you improve retrieval quality?” → Hybrid + RRF + reranking + query rewrite
+- “How do you know your RAG is working?” → Golden set + Hit@K + Faithfulness
+- “How do you keep the index fresh?” → Stable IDs + incremental upserts
+- “How do you reduce hallucinations?” → Better retrieval + citations + groundedness checks
