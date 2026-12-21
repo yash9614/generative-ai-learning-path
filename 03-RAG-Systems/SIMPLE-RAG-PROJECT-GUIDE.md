@@ -83,38 +83,116 @@ Ways to reduce it:
 
 ---
 
-## Minimal code pattern (conceptual)
+## Complete code example
 
 ```python
-# 1. Load and split
+import os
+from dotenv import load_dotenv
+
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain_chroma import Chroma
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnablePassthrough
+
+load_dotenv()  # expects OPENAI_API_KEY in .env
+
+# ---------- 1. Load and split ----------
+loader = PyPDFLoader("policy.pdf")
+docs = loader.load()
+
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=200
+)
+chunks = splitter.split_documents(docs)
+
+# ---------- 2. Embed and store ----------
+embeddings = OpenAIEmbeddings()
+vectorstore = Chroma.from_documents(
+    documents=chunks,
+    embedding=embeddings,
+    persist_directory="./chroma_db"  # optional: save to disk
+)
+
+retriever = vectorstore.as_retriever(search_kwargs={"k": 4})
+
+# ---------- 3. Prompt that asks for citations ----------
+prompt = ChatPromptTemplate.from_template("""
+Answer the question using only the context below.
+If the answer is not in the context, say "I don't know".
+Mention the page number(s) from the metadata when possible.
+
+Context:
+{context}
+
+Question: {question}
+""")
+
+llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+
+def format_docs(docs):
+    return "\n\n".join(
+        f"Page {doc.metadata.get('page', '?')}: {doc.page_content}"
+        for doc in docs
+    )
+
+# ---------- 4. RAG chain ----------
+rag_chain = (
+    {
+        "context": retriever | format_docs,
+        "question": RunnablePassthrough()
+    }
+    | prompt
+    | llm
+    | StrOutputParser()
+)
+
+# ---------- 5. Ask a question ----------
+question = "What is the return policy for damaged items?"
+answer = rag_chain.invoke(question)
+print(answer)
+```
+
+### What the code does (step by step)
+
+1. **Load** the PDF and keep page numbers in metadata.
+2. **Split** into chunks of ~1000 characters with 200-character overlap.
+3. **Embed** the chunks and store them in Chroma.
+4. **Retrieve** the 4 most similar chunks for a question.
+5. **Format** the chunks so the model sees the page number.
+6. **Prompt** the model to answer only from the context and cite pages.
+7. **Generate** the final answer.
+
+---
+
+## Smaller pieces you can test separately
+
+**Just load and split:**
+```python
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 loader = PyPDFLoader("policy.pdf")
 docs = loader.load()
+print(f"Loaded {len(docs)} pages")
 
-splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
 chunks = splitter.split_documents(docs)
-
-# 2. Embed and store (example with Chroma)
-from langchain_openai import OpenAIEmbeddings
-from langchain_chroma import Chroma
-
-vectorstore = Chroma.from_documents(
-    documents=chunks,
-    embedding=OpenAIEmbeddings()
-)
-
-# 3. Retrieve and answer
-retriever = vectorstore.as_retriever(search_kwargs={"k": 4})
-
-# Later, for a question:
-relevant_chunks = retriever.invoke("What is the return policy?")
-# Send relevant_chunks + question to the LLM with instruction:
-# "Answer only from the context. Cite the page numbers."
+print(f"Created {len(chunks)} chunks")
+print(chunks[0].page_content[:200])
+print(chunks[0].metadata)
 ```
 
-You do not need to memorize the exact code. You need to understand the flow.
+**Just retrieve (no LLM yet):**
+```python
+retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
+results = retriever.invoke("return policy")
+for doc in results:
+    print(doc.metadata.get("page"), doc.page_content[:150])
+```
 
 ---
 
