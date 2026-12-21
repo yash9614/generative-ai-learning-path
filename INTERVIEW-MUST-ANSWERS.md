@@ -56,7 +56,7 @@ When multiple agents or applications need the same triage logic (for example, a 
 (Placeholder — fill after Project 1) I built a support-ticket triage agent. It loads historical tickets, classifies the issue type and priority with an LLM, retrieves relevant policy documents via RAG, and either auto-responds or escalates. I exposed it with FastAPI, containerized it with Docker, and evaluated it on a small golden set of past tickets.
 
 **14. Why move from support to AI / agentic systems?**  
-In support I saw the same repetitive questions and escalation patterns every day. I want to build systems that handle the routine cases accurately so humans can focus on complex issues. My support experience gives me a clear sense of what good triage, citations, and escalation actually look like for users.
+In support I handled high-volume inquiries and saw the same patterns around order issues, policy questions, and escalations. I reduced escalation volume by identifying policy gaps and streamlining workflows. I want to build systems that handle the routine cases accurately so humans can focus on complex issues. My experience with CSAT, SLAs, and escalation management gives me a clear sense of what good triage, citations, and hand-offs look like for customers.
 
 **15. What would you do differently if you rebuilt it?**  
 (Placeholder) I would add hybrid retrieval and a reranker earlier, measure retrieval quality on a golden set before optimizing generation, and design the escalation path with explicit human-in-the-loop interrupts from the start.
@@ -162,4 +162,4 @@ Look at the trace (LangSmith or equivalent). Check which tools were called, with
 
 ---
 
-*Behavioral answers for 14 can be strengthened with specific CSAT / SLA / escalation examples from Amazon support experience once Project 1 is built.*
+*Behavioral answer 14 now includes concrete support context (escalation reduction, CSAT/SLA awareness). Project-specific answers 13, 15, and 16 should be updated once Project 1 exists.*
