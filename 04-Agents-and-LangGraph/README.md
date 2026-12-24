@@ -2,6 +2,16 @@
 
 Move from simple chains to **stateful agents** that can use tools and make decisions.
 
+## Hands-on Practical Companions (Codebasics)
+
+**[CODEBASICS-PRACTICAL-COMPANIONS.md](CODEBASICS-PRACTICAL-COMPANIONS.md)** — Progressive LangGraph crash course notebooks, CrewAI crash course, MCP exercise, and end-to-end project patterns (HR Assist, Travel Assistant, etc.) from [bode_casics_aigen](https://github.com/yash9614/bode_casics_aigen).
+
+Adapted runnable examples live in [`examples/codebasics-companions/`](../examples/codebasics-companions/README.md) (simple graph, HITL approval, MCP server, HR Assist skeleton).
+
+Work through the LangGraph crash course (especially notebooks 1–5 and the HITL example) as the hands-on track for this stage, then deepen with the notes below and the companion agentic path.
+
+---
+
 ## Key Ideas
 
 - Tools / function calling (OpenAI function calling + LangChain `@tool`)
@@ -32,6 +42,7 @@ Adapted from the `full-stack-ai-with-python` reference (`langraph_learn`, `weath
 
 - Progressive notebooks: [sourangshupal/langraph-tutorials](https://github.com/sourangshupal/langraph-tutorials)
 - Hands-on + diagrams: [d-hackmt/langgraph-life](https://github.com/d-hackmt/langgraph-life)
+- **Codebasics practical companions:** [CODEBASICS-PRACTICAL-COMPANIONS.md](CODEBASICS-PRACTICAL-COMPANIONS.md)
 - Clean concept extract (hybrid RAG, LangGraph + MCP, multi-agent, GraphRAG): [PYTHON-FOR-GENAI-CONCEPTS.md](https://github.com/yash9614/agentic-ai-learning-path/blob/main/reference/PYTHON-FOR-GENAI-CONCEPTS.md)
 
 ## Telusko Course Mapping
@@ -47,6 +58,7 @@ Adapted from the `full-stack-ai-with-python` reference (`langraph_learn`, `weath
 
 1. `getting-started-langgraph.ipynb`
 2. `langgraph-chatbot-with-tools.ipynb` ← Highest priority
+3. Codebasics LangGraph crash course (1–5 + HITL) via [CODEBASICS-PRACTICAL-COMPANIONS.md](CODEBASICS-PRACTICAL-COMPANIONS.md)
 
 ## What you should be able to do
 
