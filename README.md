@@ -276,3 +276,10 @@ These topics are useful but **lower priority for app-layer GenAI / RAG / agent r
 - **AutoGen** — Microsoft's multi-agent conversation framework; compare its agent-chat patterns with LangGraph and CrewAI.
 - **Kubernetes** — orchestrates containers for production deployment and scaling of APIs, workers and vector databases beyond docker-compose.
 - **Amazon Bedrock / AgentCore** — AWS managed foundation-model access and agent runtime/deployment services for cloud production.
+
+
+> **Go deeper:** [`agentic-ai-learning-path`](https://github.com/yash9614/agentic-ai-learning-path) is the single home for MCP, A2A and LangSmith depth. The links below point to files on its `main` branch, which exist once the sessions 33–34 pull request there is merged.
+> - Course MCP project (tools, prompts, resources, templates, subscriptions; HTTP and stdio): [examples/course-mcp-project](https://github.com/yash9614/agentic-ai-learning-path/blob/main/examples/course-mcp-project/README.md)
+> - Course A2A project and A2A auth project (401 vs `REJECTED`, action-level scopes): [examples/course-a2a-project](https://github.com/yash9614/agentic-ai-learning-path/blob/main/examples/course-a2a-project/README.md) · [examples/course-a2a-auth-project](https://github.com/yash9614/agentic-ai-learning-path/blob/main/examples/course-a2a-auth-project/README.md)
+> - LangSmith RAG tracing and evaluation demo (synthetic dataset, `client.evaluate`, P50/P99): [examples/langsmith-rag-eval](https://github.com/yash9614/agentic-ai-learning-path/blob/main/examples/langsmith-rag-eval/README.md)
+> - Guides: [MCP prompts, resources, subscriptions and gaps](https://github.com/yash9614/agentic-ai-learning-path/blob/main/07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) · [A2A and MCP interoperability](https://github.com/yash9614/agentic-ai-learning-path/blob/main/07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md) · [LangSmith guide](https://github.com/yash9614/agentic-ai-learning-path/blob/main/06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md)
