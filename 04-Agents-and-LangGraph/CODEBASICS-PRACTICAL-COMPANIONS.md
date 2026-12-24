@@ -29,7 +29,16 @@ Clean, progressive, runnable notebooks that map well to Stage 4:
 3. Adapt the HITL pattern to your own tools (the stock-buying example is a good starting point).
 4. Then deepen with the LangGraph mechanics notes in this path and the agentic path.
 
-**Adapted clean examples** (keys from environment, Groq-friendly where possible) live in [`examples/codebasics-companions/`](../../examples/codebasics-companions/) of this repo.
+**Adapted clean examples** (keys from environment, Groq-friendly where possible) live in [`examples/codebasics-companions/langgraph/`](../../examples/codebasics-companions/langgraph/):
+
+- `01_simple_graph.py`
+- `02_conditional_edges.py`
+- `04_tool_call.py`
+- `05_tool_agent.py`
+- `06_memory.py`
+- `08_hitl_approval.py`
+
+Start with these for a key-free-friendly hands-on track.
 
 ---
 
@@ -75,7 +84,9 @@ High-signal project shapes from the Codebasics materials:
 **Recommended incorporation:**
 - Use the domain framing and tool design from HR Assist or Travel Assistant when building the priority projects in the agentic path (support-ticket triage) or your own portfolio pieces.
 - Prefer LangGraph + FastAPI + Docker + evaluation over pure notebook demos for final projects.
-- A simplified HR Assist skeleton (LangGraph + MCP tools) is sketched in [`examples/codebasics-companions/hr-assist-skeleton/`](../../examples/codebasics-companions/hr-assist-skeleton/).
+- Simplified skeletons:
+  - HR Assist: [`examples/codebasics-companions/hr-assist-skeleton/`](../../examples/codebasics-companions/hr-assist-skeleton/) (MCP server + agent outline)
+  - Travel Assistant: [`examples/codebasics-companions/travel-assistant-skeleton/`](../../examples/codebasics-companions/travel-assistant-skeleton/)
 
 ---
 
@@ -89,10 +100,10 @@ High-signal project shapes from the Codebasics materials:
 
 ## Recommended Order of Incorporation
 
-1. Work through the **LangGraph crash course** notebooks (1–5 + HITL).
+1. Work through the **LangGraph crash course** notebooks (1–5 + HITL) or the adapted `.py` files in `examples/codebasics-companions/langgraph/`.
 2. Build a small agent using the patterns, then add memory and a simple interrupt.
 3. Complete the **MCP exercise** as a starter.
-4. Study one full project pattern (HR Assist or Travel Assistant) for domain framing.
+4. Study one full project pattern (HR Assist or Travel Assistant) for domain framing and extend the skeletons.
 5. Return to the deeper notes in this path and the agentic path for production concerns (evaluation, durable checkpoints, security, observability).
 6. Optionally explore the CrewAI crash course.
 
