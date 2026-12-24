@@ -64,3 +64,16 @@ pip install torch transformers datasets accelerate peft trl bitsandbytes tensorb
 ```bash
 python starter-templates/07_verify_modern_genai_concepts.py
 ```
+
+## Review Additions
+| File | What it demonstrates |
+|------|----------------------|
+| [smoke_test_imports.py](smoke_test_imports.py) | Imports every starter's dependencies (and loads each starter module) without API keys; confirms legacy `langchain.chains` imports fail on LangChain 1.x and work from `langchain-classic` |
+| [mcp_learning_server.py](mcp_learning_server.py) · [mcp_learning_client.py](mcp_learning_client.py) | MCP tools, resource, resource template and prompt with the official `mcp` SDK over stdio |
+
+Starters 01 and 02 now build the retrieval chain with LCEL (`RunnableParallel` + `RunnablePassthrough.assign`) so they work on LangChain 1.x; starter 01 defaults to Groq + local Hugging Face embeddings (`--provider openai` for OpenAI).
+
+```bash
+python starter-templates/smoke_test_imports.py
+python starter-templates/mcp_learning_client.py
+```

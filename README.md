@@ -64,7 +64,9 @@ Create a `.env` file:
 OPENAI_API_KEY=sk-...
 GROQ_API_KEY=your_key_here
 HUGGINGFACEHUB_API_TOKEN=your_token_here
-LANGCHAIN_API_KEY=your_langsmith_key
+LANGSMITH_API_KEY=your_langsmith_key
+LANGSMITH_TRACING=true
+# (LANGCHAIN_API_KEY / LANGCHAIN_TRACING_V2 are legacy aliases for the LANGSMITH_* names)
 ```
 
 ---
@@ -73,12 +75,12 @@ LANGCHAIN_API_KEY=your_langsmith_key
 
 | Stage | Folder | Focus | Time Estimate |
 |-------|--------|-------|---------------|
-| 1 | `01-Foundations` | NLP basics, **tokenization**, embeddings, RNNs, transformers, first LLM API calls | 1–2 weeks |
-| 2 | `02-LangChain-Basics` | Chains, prompts, memory, LCEL, OpenAI SDK, Pydantic structured output | 1 week |
-| 3 | `03-RAG-Systems` | Document Q&A, conversational RAG, **production RAG** (hybrid, rerank, eval) | 1–2 weeks |
-| 4 | `04-Agents-and-LangGraph` | Tool calling, stateful agents, reducers, subgraphs, HITL, routing | 1–2 weeks |
-| 5 | `05-Advanced-Projects` | Multi-agent (CrewAI), SQL chat, search engines | 1 week |
-| 6 | `06-Fine-tuning-HuggingFace` | HF endpoints, HF pipelines (multimodal), fine-tuning Gemma | Optional |
+| 1 | `01-Foundations` | NLP basics, **tokenization**, embeddings, RNNs, transformers, first LLM API calls (OpenAI-compatible APIs, multimodal input) | 1–2 weeks |
+| 2 | `02-LangChain-Basics` | Prompt patterns, LCEL & Runnables, LangChain 1.x packages, memory, Pydantic structured output, context engineering | 1 week |
+| 3 | `03-RAG-Systems` | Simple → production RAG (hybrid, rerank, eval), vector stores (Chroma, FAISS, Qdrant, Pinecone, Weaviate, **pgvector**), LlamaIndex, queued RAG, LangSmith + RAGAS evaluation — see the [RAG Learning Path](03-RAG-Systems/RAG-LEARNING-PATH.md) | 1–2 weeks |
+| 4 | `04-Agents-and-LangGraph` | Tool calling, LangGraph state, reducers, parallel fan-out, `Send`, subgraphs, interrupts/HITL, checkpointing, streaming, LangChain agents & middleware, memory (mem0), MCP & A2A, OpenAI Agents SDK | 1–2 weeks |
+| 5 | `05-Advanced-Projects` | App projects (interview question creator, Chainlit, Telegram), CrewAI multi-agent guide, FastAPI deployment with Docker + pgvector; voice agents and local serving | 1 week |
+| 6 | `06-Fine-tuning-HuggingFace` | HF pipelines (multimodal), running open/quantized models locally, LoRA/QLoRA fine-tuning | Optional (appendix for app roles) |
 
 ---
 
@@ -232,3 +234,45 @@ Modern concepts that were missing or dated in the path, written open-weight firs
 | [IMPORTANT-QUESTIONS.md §20](IMPORTANT-QUESTIONS.md#20-latest-genai-trends-december-2026-reasoning-architectures-inference-context--post-training) | 35 answered questions (T1–T35) and 9 Spot-the-Bug scenarios (S53–S61) |
 | [CHEATSHEET-AND-DECISION-MATRICES.md §13](CHEATSHEET-AND-DECISION-MATRICES.md#13-latest-genai-trends-decision-matrices-december-2026) | Reasoning vs instruct, quantization format, serving engine, post-training method, evaluation method |
 | [starter-templates/07_verify_modern_genai_concepts.py](starter-templates/07_verify_modern_genai_concepts.py) | Offline stdlib checks of KV-cache/MLA sizing, GRPO advantages, speculative decoding, prompt-cache cost, MoE ratios, best-of-N, LoRA parameter count |
+
+---
+
+## Review Fixes: LangChain 1.x, LangGraph Depth, MCP, Evaluation, pgvector, Crews & Deployment
+
+Fixes and additions based on an external review of this repo. All changes are additive except in-place fixes of broken imports and the README stage table / env var name.
+
+| Review item | Where |
+|-------------|-------|
+| Broken `langchain.chains` imports rewritten with LCEL; legacy path via `langchain-classic` | [Starter 01](starter-templates/01_rag_chroma_citations.py) · [Starter 02](starter-templates/02_fastapi_pdf_qa_csv.py) · [Vector Stores, LlamaIndex & RAG Apps §4](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md#4-modern-rag-chain-lcel) |
+| Import smoke test (no API keys) | [starter-templates/smoke_test_imports.py](starter-templates/smoke_test_imports.py) |
+| LangGraph: parallel + reducer, interrupts/HITL, subgraphs, `Command`/`Send`, SQLite/Postgres checkpointers, streaming | [LangGraph Workflows §4–10](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers) |
+| MCP guide with runnable server + client, A2A section | [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) · [server](starter-templates/mcp_learning_server.py) · [client](starter-templates/mcp_learning_client.py) |
+| LangSmith + RAGAS evaluation; `LANGSMITH_*` env names | [LangSmith & RAGAS Evaluation](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md) |
+| pgvector guide and one ordered RAG path | [pgvector Guide](03-RAG-Systems/PGVECTOR-GUIDE.md) · [RAG Learning Path](03-RAG-Systems/RAG-LEARNING-PATH.md) · [Production RAG Guide §6–11](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md#6-chunking-in-production) |
+| CrewAI guide | [CrewAI Multi-Agent](05-Advanced-Projects/CREWAI-MULTI-AGENT.md) |
+| OpenAI Agents SDK guide | [OpenAI Agents SDK](04-Agents-and-LangGraph/OPENAI-AGENTS-SDK.md) |
+| FastAPI deployment with Dockerfile + compose (app + pgvector) | [FastAPI Deployment with Docker](05-Advanced-Projects/FASTAPI-DEPLOYMENT-DOCKER.md) |
+| Interview questions | [IMPORTANT-QUESTIONS.md §21](IMPORTANT-QUESTIONS.md#21-review-fixes-langchain-1x-lcel-langgraph-depth-mcp-evaluation-pgvector-crews-and-deployment) |
+
+---
+
+## Appendix / Advanced and Specialist Topics
+
+These topics are useful but **lower priority for app-layer GenAI / RAG / agent roles**. They stay in place (no files moved) and are grouped here for orientation. See also [APPENDIX-MODEL-INTERNALS.md](APPENDIX-MODEL-INTERNALS.md).
+
+| Topic | Where | Why appendix |
+|-------|-------|--------------|
+| Reasoning models, MoE, MLA, quantization formats, diffusion | [01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md](01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md) | Model internals; high-level knowledge is enough for app roles |
+| Inference serving (vLLM, SGLang, speculative decoding) | [05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md](05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md) | Inference-engineering focus |
+| Voice agents, local Ollama serving | [05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md) | Specialist app type |
+| Telegram bot, Chainlit UI | [05-Advanced-Projects/GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md) · [starters 03–04](starter-templates/README.md) | UI choices, not core |
+| DataFrame agents | [04-Agents-and-LangGraph/DATAFRAME-AGENTS.md](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) | Niche |
+| Fine-tuning, Hugging Face pipelines | [06-Fine-tuning-HuggingFace](06-Fine-tuning-HuggingFace/README.md) | Good to know; RAG/agents/eval come first |
+
+### Next to learn (not yet covered)
+
+- **Langfuse** — open-source LLM observability and evaluation (tracing, scores, datasets); a self-hostable alternative/complement to LangSmith.
+- **DSPy** — framework that *programs* LM pipelines as modules and optimizes prompts/weights automatically instead of hand-tuning prompt text.
+- **AutoGen** — Microsoft's multi-agent conversation framework; compare its agent-chat patterns with LangGraph and CrewAI.
+- **Kubernetes** — orchestrates containers for production deployment and scaling of APIs, workers and vector databases beyond docker-compose.
+- **Amazon Bedrock / AgentCore** — AWS managed foundation-model access and agent runtime/deployment services for cloud production.
