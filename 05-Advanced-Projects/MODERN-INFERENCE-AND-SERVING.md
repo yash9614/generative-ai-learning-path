@@ -290,6 +290,6 @@ Latency and throughput trade off: larger batches raise throughput but can increa
 5. Request JSON that matches a Pydantic schema and validate the response.
 
 ## Important Questions
-See [IMPORTANT-QUESTIONS.md §20 → Modern inference & serving](../IMPORTANT-QUESTIONS.md#modern-inference--serving).
+See [Appendix: model-internals questions (was IMPORTANT-QUESTIONS.md §20) → Modern inference & serving](../APPENDIX-MODEL-INTERNALS.md#modern-inference--serving).
 
 **Back to:** [05-Advanced-Projects](README.md) · [Main README](../README.md)

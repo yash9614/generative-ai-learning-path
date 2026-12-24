@@ -45,7 +45,7 @@ Pick at least one and extend it.
 ## Latest GenAI Trends: Modern Inference & Serving (December 2026)
 **[MODERN-INFERENCE-AND-SERVING.md](MODERN-INFERENCE-AND-SERVING.md)** — why serving engines matter (continuous batching, PagedAttention, prefix caching, RadixAttention), prefill vs decode, KV-cache memory and concurrency, prompt-cache cost math, disaggregated prefill/decode, speculative decoding (EAGLE, MTP, n-gram), constrained structured outputs with Groq / Hugging Face examples, engine selection and serving metrics.
 
-**Important questions:** [IMPORTANT-QUESTIONS.md §20](../IMPORTANT-QUESTIONS.md#modern-inference--serving)
+**Important questions:** [Appendix: model-internals questions (was IMPORTANT-QUESTIONS.md §20)](../APPENDIX-MODEL-INTERNALS.md#modern-inference--serving)
 
 ## Review Additions: CrewAI & Deployment
 - **[CREWAI-MULTI-AGENT.md](CREWAI-MULTI-AGENT.md)** — agents, tasks, crews, sequential/hierarchical processes, tools, flows, Groq LLM config.

@@ -246,7 +246,7 @@ No single guardrail is sufficient; combine deterministic checks with model-based
 5. Write three indirect prompt-injection test cases for a RAG app and add delimiters + output validation.
 
 ## Important Questions
-See [IMPORTANT-QUESTIONS.md §20 → Context engineering, protocols, post-training, eval & guardrails](../IMPORTANT-QUESTIONS.md#context-engineering-protocols-post-training-evaluation--guardrails).
+See [Appendix: model-internals questions (was IMPORTANT-QUESTIONS.md §20) → Context engineering, protocols, post-training, eval & guardrails](../APPENDIX-MODEL-INTERNALS.md#context-engineering-protocols-post-training-evaluation--guardrails).
 
 **Back to:** [02-LangChain-Basics](README.md) · [Main README](../README.md)
 

@@ -560,5 +560,5 @@ In FastAPI, use `async for chunk in app.astream(...)` and return a `StreamingRes
 | `Command` / `Send` | §7 |
 | Streaming (sync + async) | §9 |
 
-Interview answers: [INTERVIEW-ADDITIONS-TARGET-ROLES.md §A](../INTERVIEW-ADDITIONS-TARGET-ROLES.md#a-langgraph-depth-must) · [IMPORTANT-QUESTIONS.md §21](../IMPORTANT-QUESTIONS.md#21-review-fixes-langchain-1x-lcel-langgraph-depth-mcp-evaluation-pgvector-crews-and-deployment).
+Interview answers: [INTERVIEW-ADDITIONS-TARGET-ROLES.md §A](../INTERVIEW-ADDITIONS-TARGET-ROLES.md#a-langgraph-depth-must) · [IMPORTANT-QUESTIONS.md §4 → LangGraph depth](../IMPORTANT-QUESTIONS.md#langgraph-depth).
 

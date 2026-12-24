@@ -51,6 +51,15 @@ See `03-RAG-Systems/PRODUCTION-RAG-GUIDE.md` for the exact patterns.
 
 **Challenge:** Add conversation memory so follow-up questions work, and measure the improvement from hybrid + reranking.
 
+**Results: to be filled from Project 1.** Record your own measured numbers here after running the evaluation; do not copy example numbers from the guides, and only quote measured results in interviews.
+
+| Metric | Baseline (dense only) | + Hybrid (RRF) | + Hybrid + reranker | Golden set size |
+|--------|-----------------------|----------------|---------------------|-----------------|
+| Hit@5 | _to be measured_ | _to be measured_ | _to be measured_ | _N_ |
+| MRR | _to be measured_ | _to be measured_ | _to be measured_ | _N_ |
+| Faithfulness (RAGAS / LLM-as-judge) | _to be measured_ | _to be measured_ | _to be measured_ | _N_ |
+| Answer relevancy | _to be measured_ | _to be measured_ | _to be measured_ | _N_ |
+
 ---
 
 ## 4. LangGraph + Vector Store Routing

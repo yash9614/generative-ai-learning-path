@@ -9,7 +9,7 @@ Use with [INTERVIEW-ADDITIONS-TARGET-ROLES.md](INTERVIEW-ADDITIONS-TARGET-ROLES.
 ## A. LangGraph Depth
 
 **1. How does `interrupt()` work and how do you resume with `Command(resume=...)`?**  
-`interrupt()` pauses the graph and returns control to the caller, storing the current state via the checkpointer. You later resume by invoking the graph with `Command(resume=value)`. The value is passed back to the interrupted node so it can continue. This is the standard pattern for human-in-the-loop approval.
+`interrupt()` pauses the graph and returns control to the caller, storing the current state via the checkpointer. You later resume by invoking the graph with `Command(resume=value)`. On resume, the interrupted node **re-runs from its start**, and `interrupt()` then returns the resume value, so keep side effects before the interrupt idempotent or move them after it (or into a separate node). Resuming needs the same `thread_id` and a checkpointer. This is the standard pattern for human-in-the-loop approval.
 
 **2. When do you use `Command(update, goto)` vs a normal edge?**  
 Use a normal edge for fixed, predictable transitions. Use `Command(update=..., goto=...)` when a node needs to both update state and dynamically choose the next node (for example, after a tool call or a decision). It keeps routing logic inside the node instead of a separate conditional edge.
@@ -18,7 +18,7 @@ Use a normal edge for fixed, predictable transitions. Use `Command(update=..., g
 `Send` lets a node dynamically dispatch work to multiple instances of another node in parallel. Each `Send` carries its own input. After all parallel nodes finish, a reducer combines their outputs. This is the LangGraph way to implement map-reduce.
 
 **4. How do parallel nodes + reducers work? Give a custom reducer example.**  
-When multiple nodes write to the same state key in parallel, a reducer decides how to combine the updates. The default is to overwrite. A custom reducer (e.g. `operator.add` or a function that merges lists/dicts) appends or merges instead. Example: a reducer that concatenates lists of retrieved documents from parallel retrievers.
+When multiple nodes write to the same state key in the same step (in parallel), a reducer decides how to combine the updates. Without a reducer, LangGraph raises `InvalidUpdateError` ("Can receive only one value per step"); overwriting (last value wins) only happens across sequential steps. A custom reducer (e.g. `operator.add` or a function that merges lists/dicts) appends or merges instead. Example: a reducer that concatenates lists of retrieved documents from parallel retrievers.
 
 **5. Why a durable checkpointer (SQLite/Postgres) instead of in-memory?**  
 In-memory checkpointers lose state on restart and do not work across processes. A durable checkpointer (SQLite or Postgres) lets you resume long-running or human-in-the-loop workflows after crashes, deployments, or from different workers. It is required for production HITL and multi-turn agents.
@@ -56,7 +56,7 @@ When multiple agents or applications need the same triage logic (for example, a 
 (Placeholder — fill after Project 1) I built a support-ticket triage agent. It loads historical tickets, classifies the issue type and priority with an LLM, retrieves relevant policy documents via RAG, and either auto-responds or escalates. I exposed it with FastAPI, containerized it with Docker, and evaluated it on a small golden set of past tickets.
 
 **14. Why move from support to AI / agentic systems?**  
-In support I handled high-volume inquiries and saw the same patterns around order issues, policy questions, and escalations. I reduced escalation volume by identifying policy gaps and streamlining workflows. I want to build systems that handle the routine cases accurately so humans can focus on complex issues. My experience with CSAT, SLAs, and escalation management gives me a clear sense of what good triage, citations, and hand-offs look like for customers.
+In support I handled high-volume inquiries and saw the same patterns around order issues, policy questions, and escalations. [Your measured result — optional: e.g. how you reduced escalations or improved a support metric, only if you measured it.] I want to build systems that handle the routine cases accurately so humans can focus on complex issues. My experience with CSAT, SLAs, and escalation management gives me a clear sense of what good triage, citations, and hand-offs look like for customers.
 
 **15. What would you do differently if you rebuilt it?**  
 (Placeholder) I would add hybrid retrieval and a reranker earlier, measure retrieval quality on a golden set before optimizing generation, and design the escalation path with explicit human-in-the-loop interrupts from the start.
@@ -162,4 +162,4 @@ Look at the trace (LangSmith or equivalent). Check which tools were called, with
 
 ---
 
-*Behavioral answer 14 now includes concrete support context (escalation reduction, CSAT/SLA awareness). Project-specific answers 13, 15, and 16 should be updated once Project 1 exists.*
+*Behavioral answer 14 includes support context (CSAT/SLA awareness); any metric in it must be your own measured result, labelled as such. Project-specific answers 13, 15, and 16 should be updated once Project 1 exists.*

@@ -1,12 +1,13 @@
 # 🎤 Mock Interviews & Grading Rubrics
 
-Three timed mock interview tracks built from this repo's materials. Run each track out loud (or with a friend / another assistant acting as interviewer), time yourself, then grade with the rubric.
+Four timed mock interview tracks built from this repo's materials. Run each track out loud (or with a friend / another assistant acting as interviewer), time yourself, then grade with the rubric.
 
 | Track | Focus | Length | Best after |
 |-------|-------|--------|------------|
 | [Track A — Foundations & Prompting](#track-a--foundations--prompting-30-min) | Tokens, API parameters, prompting, LangChain basics | 30 min | Stages 01–02 |
 | [Track B — RAG & Agents Systems Design](#track-b--rag--agents-systems-design-45-min) | RAG design, vector stores, LlamaIndex, queues, agents, app state | 45 min | Stages 03–05 |
 | [Track C — Open Models & Fine-Tuning](#track-c--open-models--fine-tuning-30-min) | Local/quantized models, HF pipelines, QLoRA, classification | 30 min | Stage 06 |
+| [Track D — LangGraph, MCP & Behavioral](#track-d--langgraph-mcp--behavioral-45-min) | LangGraph depth (reducers, interrupts, checkpointers, streaming), MCP & A2A, project story and behavioral answers | 45 min | Stage 04 + [Must Interview Answers](INTERVIEW-MUST-ANSWERS.md) |
 
 Companion material: [Important Questions](IMPORTANT-QUESTIONS.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) · [Starter Templates](starter-templates/README.md) · [Architecture Diagrams](ARCHITECTURE-DIAGRAMS.md)
 
@@ -90,6 +91,27 @@ Guides: [HF Pipeline Basics](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) �
 
 ---
 
+## Track D — LangGraph, MCP & Behavioral (45 min)
+
+Guides: [LangGraph Workflows & Checkpointing §4–10](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers) · [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) · [OpenAI Agents SDK](04-Agents-and-LangGraph/OPENAI-AGENTS-SDK.md) · [LangSmith & RAGAS Evaluation](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md) · Answers: [Must Interview Answers §A–C](INTERVIEW-MUST-ANSWERS.md#a-langgraph-depth) · [Diagrams 3, 4, 6, 10](DIAGRAMS-TARGET-ROLES.md)
+
+| # | Time | Question | Strong answer includes | Weak answer looks like | Follow-up probe |
+|---|------|----------|------------------------|------------------------|-----------------|
+| D1 | 4 min | How do parallel nodes and reducers work in LangGraph? Give a custom reducer example. | Parallel branches run in one superstep; concurrent writes to the same key need a reducer (`Annotated[list, operator.add]`); without one LangGraph raises `InvalidUpdateError`; overwriting only happens across sequential steps; reducer must be associative for deterministic merges | "The default is to overwrite" | What happens if two branches write different values to a key with no reducer? |
+| D2 | 5 min | Explain `interrupt()` and resuming with `Command(resume=...)`. | `interrupt(payload)` checkpoints state and returns the payload under `__interrupt__`; resume the same `thread_id` with `Command(resume=value)`; the interrupted node **re-runs from its start**, so side effects before the interrupt must be idempotent; needs a checkpointer | Says the node continues from the line after `interrupt()` | Why did the approval email get sent twice? |
+| D3 | 4 min | When do you use `Command(update, goto)` vs `Send`? | `Command` updates state and routes dynamically from inside a node (handoffs); `Send(node, payload)` fans out one worker per item from a conditional edge (map-reduce); reducer joins worker outputs | Uses them interchangeably | How would you process 50 documents in parallel with different inputs? |
+| D4 | 4 min | Which checkpointer would you use, and how do you stream results? | `InMemorySaver` for tests, `SqliteSaver` for local single-process, `PostgresSaver` for production multi-worker (`setup()` once); state keyed by `thread_id`; stream modes `values`, `updates`, `messages`, `custom`, `debug`; `astream` in async servers | "Checkpointers save chat history" | What breaks if two workers resume the same thread at once? |
+| D5 | 4 min | What is MCP, and what are tools, resources and prompts? | Standard protocol between an MCP client (host/agent) and servers; tools are model-controlled actions, resources application-controlled read-only data by URI, prompts user-controlled templates; `list_tools` → model picks tool → `call_tool` → result as observation; stdio vs Streamable HTTP | "MCP is just function calling" | Why pin the `mcp` SDK version (1.x `FastMCP` vs 2.x `MCPServer`)? |
+| D6 | 4 min | MCP vs A2A, and what are the main MCP security risks? | MCP connects an agent to tools/data; A2A connects agents to agents via Agent Cards and tasks; A2A adds an extra LLM hop, cost and debugging effort; risks: tool poisoning, indirect injection through tool output, over-privileged servers, no auth; enforce permissions per action, least privilege, approval for destructive tools | "A2A replaces MCP" | When is A2A not worth it for a small project? |
+| D7 | 5 min | Walk me through a project you built end to end. | Problem, data, architecture (ingestion → retrieval → agent → API), choices and trade-offs, evaluation method, deployment; **only measured results**, otherwise describe how you would measure | Invented metrics or a tool list with no story | What was the hardest bug and how did you find it? |
+| D8 | 4 min | Why are you moving from support (or your current role) to AI / agentic systems? | Concrete experience (patterns in tickets, escalations, CSAT/SLA), what you learned about good answers and hand-offs, why agents; any metric clearly labelled as your own measured result or left out | Generic "AI is the future" | How would your support experience change how you design an escalation path? |
+| D9 | 5 min | How did you evaluate your system, and what would you do differently? | Golden set, retrieval metrics (Hit@K, MRR) vs generation metrics (faithfulness, relevancy), offline vs online, regression gate before release; honest about what is not measured yet (results to be filled from Project 1) | Claims improvement without numbers or method | How would you stop a prompt change from silently lowering quality? |
+| D10 | 6 min | 🧪 Live design: a support-triage agent with human approval before refunds. Draw the LangGraph and justify choices. | State schema with reducers, classify/retrieve/draft nodes, `interrupt()` before refund with idempotent side effects, durable checkpointer, tools via MCP, tracing and eval, escalation rules | No diagram, no human-in-the-loop detail | Where would you put the guardrail that checks tool output for injected instructions? |
+
+**Max score:** 30.
+
+---
+
 ## Score sheet
 
 | Track | Questions | Max | Your score | Weak areas to revisit |
@@ -97,5 +119,6 @@ Guides: [HF Pipeline Basics](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) �
 | A — Foundations & Prompting | 8 | 24 | | |
 | B — RAG & Agents Systems Design | 10 | 30 | | |
 | C — Open Models & Fine-Tuning | 8 | 24 | | |
+| D — LangGraph, MCP & Behavioral | 10 | 30 | | |
 
 **Back to:** [README](README.md) · [Important Questions](IMPORTANT-QUESTIONS.md) · [Must-Do Projects](MUST-DO-PROJECTS.md)

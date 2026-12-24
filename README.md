@@ -28,9 +28,9 @@ This repository rearranges high-value course materials into a clear learning jou
 
 ## 🧰 Starter Templates, Diagrams & Mock Interviews
 
-- **[starter-templates/](starter-templates/README.md)** — six runnable-style Python starters adapted from the reference projects: LCEL RAG with Chroma persistence & citations, safe FastAPI PDF → Q&A → CSV service, Chainlit per-session chatbot, Telegram per-chat bot, LlamaIndex persisted query engine, and a QLoRA fine-tuning template, plus a placeholder [`.env.example`](starter-templates/.env.example).
+- **[starter-templates/](starter-templates/README.md)** — six runnable-style Python starters adapted from the reference projects: LCEL RAG with Chroma persistence & citations, safe FastAPI PDF → Q&A → CSV service, Chainlit per-session chatbot, Telegram per-chat bot, LlamaIndex persisted query engine, and a QLoRA fine-tuning template, plus a placeholder [`.env.example`](starter-templates/.env.example) and an [import smoke test](starter-templates/smoke_test_imports.py) that needs no API keys.
 - **[ARCHITECTURE-DIAGRAMS.md](ARCHITECTURE-DIAGRAMS.md)** — Mermaid diagrams for RAG ingestion vs query, queued RAG, LlamaIndex internals, app request lifecycles, agents, memory layers, QLoRA and voice agents.
-- **[MOCK-INTERVIEWS-AND-RUBRICS.md](MOCK-INTERVIEWS-AND-RUBRICS.md)** — three timed mock interview tracks with scoring rubrics, strong vs weak answers and follow-up probes.
+- **[MOCK-INTERVIEWS-AND-RUBRICS.md](MOCK-INTERVIEWS-AND-RUBRICS.md)** — four timed mock interview tracks (A–D; D covers LangGraph, MCP and behavioral) with scoring rubrics, strong vs weak answers and follow-up probes.
 - **[05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md](05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md)** — remaining reference details: financial news files & metadata, OpenAI vs Gemini RAG, Flask upload patterns, refine prompts & token budgets, Telegram lifecycle, hosted vs local HF pipelines.
 
 ---
@@ -48,15 +48,19 @@ This repository rearranges high-value course materials into a clear learning jou
 9. Build from the **[starter templates](starter-templates/README.md)** and test yourself with the **[mock interviews](MOCK-INTERVIEWS-AND-RUBRICS.md)**.
 
 ### Recommended Setup
-```bash
-# Prefer uv
-uv init
-uv add langchain langchain-openai langgraph chromadb python-dotenv
+Dependencies are pinned in [`pyproject.toml`](pyproject.toml) with [`uv.lock`](uv.lock). `uv sync` installs the core stack (LangChain 1.x, LangGraph, checkpointers); add extras per stage:
 
-# Or classic venv
-python -m venv .venv
-source .venv/bin/activate   # or .venv\Scripts\activate on Windows
-pip install langchain langchain-openai langchain-community langgraph chromadb
+```bash
+uv sync --extra core --extra rag        # model providers + RAG (stages 01-03)
+uv sync --extra ui                     # FastAPI, Chainlit, Telegram (stage 05)
+uv sync --extra agents --extra mcp     # CrewAI, OpenAI Agents SDK, MCP demo (mcp pinned to 1.30.0)
+uv sync --extra eval                   # RAGAS
+uv sync --extra finetune               # stage 06 (GPU recommended)
+uv sync --all-extras                   # everything
+
+uv run python starter-templates/smoke_test_imports.py   # missing extras show as "skipped (install extra X)"
+
+# Without uv: pip install the pinned packages listed for each extra in pyproject.toml
 ```
 
 Create a `.env` file:
@@ -77,9 +81,9 @@ LANGSMITH_TRACING=true
 |-------|--------|-------|---------------|
 | 1 | `01-Foundations` | NLP basics, **tokenization**, embeddings, RNNs, transformers, first LLM API calls (OpenAI-compatible APIs, multimodal input) | 1–2 weeks |
 | 2 | `02-LangChain-Basics` | Prompt patterns, LCEL & Runnables, LangChain 1.x packages, memory, Pydantic structured output, context engineering | 1 week |
-| 3 | `03-RAG-Systems` | Simple → production RAG (hybrid, rerank, eval), vector stores (Chroma, FAISS, Qdrant, Pinecone, Weaviate, **pgvector**), LlamaIndex, queued RAG, LangSmith + RAGAS evaluation — see the [RAG Learning Path](03-RAG-Systems/RAG-LEARNING-PATH.md) | 1–2 weeks |
-| 4 | `04-Agents-and-LangGraph` | Tool calling, LangGraph state, reducers, parallel fan-out, `Send`, subgraphs, interrupts/HITL, checkpointing, streaming, LangChain agents & middleware, memory (mem0), MCP & A2A, OpenAI Agents SDK | 1–2 weeks |
-| 5 | `05-Advanced-Projects` | App projects (interview question creator, Chainlit, Telegram), CrewAI multi-agent guide, FastAPI deployment with Docker + pgvector; voice agents and local serving | 1 week |
+| 3 | `03-RAG-Systems` | Simple → production RAG (hybrid, rerank, eval), vector stores (Chroma, FAISS, Qdrant, Pinecone, Weaviate, **pgvector**), LlamaIndex, queued RAG, LangSmith + RAGAS evaluation — see the [RAG Learning Path](03-RAG-Systems/RAG-LEARNING-PATH.md) | 1–2 weeks · Guides: [Production RAG §6–11](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md#6-chunking-in-production), [pgvector](03-RAG-Systems/PGVECTOR-GUIDE.md), [LangSmith + RAGAS](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md) |
+| 4 | `04-Agents-and-LangGraph` | Tool calling, LangGraph state, reducers, parallel fan-out, `Send`, subgraphs, interrupts/HITL, checkpointing, streaming, LangChain agents & middleware, memory (mem0), MCP & A2A, OpenAI Agents SDK | 1–2 weeks · Guides: [LangGraph §4–10](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers), [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) ([server](starter-templates/mcp_learning_server.py), [client](starter-templates/mcp_learning_client.py)), [OpenAI Agents SDK](04-Agents-and-LangGraph/OPENAI-AGENTS-SDK.md) |
+| 5 | `05-Advanced-Projects` | App projects (interview question creator, Chainlit, Telegram), CrewAI multi-agent guide, FastAPI deployment with Docker + pgvector; voice agents and local serving | 1 week · Guides: [CrewAI](05-Advanced-Projects/CREWAI-MULTI-AGENT.md), [FastAPI + Docker](05-Advanced-Projects/FASTAPI-DEPLOYMENT-DOCKER.md) |
 | 6 | `06-Fine-tuning-HuggingFace` | HF pipelines (multimodal), running open/quantized models locally, LoRA/QLoRA fine-tuning | Optional (appendix for app roles) |
 
 ---
@@ -216,7 +220,7 @@ Source: [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https:
 ## Target-role additions (priority)
 
 - **[INTERVIEW-ADDITIONS-TARGET-ROLES.md](INTERVIEW-ADDITIONS-TARGET-ROLES.md)** — LangGraph depth, MCP/A2A, project story, LLM fundamentals, eval, security, production. Includes a top-40 start list. Prefer this over the full bank for revision.
-- **[DIAGRAMS-TARGET-ROLES.md](DIAGRAMS-TARGET-ROLES.md)** — Transformer, hybrid→rerank, LangGraph, interrupt/resume, supervisor, MCP, FastAPI+Docker+pgvector, guardrails, eval loop.
+- **[DIAGRAMS-TARGET-ROLES.md](DIAGRAMS-TARGET-ROLES.md)** — Transformer, hybrid→rerank, LangGraph state/reducers, interrupt/resume, supervisor, MCP, FastAPI+Docker+pgvector, guardrails, eval loop.
 
 Priority stack for practice: **LangGraph, RAG, FastAPI, eval** — ahead of CrewAI / Chat-with-SQL / fine-tuning.
 
@@ -231,28 +235,9 @@ Modern concepts that were missing or dated in the path, written open-weight firs
 | [01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md](01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md) | Reasoning models & test-time compute, RLVR, GRPO, reasoning distillation, sparse MoE, GQA/MLA KV cache, hybrid linear-attention/SSM models, RoPE/YaRN & sparse attention, FP8/FP4/INT4 quantization, Diffusion Transformers & rectified flow, native multimodal/omni models, December 2026 open-weight landscape |
 | [05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md](05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md) | vLLM (PagedAttention, continuous batching), SGLang (RadixAttention), KV-cache sizing & quantization, prefix/prompt caching cost math, prefill/decode disaggregation, speculative decoding (EAGLE, MTP, n-gram), structured & grammar-constrained outputs, serving metrics |
 | [02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md](02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md) | Context engineering vs prompt engineering (write/select/compress/isolate), MCP & A2A overview, post-training (SFT, DPO, RLVR/GRPO), LoRA/QLoRA/DoRA, verifiable evaluation & LLM-as-a-judge, guardrails & prompt-injection defenses |
-| [IMPORTANT-QUESTIONS.md §20](IMPORTANT-QUESTIONS.md#20-latest-genai-trends-december-2026-reasoning-architectures-inference-context--post-training) | 35 answered questions (T1–T35) and 9 Spot-the-Bug scenarios (S53–S61) |
+| [APPENDIX-MODEL-INTERNALS.md](APPENDIX-MODEL-INTERNALS.md#20-latest-genai-trends-december-2026-reasoning-architectures-inference-context--post-training) (moved from IMPORTANT-QUESTIONS.md §20) | 35 answered questions (T1–T35) and 9 Spot-the-Bug scenarios (S53–S61) |
 | [CHEATSHEET-AND-DECISION-MATRICES.md §13](CHEATSHEET-AND-DECISION-MATRICES.md#13-latest-genai-trends-decision-matrices-december-2026) | Reasoning vs instruct, quantization format, serving engine, post-training method, evaluation method |
 | [starter-templates/07_verify_modern_genai_concepts.py](starter-templates/07_verify_modern_genai_concepts.py) | Offline stdlib checks of KV-cache/MLA sizing, GRPO advantages, speculative decoding, prompt-cache cost, MoE ratios, best-of-N, LoRA parameter count |
-
----
-
-## Review Fixes: LangChain 1.x, LangGraph Depth, MCP, Evaluation, pgvector, Crews & Deployment
-
-Fixes and additions based on an external review of this repo. All changes are additive except in-place fixes of broken imports and the README stage table / env var name.
-
-| Review item | Where |
-|-------------|-------|
-| Broken `langchain.chains` imports rewritten with LCEL; legacy path via `langchain-classic` | [Starter 01](starter-templates/01_rag_chroma_citations.py) · [Starter 02](starter-templates/02_fastapi_pdf_qa_csv.py) · [Vector Stores, LlamaIndex & RAG Apps §4](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md#4-modern-rag-chain-lcel) |
-| Import smoke test (no API keys) | [starter-templates/smoke_test_imports.py](starter-templates/smoke_test_imports.py) |
-| LangGraph: parallel + reducer, interrupts/HITL, subgraphs, `Command`/`Send`, SQLite/Postgres checkpointers, streaming | [LangGraph Workflows §4–10](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers) |
-| MCP guide with runnable server + client, A2A section | [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) · [server](starter-templates/mcp_learning_server.py) · [client](starter-templates/mcp_learning_client.py) |
-| LangSmith + RAGAS evaluation; `LANGSMITH_*` env names | [LangSmith & RAGAS Evaluation](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md) |
-| pgvector guide and one ordered RAG path | [pgvector Guide](03-RAG-Systems/PGVECTOR-GUIDE.md) · [RAG Learning Path](03-RAG-Systems/RAG-LEARNING-PATH.md) · [Production RAG Guide §6–11](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md#6-chunking-in-production) |
-| CrewAI guide | [CrewAI Multi-Agent](05-Advanced-Projects/CREWAI-MULTI-AGENT.md) |
-| OpenAI Agents SDK guide | [OpenAI Agents SDK](04-Agents-and-LangGraph/OPENAI-AGENTS-SDK.md) |
-| FastAPI deployment with Dockerfile + compose (app + pgvector) | [FastAPI Deployment with Docker](05-Advanced-Projects/FASTAPI-DEPLOYMENT-DOCKER.md) |
-| Interview questions | [IMPORTANT-QUESTIONS.md §21](IMPORTANT-QUESTIONS.md#21-review-fixes-langchain-1x-lcel-langgraph-depth-mcp-evaluation-pgvector-crews-and-deployment) |
 
 ---
 
@@ -268,6 +253,7 @@ These topics are useful but **lower priority for app-layer GenAI / RAG / agent r
 | Telegram bot, Chainlit UI | [05-Advanced-Projects/GENAI-APP-PROJECTS.md](05-Advanced-Projects/GENAI-APP-PROJECTS.md) · [starters 03–04](starter-templates/README.md) | UI choices, not core |
 | DataFrame agents | [04-Agents-and-LangGraph/DATAFRAME-AGENTS.md](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) | Niche |
 | Fine-tuning, Hugging Face pipelines | [06-Fine-tuning-HuggingFace](06-Fine-tuning-HuggingFace/README.md) | Good to know; RAG/agents/eval come first |
+| Latest-trends interview questions (T1–T35, S53–S61) | [APPENDIX-MODEL-INTERNALS.md](APPENDIX-MODEL-INTERNALS.md#20-latest-genai-trends-december-2026-reasoning-architectures-inference-context--post-training) | Moved out of IMPORTANT-QUESTIONS.md §20 |
 
 ### Next to learn (not yet covered)
 
@@ -276,7 +262,6 @@ These topics are useful but **lower priority for app-layer GenAI / RAG / agent r
 - **AutoGen** — Microsoft's multi-agent conversation framework; compare its agent-chat patterns with LangGraph and CrewAI.
 - **Kubernetes** — orchestrates containers for production deployment and scaling of APIs, workers and vector databases beyond docker-compose.
 - **Amazon Bedrock / AgentCore** — AWS managed foundation-model access and agent runtime/deployment services for cloud production.
-
 
 > **Go deeper:** [`agentic-ai-learning-path`](https://github.com/yash9614/agentic-ai-learning-path) is the single home for MCP, A2A and LangSmith depth. The links below point to files on its `main` branch, which exist once the sessions 33–34 pull request there is merged.
 > - Course MCP project (tools, prompts, resources, templates, subscriptions; HTTP and stdio): [examples/course-mcp-project](https://github.com/yash9614/agentic-ai-learning-path/blob/main/examples/course-mcp-project/README.md)

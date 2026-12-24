@@ -1,5 +1,7 @@
 # Evaluation with LangSmith and RAGAS
 
+> **Eval numbers:** this repo contains no measured evaluation results yet. Any scores or thresholds shown are illustrative examples; real numbers come from running and evaluating [Project 1](../MUST-DO-PROJECTS.md#3-document-qa--rag-pipeline-production-path) (see its "Results: to be filled from Project 1" table).
+
 > One guide for tracing, datasets, offline and online evaluation, the prompt hub, and RAGAS metrics. Complements [LangGraph RAG Architectures & LangSmith Evaluation](../04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) and [Production RAG Guide](PRODUCTION-RAG-GUIDE.md). Judge LLM examples use open-weight models on **Groq**; Hugging Face models work through LangChain's `langchain-huggingface`.
 
 Verified against `langsmith==0.18.3` and `ragas==0.4.4`.
