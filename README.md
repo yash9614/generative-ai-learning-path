@@ -31,7 +31,7 @@ This repository rearranges high-value course materials into a clear learning jou
 ## 🧰 Starter Templates, Diagrams & Mock Interviews
 
 - **[starter-templates/](starter-templates/README.md)** — six runnable-style Python starters adapted from the reference projects: LCEL RAG with Chroma persistence & citations, safe FastAPI PDF → Q&A → CSV service, Chainlit per-session chatbot, Telegram per-chat bot, LlamaIndex persisted query engine, and a QLoRA fine-tuning template, plus a placeholder [`.env.example`](starter-templates/.env.example) and an [import smoke test](starter-templates/smoke_test_imports.py) that needs no API keys.
-- **[examples/codebasics-companions/](examples/codebasics-companions/README.md)** — adapted LangGraph, MCP, and HR Assist skeleton examples from Codebasics materials.
+- **[examples/codebasics-companions/](examples/codebasics-companions/README.md)** — adapted LangGraph progressive examples (01–06 + HITL), MCP server, HR Assist and Travel Assistant skeletons from Codebasics materials.
 - **[ARCHITECTURE-DIAGRAMS.md](ARCHITECTURE-DIAGRAMS.md)** — Mermaid diagrams for RAG ingestion vs query, queued RAG, LlamaIndex internals, app request lifecycles, agents, memory layers, QLoRA and voice agents.
 - **[MOCK-INTERVIEWS-AND-RUBRICS.md](MOCK-INTERVIEWS-AND-RUBRICS.md)** — four timed mock interview tracks (A–D; D covers LangGraph, MCP and behavioral) with scoring rubrics, strong vs weak answers and follow-up probes.
 - **[05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md](05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md)** — remaining reference details: financial news files & metadata, OpenAI vs Gemini RAG, Flask upload patterns, refine prompts & token budgets, Telegram lifecycle, hosted vs local HF pipelines.
@@ -97,10 +97,13 @@ These give the highest learning ROI. Complete them in order.
 
 1. **Stateful Chatbot with Memory** (`02-LangChain-Basics/chatbots-with-memory.ipynb`)
 2. **LangGraph Tool-Calling Agent** (`04-Agents-and-LangGraph/langgraph-chatbot-with-tools.ipynb`)
+   - **Hands-on companion track:** Work through the adapted Codebasics LangGraph examples in [`examples/codebasics-companions/langgraph/`](examples/codebasics-companions/langgraph/) (01_simple_graph → 02_conditional → 04_tool_call → 05_tool_agent → 06_memory → 08_HITL).
 3. **Conversational / Production RAG over Documents** (see `03-RAG-Systems/PRODUCTION-RAG-GUIDE.md`)
 4. **LangGraph + Vector Store Routing**
 5. **Chat with SQL**
 6. **CrewAI Multi-Agent System**
+
+Optional starter projects: extend the [HR Assist](examples/codebasics-companions/hr-assist-skeleton/) or [Travel Assistant](examples/codebasics-companions/travel-assistant-skeleton/) skeletons into demoable apps.
 
 ---
 
