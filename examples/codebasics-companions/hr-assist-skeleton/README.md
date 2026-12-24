@@ -5,6 +5,11 @@ Simplified outline inspired by the Codebasics HR Assist project (`GenAI_Project3
 ## Goal
 An agent that helps with employee onboarding by calling tools (create employee record, send welcome email, assign equipment) exposed via MCP, with optional human approval for sensitive steps.
 
+## Files in this folder
+
+- [`mcp_hr_server.py`](mcp_hr_server.py) — FastMCP server with onboarding tools + policy resource
+- [`agent_outline.py`](agent_outline.py) — LangGraph agent that binds similar tools (local demo version)
+
 ## Suggested Architecture
 
 ```mermaid
@@ -26,10 +31,10 @@ flowchart TD
 
 ## Next steps
 
-1. Implement the MCP server with the tools above (start from the simple MCP example in `../mcp/`).
-2. Build a LangGraph agent that binds the MCP tools.
-3. Add an interrupt on `send_welcome_email` or high-value actions.
+1. Run `mcp_hr_server.py` (or connect via MCP client).
+2. Extend `agent_outline.py` to use real MCP tools (see industrial practices in the agentic path).
+3. Add an interrupt on `send_welcome_email` or high-value actions (pattern from `../langgraph/08_hitl_approval.py`).
 4. Wrap with FastAPI + Docker for a demoable project.
 5. Add a small evaluation set (correct tool selection + approval flow).
 
-This skeleton is intentionally lightweight. Complete it using the industrial MCP practices and HITL patterns from the companion agentic-ai-learning-path.
+This skeleton is intentionally lightweight. Complete it using the industrial MCP practices and HITL patterns from the companion [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path).
