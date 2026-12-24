@@ -16,8 +16,9 @@ Gated models (e.g. Llama family) require accepting the license and `huggingface-
 
 ### Hosted (reference approach 1)
 ```python
-from langchain import PromptTemplate, LLMChain
-from langchain_community.llms import HuggingFaceEndpoint
+# Reference-era imports (fail on LangChain 1.x): from langchain import PromptTemplate, LLMChain
+from langchain_core.prompts import PromptTemplate
+from langchain_huggingface import HuggingFaceEndpoint   # partner package (langchain_community is being sunset)
 
 prompt = PromptTemplate(input_variables=["product"],
                         template="What is a good name for a company that makes {product}?")

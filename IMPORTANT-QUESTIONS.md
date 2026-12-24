@@ -30,6 +30,7 @@ A master question bank for this learning path, organised by stage. Sections 1–
 | [18. RAG Bootcamp: Important RAG Concepts, LangGraph RAG & LangSmith](#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered) | [RAG Bootcamp Ingestion & Alternatives](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) · [LangGraph RAG & LangSmith](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) |
 | [19. RAG Bootcamp Spot the Bug Scenarios](#19-rag-bootcamp-spot-the-bug-scenarios) | Same guides (S39–S52) |
 | [20. Latest GenAI Trends (December 2026)](#20-latest-genai-trends-december-2026-reasoning-architectures-inference-context--post-training) | [Reasoning Models & Modern Architectures](01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md) · [Modern Inference & Serving](05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md) · [Context Engineering & Modern Post-Training](02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md) |
+| [21. Review Fixes](#21-review-fixes-langchain-1x-lcel-langgraph-depth-mcp-evaluation-pgvector-crews-and-deployment) | Review-fix guides (V1–V36, V-S1–V-S6) |
 
 ---
 
@@ -1173,4 +1174,152 @@ Malicious instructions hidden in content the app reads (documents, web pages, em
 *Fix:* Use low reasoning effort or a small instruct model; reserve high-effort reasoning for hard cases.
 
 🧪 Pick three scenarios, reproduce them in a small script, and write root cause → fix.
+
+---
+
+## 21. Review Fixes: LangChain 1.x LCEL, LangGraph Depth, MCP, Evaluation, pgvector, Crews and Deployment
+
+Answered questions on the review-fix guides: [LangGraph Workflows §4–10](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers) · [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) · [LangSmith & RAGAS Evaluation](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md) · [pgvector](03-RAG-Systems/PGVECTOR-GUIDE.md) · [RAG Learning Path](03-RAG-Systems/RAG-LEARNING-PATH.md) · [CrewAI](05-Advanced-Projects/CREWAI-MULTI-AGENT.md) · [OpenAI Agents SDK](04-Agents-and-LangGraph/OPENAI-AGENTS-SDK.md) · [FastAPI Deployment](05-Advanced-Projects/FASTAPI-DEPLOYMENT-DOCKER.md).
+
+### LangChain 1.x and LCEL retrieval chains
+
+**V1. Why does `from langchain.chains import create_retrieval_chain` fail on LangChain 1.x?**  
+In LangChain 1.x legacy chain APIs were moved out of `langchain` into the `langchain-classic` package, so the import raises `ModuleNotFoundError`. Either build the retrieval chain with LCEL, or install `langchain-classic` and import from `langchain_classic.chains` for legacy code.
+
+**V2. How do you rebuild `create_retrieval_chain` with LCEL while keeping `answer` and `context`?**  
+Use `RunnableParallel` to compute `context` (question → retriever) and pass through `input`, then `RunnablePassthrough.assign(answer=...)` where the answer branch formats the documents, applies the prompt, calls the LLM and parses with `StrOutputParser`. The output dict still has `input`, `context` and `answer`.
+
+**V3. Why prefer partner packages over `langchain_community`?**  
+`langchain_community` is being sunset and prints a deprecation warning. Integrations such as `langchain-chroma`, `langchain-groq`, `langchain-huggingface`, `langchain-qdrant` and `langchain-postgres` are maintained separately. Some utilities (e.g. `PyPDFLoader`, FAISS) may still only be in community or need their standalone package; check current docs.
+
+**V4. How do you catch broken imports early?**  
+Run an import smoke test in CI that imports every dependency used by the templates on the pinned versions, without API keys (see `starter-templates/smoke_test_imports.py`).
+
+### LangGraph depth
+
+**V5. Why do parallel branches need a reducer?**  
+If two nodes in the same step write the same state key, LangGraph must know how to combine the values. A reducer such as `operator.add` on a list concatenates them; without a reducer, concurrent updates raise an error.
+
+**V6. How do `interrupt()` and `Command(resume=...)` work?**  
+`interrupt(payload)` pauses execution inside a node, saves state via the checkpointer and returns the payload to the caller. Resuming the same `thread_id` with `Command(resume=value)` continues, and `value` is returned by `interrupt()`. The node restarts from its beginning on resume, so keep side effects idempotent or after the interrupt.
+
+**V7. When would you use a subgraph?**  
+To reuse a self-contained workflow (e.g. retrieval or research) inside larger graphs, keep graphs modular, and isolate internal state. Shared keys map directly; otherwise wrap with input/output mapping.
+
+**V8. What is `Send` and how does it enable map-reduce?**  
+`Send(node, payload)` schedules a node with a custom input. A conditional edge can return a list of `Send`s, one per item, so workers run in parallel; a reducer merges their outputs before the reduce step.
+
+**V9. `Command` vs conditional edges?**  
+Conditional edges choose the next node from a routing function. `Command` lets the node itself both update state and choose where to go (`goto`), which is handy inside multi-agent handoffs.
+
+**V10. Which checkpointer for which environment?**  
+`InMemorySaver` for tests, `SqliteSaver` for local/single-process apps, `PostgresSaver` for production with multiple workers (call `setup()` once). All isolate conversations by `thread_id`.
+
+**V11. Name LangGraph stream modes and one use each.**  
+`updates` (per-node changes, progress), `values` (full state after each step), `messages` (LLM tokens for chat UIs), `custom` (node-emitted events), `debug`. Use `astream` in async servers.
+
+### MCP and A2A
+
+**V12. What are MCP tools, resources and prompts, and who controls each?**  
+Tools are model-controlled actions; resources are application-controlled read-only data addressed by URI (templates add parameters); prompts are user-controlled templates.
+
+**V13. stdio vs Streamable HTTP?**  
+stdio runs a local server as a subprocess of the client; Streamable HTTP serves remote clients over HTTP and is where authorization (OAuth) applies.
+
+**V14. How do you use MCP tools in LangChain?**  
+`langchain-mcp-adapters` `MultiServerMCPClient` connects to one or more servers and `get_tools()` returns LangChain tools that can be passed to `create_agent`.
+
+**V15. What MCP security risks matter?**  
+Malicious tool descriptions or results (tool poisoning, indirect injection), over-privileged or unvetted servers, unauthenticated remote servers, and destructive actions without approval. Mitigate with review/pinning, least privilege, auth, validation and human approval.
+
+**V16. What is an A2A Agent Card?**  
+A JSON document describing a remote agent's identity, endpoint, skills and authentication requirements, typically served at `/.well-known/agent-card.json`, used for discovery.
+
+**V17. MCP vs A2A in one sentence each?**  
+MCP standardizes agent-to-tool/data connections; A2A standardizes agent-to-agent task exchange. They complement each other.
+
+### LangSmith and RAGAS
+
+**V18. Which environment variables enable LangSmith tracing?**  
+`LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` and optionally `LANGSMITH_PROJECT`. `LANGCHAIN_*` names are legacy aliases.
+
+**V19. Offline vs online evaluation?**  
+Offline evaluation scores your app on a fixed dataset/golden set before release to catch regressions. Online evaluation runs evaluators on sampled production traces and, with monitoring, tracks quality, latency, errors and cost after release.
+
+**V20. Why pin prompt versions from the prompt hub?**  
+Pulling `name:commit` ensures a later prompt edit doesn't silently change production behaviour; you can test new commits offline first.
+
+**V21. Explain RAGAS faithfulness, answer relevancy, context precision and context recall.**  
+Faithfulness: is the answer supported by retrieved context? Answer relevancy: does the answer address the question? Context precision: are relevant chunks ranked highly? Context recall: did retrieval find the information needed for the reference answer?
+
+**V22. How do you use open-weight judges with RAGAS?**  
+Point an OpenAI-compatible client at Groq (or use a local HF model) and pass it through RAGAS's LLM factory/wrapper, so evaluation doesn't depend on paid proprietary APIs.
+
+### pgvector
+
+**V23. Why use pgvector?**  
+It adds vector similarity search to PostgreSQL, so embeddings, metadata and app data live in one transactional database with SQL filtering, joins, backups and access control.
+
+**V24. HNSW vs IVFFlat?**  
+HNSW builds slower and uses more memory but gives fast, high-recall queries (good default). IVFFlat builds faster with less memory but needs tuning and should be built after data is loaded.
+
+**V25. Why did creating an HNSW index fail with "column does not have dimensions"?**  
+The `embedding` column was created without a fixed dimension. Set `embedding_length` (e.g. 384) so the column is `vector(384)`, or alter the column type.
+
+**V26. How do you do hybrid search in Postgres?**  
+Run vector search (e.g. `embedding <=> query`) and full-text search over a `tsvector` column (GIN index), then fuse the ranked lists with Reciprocal Rank Fusion or weighted scores.
+
+### CrewAI and OpenAI Agents SDK
+
+**V27. CrewAI agent, task, crew and process?**  
+An agent has a role, goal, backstory, LLM and tools. A task is work with description and expected output assigned to an agent. A crew groups agents and tasks. Process is `sequential` or `hierarchical` (manager delegates).
+
+**V28. Crews vs Flows?**  
+Crews coordinate role-based agents on tasks. Flows are event-driven orchestration (`@start`, `@listen`, `@router`) that connect steps, including multiple crews, with shared state.
+
+**V29. How do you configure Groq in CrewAI?**  
+Use the OpenAI-compatible endpoint: `LLM(model="openai/gpt-oss-20b", base_url="https://api.groq.com/openai/v1", api_key=...)`, or install `crewai[litellm]` and use `groq/...` model names.
+
+**V30. What are the main building blocks of the OpenAI Agents SDK?**  
+Agents (instructions, model, tools, handoffs, guardrails), Runner (executes the loop), function tools, handoffs to specialist agents, input/output guardrails, sessions for memory, and tracing.
+
+**V31. How can the OpenAI Agents SDK run open-weight models on Groq?**  
+Create an `AsyncOpenAI` client with Groq's base URL and pass it to `OpenAIChatCompletionsModel` as the agent's `model`. Disable default tracing if you don't want traces exported to OpenAI.
+
+**V32. Handoffs vs agents-as-tools?**  
+A handoff transfers control of the conversation to another agent. Agents-as-tools keep the main agent in control and call another agent like a tool, returning its result.
+
+### Deployment
+
+**V33. What should a Dockerfile for a FastAPI RAG API include?**  
+Slim base image, dependency install before copying code (layer caching), model pre-download if using local embeddings, non-root user, exposed port, health check, and no secrets baked in.
+
+**V34. Why use docker-compose for app + pgvector?**  
+It defines both services, networking, environment, health checks and persistent volumes, so the API waits for a healthy database and data survives restarts.
+
+**V35. Liveness vs readiness?**  
+Liveness says the process is alive; readiness says it can serve traffic (e.g. database reachable). Orchestrators use them to restart or route traffic.
+
+**V36. How do you handle long ingestion jobs in an API?**  
+Accept the request, enqueue a background job/worker, return a job id, and let clients poll status or receive a callback.
+
+### Review Spot the Bug scenarios
+
+**V-S1. Legacy chain import on LangChain 1.x.**  
+*Bug:* `from langchain.chains import create_retrieval_chain`. *Why it breaks:* module moved to `langchain-classic`. *Fix:* LCEL chain or `langchain_classic` import.
+
+**V-S2. Interrupt without a checkpointer.**  
+*Bug:* Compiling a graph that calls `interrupt()` without a checkpointer. *Why it breaks:* the paused state cannot be saved, so it cannot resume. *Fix:* compile with a checkpointer and resume with the same `thread_id`.
+
+**V-S3. Resume on a new thread.**  
+*Bug:* After an interrupt, the approval is sent with a different `thread_id`. *Why it breaks:* it starts a new run instead of resuming. *Fix:* reuse the original thread id.
+
+**V-S4. pgvector index on dimensionless column.**  
+*Bug:* Creating HNSW on `embedding vector` without dimensions. *Why it breaks:* pgvector requires fixed dimensions for these indexes. *Fix:* set `embedding_length`.
+
+**V-S5. Old LangSmith env var only.**  
+*Bug:* Setting only outdated variable names in new docs or mixed names across files. *Why it breaks:* confusion and inconsistent configuration. *Fix:* use `LANGSMITH_*` consistently.
+
+**V-S6. Secrets in Docker image.**  
+*Bug:* Copying `.env` into the image. *Why it breaks:* keys leak to anyone with the image. *Fix:* pass secrets at runtime via environment or secret manager; add `.env` to `.dockerignore`.
 

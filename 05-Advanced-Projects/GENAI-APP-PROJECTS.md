@@ -53,7 +53,8 @@ def file_processing(file_path):
 ```
 
 ```python
-from langchain.chains.summarize import load_summarize_chain
+# Legacy chain API: on LangChain 1.x it lives in langchain-classic (pip install langchain-classic)
+from langchain_classic.chains.summarize import load_summarize_chain
 from langchain_core.prompts import PromptTemplate
 
 PROMPT_QUESTIONS = PromptTemplate(template=prompt_template, input_variables=["text"])

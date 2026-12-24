@@ -75,3 +75,8 @@ Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshu
 ## Latest GenAI Trends (December 2026)
 - [Context engineering for agents, MCP & A2A overview, guardrails & prompt-injection defenses](../02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md)
 - [Modern inference & serving: prefix caching, structured outputs, speculative decoding](../05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md)
+
+## Review Additions: LangGraph Depth, MCP & A2A, OpenAI Agents SDK
+- **[LangGraph Workflows §4–10](LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers)** — parallel fan-out + reducer, `interrupt()` / `Command(resume=...)`, subgraphs, `Command` / `Send` map-reduce, SQLite & Postgres checkpointers, sync/async streaming.
+- **[MCP-AND-A2A.md](MCP-AND-A2A.md)** — MCP tools/resources/prompts, runnable FastMCP server + client, LangChain MCP adapters, security checklist, A2A overview.
+- **[OPENAI-AGENTS-SDK.md](OPENAI-AGENTS-SDK.md)** — Agent, Runner, function tools, handoffs, guardrails, sessions, tracing, running on Groq.

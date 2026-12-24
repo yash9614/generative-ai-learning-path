@@ -131,10 +131,22 @@ def run_pipeline(job_id: str, pdf_path: Path) -> None:
             ("system", "Answer the question using only the context. If not present, say you don't know.\n\n{context}"),
             ("human", "{input}"),
         ])
-        from langchain.chains import create_retrieval_chain
-        from langchain.chains.combine_documents import create_stuff_documents_chain
+        from langchain_core.output_parsers import StrOutputParser
+        from langchain_core.runnables import RunnableLambda, RunnableParallel, RunnablePassthrough
 
-        answer_chain = create_retrieval_chain(retriever, create_stuff_documents_chain(llm, a_prompt))
+        # LCEL retrieval chain (LangChain 1.x). Legacy alternative:
+        #   from langchain_classic.chains import create_retrieval_chain
+        #   from langchain_classic.chains.combine_documents import create_stuff_documents_chain
+        def format_docs(docs):
+            return "\n\n".join(d.page_content for d in docs)
+
+        answer_chain = RunnableParallel(
+            context=RunnableLambda(lambda x: x["input"]) | retriever,
+            input=RunnableLambda(lambda x: x["input"]),
+        ) | RunnablePassthrough.assign(
+            answer=RunnablePassthrough.assign(context=lambda x: format_docs(x["context"]))
+            | a_prompt | llm | StrOutputParser()
+        )
 
         out_path = OUTPUT_DIR / f"QA_{job_id}.csv"
         with out_path.open("w", newline="", encoding="utf-8") as f:

@@ -119,3 +119,9 @@ Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshu
 - [RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md](RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) — data ingestion and parsing across file types, threshold semantic chunking, CLIP-based multimodal RAG, PageIndex vectorless RAG, Cache-Augmented Generation and semantic caching, and Neo4j graph database Q&A.
 - [LangGraph RAG Architectures & LangSmith Evaluation](../04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) — agentic, Corrective and Adaptive RAG, reflection, iterative retrieval, query planning, multi-source synthesis, memory, multi-agent RAG, guardrails and LangSmith evaluation.
 - Source: [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https://github.com/yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith) (RAG bootcamp course dump). Questions: [IMPORTANT-QUESTIONS.md §18](../IMPORTANT-QUESTIONS.md#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered).
+
+## Review Additions: RAG Learning Path, pgvector & Evaluation
+- **[RAG-LEARNING-PATH.md](RAG-LEARNING-PATH.md)** — one ordered route through all RAG guides, with overlaps marked.
+- **[PGVECTOR-GUIDE.md](PGVECTOR-GUIDE.md)** — pgvector with `langchain-postgres`, HNSW/IVFFlat indexes, metadata filters, hybrid search with `tsvector`.
+- **[LANGSMITH-AND-RAGAS-EVALUATION.md](LANGSMITH-AND-RAGAS-EVALUATION.md)** — tracing, datasets, offline/online evaluation, prompt hub, RAGAS metrics.
+- **[PRODUCTION-RAG-GUIDE.md §6–11](PRODUCTION-RAG-GUIDE.md#6-chunking-in-production)** — chunking, citations, caching, evaluation gates, failure modes, checklist.

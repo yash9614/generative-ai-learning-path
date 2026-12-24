@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+langchain-core
+langchain-groq
+langchain-huggingface
+langchain-postgres
+sentence-transformers
+psycopg[binary]

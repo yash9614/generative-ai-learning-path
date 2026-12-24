@@ -84,13 +84,13 @@ The Chroma demo sets `return_source_documents=True` and prints `source.metadata[
 
 ## 4. Modern RAG Chain (LCEL)
 
-The reference RAG demos use the current LangChain pattern:
+The reference RAG demos used `create_retrieval_chain` + `create_stuff_documents_chain`. On LangChain 1.x those helpers are **not** in `langchain.chains` any more (`ModuleNotFoundError: No module named 'langchain.chains'`); they live in `langchain-classic` for legacy code. The current, recommended way is to build the same retrieval chain with LCEL:
 
 ```python
-from langchain.chains import create_retrieval_chain
-from langchain.chains.combine_documents import create_stuff_documents_chain
+from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
+from langchain_core.runnables import RunnableLambda, RunnableParallel, RunnablePassthrough
+from langchain_groq import ChatGroq   # or: from langchain_openai import ChatOpenAI
 
 system_prompt = (
     "You are an assistant for question-answering tasks. "
@@ -101,17 +101,29 @@ system_prompt = (
 )
 prompt = ChatPromptTemplate.from_messages([("system", system_prompt), ("human", "{input}")])
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.3)
-qa_chain = create_stuff_documents_chain(llm, prompt)
-rag_chain = create_retrieval_chain(retriever, qa_chain)
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.3)   # OpenAI alternative: ChatOpenAI(model="gpt-4o-mini", ...)
+
+def format_docs(docs):
+    """'Stuff' all retrieved docs into one context string."""
+    return "\n\n".join(d.page_content for d in docs)
+
+# retriever and question run in parallel; then context is formatted, prompted, answered
+rag_chain = RunnableParallel(
+    context=RunnableLambda(lambda x: x["input"]) | retriever,
+    input=RunnableLambda(lambda x: x["input"]),
+) | RunnablePassthrough.assign(
+    answer=RunnablePassthrough.assign(context=lambda x: format_docs(x["context"]))
+    | prompt | llm | StrOutputParser()
+)
 
 response = rag_chain.invoke({"input": "What kind of services do they provide?"})
 print(response["answer"])
 print(response["context"])   # retrieved documents
 ```
 
-- `create_stuff_documents_chain` = "stuff" all retrieved docs into the prompt.
-- `create_retrieval_chain` = retriever → combine-documents chain; returns `answer` and `context`.
+- `format_docs` = "stuff" all retrieved docs into the prompt (what `create_stuff_documents_chain` did).
+- The `RunnableParallel` + `RunnablePassthrough.assign` chain = retriever → prompt → LLM (what `create_retrieval_chain` did); it returns `answer` and `context`, so existing code that reads `response["answer"]` keeps working.
+- Legacy path only: `pip install langchain-classic`, then `from langchain_classic.chains import create_retrieval_chain` and `from langchain_classic.chains.combine_documents import create_stuff_documents_chain`.
 - Other combine strategies for many/large docs: **map-reduce**, **refine**, **map-rerank** (more LLM calls).
 
 ### Provider swap: Gemini

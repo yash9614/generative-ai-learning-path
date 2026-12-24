@@ -70,7 +70,7 @@ flowchart LR
 - Rule of thumb: **MCP = agent to tools/data**, **A2A = agent to agent**. They are complementary.
 - Security: treat tool descriptions and results as untrusted input, authenticate remote servers, and grant least privilege (see §5).
 
-Interview questions on MCP/A2A: [INTERVIEW-ADDITIONS-TARGET-ROLES.md §B](../INTERVIEW-ADDITIONS-TARGET-ROLES.md#b-mcp-and-a2a-must) · diagram: [DIAGRAMS-TARGET-ROLES.md §6](../DIAGRAMS-TARGET-ROLES.md#6-mcp-client--server). Deeper hands-on MCP material lives in the companion [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path).
+Interview questions on MCP/A2A: [INTERVIEW-ADDITIONS-TARGET-ROLES.md §B](../INTERVIEW-ADDITIONS-TARGET-ROLES.md#b-mcp-and-a2a-must) · diagram: [DIAGRAMS-TARGET-ROLES.md §6](../DIAGRAMS-TARGET-ROLES.md#6-mcp-client--server-corrected). Deeper hands-on MCP material lives in the companion [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path).
 
 ---
 

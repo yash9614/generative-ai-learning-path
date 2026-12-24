@@ -102,3 +102,78 @@ This progression is what interviewers want to hear for production RAG roles.
 - “How do you know your RAG is working?” → Golden set + Hit@K + Faithfulness
 - “How do you keep the index fresh?” → Stable IDs + incremental upserts
 - “How do you reduce hallucinations?” → Better retrieval + citations + groundedness checks
+---
+
+## 6. Chunking in Production
+
+| Strategy | Use when | Watch out |
+|----------|----------|-----------|
+| Recursive character splitting (e.g. 500–1000 chars, 10–20% overlap) | Good default for prose | Tune size per document type |
+| Structure-aware (Markdown headers, HTML, code) | Documents have clear structure | Needs parsers that keep structure |
+| Semantic chunking | Topic boundaries matter | Extra embedding cost; variable sizes |
+| Parent-child (small chunks for search, larger parent returned) | Precise retrieval but need context | More storage and bookkeeping |
+
+Chunk size trade-off: small chunks retrieve precisely but lose context; large chunks keep context but dilute embeddings and waste prompt tokens. Measure with the golden set instead of guessing.
+
+## 7. Citations You Can Trust
+
+1. Keep `source`, `page` and section in chunk metadata at ingestion.
+2. Label each chunk in the prompt, e.g. `[handbook.pdf, page 4]`.
+3. Instruct: "cite the sources you used; if the context does not contain the answer, say you don't know."
+4. Return the retrieved documents alongside the answer (the LCEL retrieval chain in [starter 01](../starter-templates/01_rag_chroma_citations.py) returns `answer` and `context`).
+5. Optionally verify that cited sources were actually retrieved.
+
+## 8. Caching
+
+| Cache | Key | Benefit | Invalidation |
+|-------|-----|---------|--------------|
+| Embedding cache | hash(model + chunk text) | Faster, cheaper re-indexing | Model change |
+| Retrieval cache | normalized query + filters + index version | Lower latency | Index updates |
+| Answer / semantic cache | query embedding similarity (+ tenant, permissions) | Saves LLM calls for repeated questions | TTL, index version, permission changes |
+
+Never share cached answers across users with different permissions.
+
+## 9. Evaluation Gates
+
+```mermaid
+flowchart LR
+    C[Change: prompt / chunking / retriever / model] --> E[Run golden set]
+    E --> G{All gates pass?}
+    G -->|yes| D[Deploy]
+    G -->|no| F[Inspect failures, fix] --> C
+    D --> M[Online evals + monitoring] --> C
+```
+
+| Gate | Metric | Example rule |
+|------|--------|--------------|
+| Retrieval | Hit@5, MRR, context recall | Block release if Hit@5 drops > 2 points vs baseline |
+| Generation | Faithfulness, answer relevancy, correctness | Block if faithfulness drops below target |
+| Safety | Prompt-injection test cases, PII leakage | Block on any failure of critical cases |
+| Operations | P95 latency, cost per query | Warn/block on budget breach |
+
+Run gates in CI on every change to prompts, chunking, embeddings, retriever settings or models.
+
+## 10. Failure Modes and Debugging
+
+| Symptom | Likely cause | Check / fix |
+|---------|--------------|-------------|
+| Answer wrong but document exists | Retrieval miss | Inspect top-k; try hybrid, query rewrite, chunking change |
+| Right chunks retrieved, wrong answer | Generation ignores context | Stronger grounding prompt, rerank to reduce noise, better model |
+| Answer cites wrong page | Metadata lost during splitting | Use `split_documents` so metadata is kept |
+| Good offline, bad in production | Distribution shift, stale index | Online evals, monitor queries, refresh pipeline |
+| Duplicated answers after re-index | Non-deterministic IDs | Stable chunk IDs and upserts |
+| Slow responses | Large k, reranker, long prompts | Cache, reduce k after rerank, stream tokens |
+| Leaked restricted content | Missing permission filters | Filter by ACL metadata at retrieval time |
+
+## 11. Production Checklist
+
+- [ ] Deterministic ingestion with stable IDs and metadata
+- [ ] Chunking tuned and measured on a golden set
+- [ ] Hybrid retrieval + reranking evaluated against dense-only baseline
+- [ ] Citations returned and verified
+- [ ] Access control filters applied during retrieval
+- [ ] Caching with tenant-aware keys
+- [ ] Evaluation gates in CI; tracing and monitoring in production
+- [ ] Guardrails for prompt injection in retrieved documents
+- [ ] Deployment as an API (see [FastAPI Deployment with Docker](../05-Advanced-Projects/FASTAPI-DEPLOYMENT-DOCKER.md))
+
