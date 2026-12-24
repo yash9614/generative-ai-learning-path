@@ -50,4 +50,4 @@ Spend time on the Transformer intuition notes above so attention and multi-head 
 ## Latest GenAI Trends: Reasoning Models & Modern Architectures (December 2026)
 **[REASONING-MODELS-AND-MODERN-ARCHITECTURES.md](REASONING-MODELS-AND-MODERN-ARCHITECTURES.md)** — reasoning models and test-time compute, RLVR and GRPO, reasoning distillation, sparse Mixture-of-Experts, KV-cache sizing with GQA/MQA/MLA, hybrid linear-attention/SSM models, long context (RoPE, YaRN, sparse attention), FP8/FP4/INT4 quantization, Diffusion Transformers and rectified flow, native multimodal/omni models, and a December 2026 open-weight landscape with Groq / Hugging Face / Ollama options.
 
-**Important questions:** [IMPORTANT-QUESTIONS.md §20](../IMPORTANT-QUESTIONS.md#reasoning-models--test-time-compute)
+**Important questions:** [Appendix: model-internals questions (was IMPORTANT-QUESTIONS.md §20)](../APPENDIX-MODEL-INTERNALS.md#reasoning-models--test-time-compute)

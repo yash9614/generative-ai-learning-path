@@ -1,5 +1,7 @@
 # LangGraph RAG Architectures, Guardrails, LLM Gateway & LangSmith Evaluation
 
+> **Eval numbers:** this repo contains no measured evaluation results yet. Any scores or thresholds shown are illustrative examples; real numbers come from running and evaluating [Project 1](../MUST-DO-PROJECTS.md#3-document-qa--rag-pipeline-production-path) (see its "Results: to be filled from Project 1" table).
+
 > Source: [yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith](https://github.com/yash9614/Ultimate-gar-Bootcamp-Using-angchain-angGraph-Lngsmith) — `1-agenticrag.ipynb`, `1-AgenticRAG (1).ipynb`, `2-CorrectiveRAG.ipynb`, `4-AdaptiveRAG.ipynb`, `4-Selfreflection.ipynb`, `6-Iterativeretrieval.ipynb`, `3-COTRag.ipynb`, `5-QueryPlanningdecomposition.ipynb`, `7-answersynthesis.ipynb`, `ragmemory.ipynb`, `8-multiagent.ipynb`, `endtoendproject/`, `langchain_guardrails_crash_course.ipynb`, `llm_gateway_tutorial.ipynb`, `1-rag_evaluation.ipynb`, `3-Debugging/`.
 
 Complements [LangGraph Workflows & Checkpointing](LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) and [RAG Bootcamp: Ingestion, Multimodal & Alternatives](../03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md).

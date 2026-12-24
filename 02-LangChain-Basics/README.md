@@ -62,4 +62,4 @@ The bootcamp's `langchain_updated/` notebooks (models, tools, messages, structur
 ## Latest GenAI Trends: Context Engineering, Protocols, Post-Training, Evaluation & Guardrails (December 2026)
 **[CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md](CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md)** — context engineering vs prompt engineering and the write/select/compress/isolate strategies, MCP and A2A overview, modern post-training (SFT → DPO → RLVR/GRPO), LoRA/QLoRA/DoRA with a TRL example, verifiable evaluation and LLM-as-a-judge (open-weight judge on Groq), and layered guardrails against prompt injection.
 
-**Important questions:** [IMPORTANT-QUESTIONS.md §20](../IMPORTANT-QUESTIONS.md#context-engineering-protocols-post-training-evaluation--guardrails)
+**Important questions:** [Appendix: model-internals questions (was IMPORTANT-QUESTIONS.md §20)](../APPENDIX-MODEL-INTERNALS.md#context-engineering-protocols-post-training-evaluation--guardrails)

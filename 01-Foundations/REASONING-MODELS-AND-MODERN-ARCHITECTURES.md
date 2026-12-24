@@ -328,7 +328,7 @@ Model line-ups change monthly; treat this as orientation, not a ranking. Always 
 5. Run an open image model with `diffusers` and compare 4-step vs 30-step sampling.
 
 ## Important Questions
-See [IMPORTANT-QUESTIONS.md §20 → Reasoning models & modern architectures](../IMPORTANT-QUESTIONS.md#reasoning-models--test-time-compute).
+See [Appendix: model-internals questions (was IMPORTANT-QUESTIONS.md §20) → Reasoning models & modern architectures](../APPENDIX-MODEL-INTERNALS.md#reasoning-models--test-time-compute).
 
 **Next:** [Context Engineering & Modern Post-Training](../02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md) · [Modern Inference & Serving](../05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md)
 

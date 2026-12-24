@@ -1,5 +1,7 @@
 # Production RAG Guide
 
+> **Eval numbers:** this repo contains no measured evaluation results yet. Any scores or thresholds shown are illustrative examples; real numbers come from running and evaluating [Project 1](../MUST-DO-PROJECTS.md#3-document-qa--rag-pipeline-production-path) (see its "Results: to be filled from Project 1" table).
+
 **Level 1 (starter):** See [SIMPLE-RAG-PROJECT-GUIDE.md](SIMPLE-RAG-PROJECT-GUIDE.md) for a minimal load → chunk → embed → retrieve → generate flow with citations.
 
 **Level 2 (production):** This guide covers hybrid retrieval, reranking, evaluation with numbers, and operational practices that differentiate a real system from a demo.
@@ -48,7 +50,7 @@ Evaluation / Logging / Guardrails
 score[doc] += 1 / (k + rank)   # k usually 60
 ```
 
-RRF is robust when the retrievers disagree. In practice, hybrid + RRF often improves Hit@5 by 5–15 points over pure dense on mixed keyword/semantic queries.
+RRF is robust when the retrievers disagree. Hybrid + RRF can improve recall over pure dense on mixed keyword/semantic queries, but the size of the gain depends on your data — measure it on your own golden set rather than quoting a figure (real results come from Project 1).
 
 ## 2. Reranking
 
@@ -73,8 +75,9 @@ Build a golden set of 30–50 questions with known relevant chunks.
 
 Track these before and after adding hybrid search or a reranker so you can show improvement.
 
-Example interview line:  
-“Adding hybrid search and a reranker raised Hit@5 from 0.72 to 0.89 on our 40-question golden set.”
+Illustrative interview template (not a measured result — fill in your own numbers from Project 1 before saying it):  
+“Adding hybrid search and a reranker raised Hit@5 from [baseline] to [after] on our [N]-question golden set.”  
+Until you have measured it, say instead: “I compare Hit@5 before and after each change on a golden set.”
 
 ## 4. Other Production Practices
 

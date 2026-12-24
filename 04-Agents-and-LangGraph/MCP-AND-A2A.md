@@ -4,6 +4,8 @@
 
 Verified with the official Python MCP SDK `mcp==1.30.0` (`mcp.server.fastmcp.FastMCP`).
 
+**Pin `mcp` to 1.x.** The current `mcp` 2.x (latest on PyPI: 2.4.1) renamed `FastMCP` to `MCPServer` (`from mcp.server.mcpserver import MCPServer`), so the demo in this guide fails on 2.x with `ModuleNotFoundError: No module named 'mcp.server.fastmcp'`. The root [`pyproject.toml`](../pyproject.toml) pins `mcp==1.30.0` in the `mcp` extra: install with `uv sync --extra mcp`, or `pip install "mcp==1.30.0"`.
+
 ---
 
 ## 1. Why MCP?
