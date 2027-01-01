@@ -5,6 +5,28 @@
 > - [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshupal/genai-langchain-tutorials) — `06_AI_Agents_with_LangChain`.
 > - [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path) — `LANGCHAIN-TOOLS-CREATE-AGENT-MIDDLEWARE.md`, `LANGCHAIN-AGENTS-REACT-TO-DEEP-AGENTS.md`, `CREWAI-CREWS-AND-FLOWS.md`.
 
+## Safe by default
+
+For optional projects 27, 28: apply these checks when extending the guide.
+
+Keep history in an object owned by the application, keyed by user and session, rather than in a module-level list. Limit history length, delete sessions when they end, and derive the user id from authentication before exposing the service to multiple users.
+
+```python
+class SessionStore:
+    """Create one store per application and pass it where needed."""
+
+    def __init__(self, max_messages: int = 10):
+        self.sessions = {}
+        self.max_messages = max_messages
+
+    def add(self, user_id: str, session_id: str, message: str) -> list[str]:
+        # user_id must come from the authenticated user.
+        history = self.sessions.setdefault((user_id, session_id), [])
+        history.append(message)
+        del history[:-self.max_messages]
+        return list(history)
+```
+
 Complements [CoT Tool Agent](COT-TOOL-AGENT.md), [LangGraph Workflows & Checkpointing](LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) and [Memory Agent with mem0](MEMORY-AGENT-MEM0.md).
 
 An **agent = model + tools + harness**. The model decides which tool to use, tools do the work, and the harness runs the loop, tracks state and applies controls.

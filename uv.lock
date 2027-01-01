@@ -1303,6 +1303,18 @@ parsing = [
     { name = "pdfplumber" },
     { name = "pymupdf" },
 ]
+projects = [
+    { name = "crewai" },
+    { name = "fastapi" },
+    { name = "httpx" },
+    { name = "langchain-groq" },
+    { name = "langchain-openai" },
+    { name = "pytest" },
+    { name = "python-multipart" },
+    { name = "qdrant-client" },
+    { name = "sqlglot" },
+    { name = "uvicorn" },
+]
 queues = [
     { name = "redis" },
     { name = "rq" },
@@ -1346,11 +1358,14 @@ requires-dist = [
     { name = "chainlit", marker = "extra == 'ui'", specifier = "==2.12.0" },
     { name = "chromadb", marker = "extra == 'rag'", specifier = "==1.5.9" },
     { name = "crewai", marker = "extra == 'agents'", specifier = "==1.15.54" },
+    { name = "crewai", marker = "extra == 'projects'", specifier = "==1.15.54" },
     { name = "datasets", marker = "extra == 'finetune'", specifier = "==5.2.0" },
     { name = "faiss-cpu", marker = "extra == 'rag'", specifier = "==1.16.1" },
+    { name = "fastapi", marker = "extra == 'projects'", specifier = "==0.168.4" },
     { name = "fastapi", marker = "extra == 'ui'", specifier = "==0.168.4" },
     { name = "flask", marker = "extra == 'web'", specifier = "==3.1.3" },
     { name = "google-genai", marker = "extra == 'gemini'", specifier = "==3.12.0" },
+    { name = "httpx", marker = "extra == 'projects'", specifier = "==0.28.1" },
     { name = "langchain", specifier = "==1.7.1" },
     { name = "langchain-chroma", marker = "extra == 'rag'", specifier = "==1.2.0" },
     { name = "langchain-classic", marker = "extra == 'core'", specifier = "==1.1.0" },
@@ -1359,9 +1374,11 @@ requires-dist = [
     { name = "langchain-experimental", marker = "extra == 'integrations'", specifier = "==0.4.2" },
     { name = "langchain-google-genai", marker = "extra == 'gemini'", specifier = "==4.6.1" },
     { name = "langchain-groq", marker = "extra == 'core'", specifier = "==1.2.1" },
+    { name = "langchain-groq", marker = "extra == 'projects'", specifier = "==1.2.1" },
     { name = "langchain-huggingface", marker = "extra == 'rag'", specifier = "==1.3.0" },
     { name = "langchain-mcp-adapters", marker = "extra == 'mcp'", specifier = "==0.3.2" },
     { name = "langchain-openai", marker = "extra == 'core'", specifier = "==1.8.11" },
+    { name = "langchain-openai", marker = "extra == 'projects'", specifier = "==1.8.11" },
     { name = "langchain-postgres", marker = "extra == 'rag'", specifier = "==0.0.19" },
     { name = "langchain-qdrant", marker = "extra == 'multimodal'", specifier = "==1.0.0" },
     { name = "langchain-text-splitters", marker = "extra == 'rag'", specifier = "==1.2.0" },
@@ -1386,23 +1403,28 @@ requires-dist = [
     { name = "pydantic", specifier = "==2.14.4" },
     { name = "pymupdf", marker = "extra == 'parsing'", specifier = "==2.3" },
     { name = "pypdf", marker = "extra == 'rag'", specifier = "==7.4.2" },
+    { name = "pytest", marker = "extra == 'projects'", specifier = "==9.2.0" },
     { name = "python-dotenv", specifier = "==1.2.4" },
+    { name = "python-multipart", marker = "extra == 'projects'", specifier = "==0.0.37" },
     { name = "python-multipart", marker = "extra == 'ui'", specifier = "==0.0.37" },
     { name = "qdrant-client", marker = "extra == 'multimodal'", specifier = "==1.14.3" },
+    { name = "qdrant-client", marker = "extra == 'projects'", specifier = "==1.14.3" },
     { name = "ragas", marker = "extra == 'eval'", specifier = "==0.4.4" },
     { name = "redis", marker = "extra == 'queues'", specifier = "==8.2.1" },
     { name = "rq", marker = "extra == 'queues'", specifier = "==3.1.0" },
     { name = "sentence-transformers", marker = "extra == 'multimodal'", specifier = "==6.3.0" },
     { name = "sentence-transformers", marker = "extra == 'rag'", specifier = "==6.3.0" },
     { name = "speechrecognition", marker = "extra == 'voice'", specifier = "==3.19.0" },
+    { name = "sqlglot", marker = "extra == 'projects'", specifier = "==30.41.0" },
     { name = "streamlit", marker = "extra == 'web'", specifier = "==1.69.0" },
     { name = "torch", marker = "extra == 'finetune'", specifier = "==2.16.0" },
     { name = "transformers", marker = "extra == 'finetune'", specifier = "==5.27.1" },
     { name = "trl", marker = "extra == 'finetune'", specifier = "==1.20.0" },
+    { name = "uvicorn", marker = "extra == 'projects'", specifier = "==0.58.0" },
     { name = "uvicorn", marker = "extra == 'ui'", specifier = "==0.58.0" },
     { name = "websockets", marker = "extra == 'voice'", specifier = "==16.1.1" },
 ]
-provides-extras = ["core", "rag", "ui", "agents", "mcp", "eval", "finetune", "parsing", "multimodal", "gemini", "integrations", "queues", "local", "voice", "web"]
+provides-extras = ["core", "rag", "ui", "agents", "mcp", "eval", "finetune", "parsing", "multimodal", "gemini", "integrations", "queues", "local", "voice", "web", "projects"]
 
 [[package]]
 name = "google-auth"
@@ -1850,6 +1872,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/e1/7e/691d061b7329bc8d54edbf0ec22fbfb2afe61facb681f9aaa9bff7a27d04/inflection-0.5.1.tar.gz", hash = "sha256:1a29730d366e996aaacffb2f1f1cb9593dc38e2ddd30c91250c6dde09ea9b417", size = 15091, upload-time = "2020-08-22T08:16:29.139Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/59/91/aa6bde563e0085a02a435aa99b49ef75b0a4b062635e606dab23ce18d720/inflection-0.5.1-py2.py3-none-any.whl", hash = "sha256:f38b2b640938a4f35ade69ac3d053042959b62a0f1076a5bbaa1b9526605a8a2", size = 9454, upload-time = "2020-08-22T08:16:27.816Z" },
+]
+
+[[package]]
+name = "iniconfig"
+version = "2.3.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960", size = 21209, upload-time = "2026-10-06T22:48:38.076Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
 ]
 
 [[package]]
@@ -5203,6 +5234,22 @@ wheels = [
 ]
 
 [[package]]
+name = "pytest"
+version = "9.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "iniconfig" },
+    { name = "packaging" },
+    { name = "pluggy" },
+    { name = "pygments" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
+]
+
+[[package]]
 name = "python-dateutil"
 version = "4.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -5942,6 +5989,15 @@ wheels = [
 [package.optional-dependencies]
 asyncio = [
     { name = "greenlet" },
+]
+
+[[package]]
+name = "sqlglot"
+version = "30.41.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6c/81/f3df947b2da58b47e6e69d6af742d801e6152ab97a599a9ade13320319d7/sqlglot-30.41.0.tar.gz", hash = "sha256:82c34854caa8a70e8d7eb0527fed35a093a0625caa88537dee4ef9bee3d82fec", size = 6391389, upload-time = "2026-12-17T20:45:39.729Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f2/22/c0e526d34dfbc370daf1813558f023c412b71b0d088a6fee375cb58b289d/sqlglot-30.41.0-py3-none-any.whl", hash = "sha256:fe974bf4560d68a748c2defe14eba2873af6308a16fb43aa482d7539d86ae502", size = 900607, upload-time = "2026-12-17T20:45:38.151Z" },
 ]
 
 [[package]]

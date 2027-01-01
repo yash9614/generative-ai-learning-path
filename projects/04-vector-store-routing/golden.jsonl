@@ -1,0 +1,10 @@
+{"id":"q01","question":"How many days of annual leave do employees receive?","answer":"20 days","relevant_doc_ids":["leave"]}
+{"id":"q02","question":"How far ahead should I request leave from my manager?","answer":"At least one week","relevant_doc_ids":["leave"]}
+{"id":"q03","question":"When must I submit expense claims?","answer":"Within 30 days","relevant_doc_ids":["expenses"]}
+{"id":"q04","question":"How much is reimbursed for meals during business travel?","answer":"Up to 40 dollars per day","relevant_doc_ids":["expenses"]}
+{"id":"q05","question":"Which receipts do I need for expense claims?","answer":"Receipts are required with expense claims","relevant_doc_ids":["expenses"]}
+{"id":"q06","question":"How many days per week may I work remotely?","answer":"Two days","relevant_doc_ids":["remote"]}
+{"id":"q07","question":"What are the core collaboration hours?","answer":"10 am to 3 pm","relevant_doc_ids":["remote"]}
+{"id":"q08","question":"How often should I change my company password?","answer":"Every 90 days","relevant_doc_ids":["security"]}
+{"id":"q09","question":"Who do I tell about a lost laptop?","answer":"IT security team","relevant_doc_ids":["security"]}
+{"id":"q10","question":"How much time off do new hires get?","answer":"20 days of annual leave","relevant_doc_ids":["leave"]}

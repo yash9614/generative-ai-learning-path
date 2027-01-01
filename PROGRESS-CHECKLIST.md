@@ -29,7 +29,19 @@ Tick an item when you can explain it and have run the linked example. Details fo
 - [ ] Run a Hugging Face pipeline.
 - [ ] Explain LoRA and QLoRA trade-offs.
 
-## Projects
-- [ ] [Stateful chatbot with memory](projects/01-stateful-chatbot-with-memory/README.md)
-- [ ] [LangGraph tool-calling agent](projects/02-langgraph-tool-calling-agent/README.md)
-- [ ] [Document Q&A / RAG](projects/03-document-qa-rag/README.md)
+## Projects — Core (1–6)
+
+For each project, complete the Definition of Done in its README and record at least one measured result.
+
+- [ ] [Stateful chatbot with memory](projects/01-stateful-chatbot-with-memory/README.md) — run offline, pass tests, record results and save a screenshot.
+- [ ] [LangGraph tool-calling agent](projects/02-langgraph-tool-calling-agent/README.md) — run offline, pass tests, record results and save a screenshot.
+- [ ] [Document Q&A / RAG](projects/03-document-qa-rag/README.md) — run offline and run its RAG evaluation, pass tests, record results and save a screenshot.
+- [ ] [LangGraph vector store routing](projects/04-vector-store-routing/README.md) — run offline, pass tests, record results and save a screenshot.
+- [ ] [Chat with SQL](projects/05-chat-with-sql/README.md) — run offline, pass tests, record results and save a screenshot.
+- [ ] [CrewAI researcher and writer](projects/06-crewai-researcher-writer/README.md) — run offline, pass tests, record results and save a screenshot.
+
+## Projects — Optional extensions (7–39)
+
+- [ ] Choose and complete an [optional extension](projects/README.md#optional-extensions--projects-739).
+- [ ] For every RAG-related extension, create a 10–20 item golden set and record Hit@3 or faithfulness.
+- [ ] For extensions with uploads, SQL or multiple users, follow the "Safe by default" guidance.

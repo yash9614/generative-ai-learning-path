@@ -1,0 +1,12 @@
+# Pinned dependencies for the deployable RAG service.
+fastapi==0.168.4
+langchain==1.7.1
+langchain-core==1.9.6
+langchain-groq==1.2.1
+langchain-openai==1.8.11
+openai==2.54.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+python-multipart==0.0.37
+qdrant-client==1.14.3
+uvicorn==0.58.0

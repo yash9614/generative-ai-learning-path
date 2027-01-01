@@ -2,6 +2,57 @@
 
 > Source inspiration: `full-stack-ai-with-python/rag` (`index.py`, `chat.py`, `docker-compose.yml`) and `rag_queue` (`server.py`, `queues/worker.py`, `client/rq_client.py`, `main.py`) from the reference repo [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/full-stack-ai-with-python). Combine this with [PRODUCTION-RAG-GUIDE.md](PRODUCTION-RAG-GUIDE.md) for hybrid search, reranking, and evaluation.
 
+## Safe by default
+
+For optional projects 8, 38: apply these checks when extending the guide.
+
+Reject client filenames that contain path components. Save uploads under a unique server-generated name, verify that the resolved path stays inside the upload directory, and enforce a size limit and an allowlist of extensions, content types and file signatures. Delete temporary files when the job finishes. The example below accepts PDFs; for text or audio, change the allowlist and check the matching signature or encoding.
+
+```python
+from pathlib import Path, PurePosixPath
+from uuid import uuid4
+
+ALLOWED = {".pdf": "application/pdf"}  # extend for other document types
+MAX_BYTES = 5_000_000
+
+def save_pdf(root: Path, filename: str, content_type: str, stream) -> Path:
+    if not filename or any(c in filename for c in ("/", chr(92), chr(0))):
+        raise ValueError("Invalid filename")
+    suffix = PurePosixPath(filename).suffix.lower()
+    if suffix not in ALLOWED or content_type != ALLOWED[suffix]:
+        raise ValueError("File type is not allowed")
+    data = stream.read(MAX_BYTES + 1)
+    if not data or len(data) > MAX_BYTES:
+        raise ValueError("File is empty or too large")
+    if not data.startswith(b"%PDF-"):
+        raise ValueError("File content is not a PDF")
+    base = root.resolve()
+    target = (base / f"{uuid4().hex}{suffix}").resolve()
+    if target.parent != base:
+        raise ValueError("Upload path escapes the upload directory")
+    with target.open("xb") as handle:
+        handle.write(data)
+    return target
+```
+
+Keep history in an object owned by the application, keyed by user and session, rather than in a module-level list. Limit history length, delete sessions when they end, and derive the user id from authentication before exposing the service to multiple users.
+
+```python
+class SessionStore:
+    """Create one store per application and pass it where needed."""
+
+    def __init__(self, max_messages: int = 10):
+        self.sessions = {}
+        self.max_messages = max_messages
+
+    def add(self, user_id: str, session_id: str, message: str) -> list[str]:
+        # user_id must come from the authenticated user.
+        history = self.sessions.setdefault((user_id, session_id), [])
+        history.append(message)
+        del history[:-self.max_messages]
+        return list(history)
+```
+
 ---
 
 ## Part A — Two-Phase RAG: Indexing vs Querying
