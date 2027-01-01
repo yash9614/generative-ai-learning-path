@@ -92,3 +92,11 @@ Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshu
 - **[LangGraph Workflows §4–10](LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers)** — parallel fan-out + reducer, `interrupt()` / `Command(resume=...)`, subgraphs, `Command` / `Send` map-reduce, SQLite & Postgres checkpointers, sync/async streaming.
 - **[MCP-AND-A2A.md](MCP-AND-A2A.md)** — MCP tools/resources/prompts, runnable FastMCP server + client, LangChain MCP adapters, security checklist, A2A overview.
 - **[OPENAI-AGENTS-SDK.md](OPENAI-AGENTS-SDK.md)** — Agent, Runner, function tools, handoffs, guardrails, sessions, tracing, running on Groq.
+
+## Bootcamp-Inspired Memory and Guardrail Starters
+
+- [Starter 09 — memory-augmented RAG](../starter-templates/09_memory_augmented_rag.py) and [Memory-Augmented RAG Starter](MEMORY-AGENT-MEM0.md#memory-augmented-rag-starter), inspired by [Assignment-06](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-06-memory_augmented_rag_assignment).
+- [Starter 13 — offline guardrail checks](../starter-templates/13_guardrails_offline_checks.py) and [Offline Guardrail Checks §13](LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md#13-offline-guardrail-checks), inspired by [Class 56](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-56-31-Oct-2026-Guradrails-and-Security-Part-1).
+- Overlap topic, link only: [Class 42 Groq tool calling](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-42-29-and-30-Aug-2026-tool-calling-methods-and-agent-with-tool-calling).
+
+Source: Sunny Savita's [Full-Stack GenAI Bootcamp](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0). It has no license, so the folders are linked and the code here is original.

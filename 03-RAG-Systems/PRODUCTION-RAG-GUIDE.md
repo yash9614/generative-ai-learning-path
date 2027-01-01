@@ -180,3 +180,24 @@ Run gates in CI on every change to prompts, chunking, embeddings, retriever sett
 - [ ] Guardrails for prompt injection in retrieved documents
 - [ ] Deployment as an API (see [FastAPI Deployment with Docker](../05-Advanced-Projects/FASTAPI-DEPLOYMENT-DOCKER.md))
 
+
+## 12. Ingestion and Parsing Before Retrieval
+
+Retrieval quality is limited by what ingestion stored. Before tuning hybrid search or reranking, check that parsing kept the content and its metadata.
+
+| Document content | Parsing approach | Keep in metadata |
+|------------------|------------------|------------------|
+| Digital PDF text | PyMuPDF or pdfplumber text extraction | source, page, bounding box |
+| Tables | Table detection, stored as Markdown or structured rows | source, page, `content_type=table` |
+| Scanned pages or images of text | OCR (for example Tesseract) only when no text layer exists | source, page, `method=ocr` |
+| Figures and charts | Store the image and a caption generated at ingestion | source, page, image path, `content_type=image` |
+| Complex layouts | A layout-aware parser such as Docling (optional) | headings and section path |
+
+Practices:
+1. Store `content_type` so retrieval can filter or boost tables and images.
+2. Do not index the same table twice, once as table text and once as plain text.
+3. Use stable document IDs and replace a document's chunks on re-ingestion instead of appending duplicates.
+4. Apply tenant and permission filters inside the retrieval query.
+5. Evaluate parsing changes with the same golden set used for retrieval.
+
+Hands-on: [Starter 12 — PDF parsing for RAG](../starter-templates/12_pdf_parsing_for_rag.py) and [Starter 14 — multimodal Qdrant retrieval](../starter-templates/14_multimodal_qdrant_rag.py). Reference classes: [Class 30](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-30-Data-Parsing-for-RAG) and [Class 32](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-32-18-July-2026-Data-Parsing-Extended) of Sunny Savita's bootcamp.

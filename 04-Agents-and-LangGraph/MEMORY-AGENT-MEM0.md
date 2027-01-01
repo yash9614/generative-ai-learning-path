@@ -151,3 +151,18 @@ while True:
 See [IMPORTANT-QUESTIONS.md → Memory](../IMPORTANT-QUESTIONS.md#5-memory-enabled-agents).
 
 **Back to:** [04-Agents-and-LangGraph](README.md)
+
+## Memory-Augmented RAG Starter
+
+[Starter 09](../starter-templates/09_memory_augmented_rag.py) is a small, dependency-light alternative to mem0 for learning the moving parts:
+
+| Memory | Scope | Storage in the starter |
+|--------|-------|------------------------|
+| Short-term | Recent turns of one session | SQLite, last 6 messages |
+| Long-term | Facts saved with `Remember: ...` | SQLite, per user |
+| Semantic | Earlier interactions found by similarity | SQLite with stored vectors |
+| Knowledge base | Domain documents with citations | In-memory vector store |
+
+All memory types survive a restart, are isolated per `user_id`, and can be deleted per user. It uses LangChain 1.x LCEL, Groq `openai/gpt-oss-20b` and local Hugging Face embeddings; `--offline` and `--self-test` use a fake chat model and hashed embeddings.
+
+Inspired by [Assignment-06](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-06-memory_augmented_rag_assignment) in Sunny Savita's bootcamp; implemented independently.

@@ -77,3 +77,25 @@ Starters 01 and 02 now build the retrieval chain with LCEL (`RunnableParallel` +
 python starter-templates/smoke_test_imports.py
 python starter-templates/mcp_learning_client.py
 ```
+
+## Bootcamp-Inspired Starters (08–14)
+
+Original starters inspired by Sunny Savita's [Full-Stack GenAI Bootcamp](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0). The bootcamp has no license, so its folders are linked for reference and none of its notebooks, datasets or files are copied here. Each starter has an offline `--self-test` that needs no API key and no GPU.
+
+| # | File | Inspired by | What it shows | Offline check |
+|---|------|-------------|---------------|---------------|
+| 08 | [`08_tiny_transformer_from_scratch.py`](08_tiny_transformer_from_scratch.py) | [Assignment-02](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-02-Understand-the-Transformer-code-from%20scratch) | CPU encoder-decoder Transformer: positional encoding, multi-head attention, padding and causal masks, training and greedy decoding | `uv run --extra finetune python starter-templates/08_tiny_transformer_from_scratch.py --self-test` |
+| 09 | [`09_memory_augmented_rag.py`](09_memory_augmented_rag.py) | [Assignment-06](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-06-memory_augmented_rag_assignment) | Short-term, long-term and semantic memory in SQLite, citations, per-user isolation and deletion; Groq `openai/gpt-oss-20b` and local embeddings unless `--offline` | `uv run --extra core --extra rag python starter-templates/09_memory_augmented_rag.py --self-test` |
+| 10 | [`10_staged_finetuning_cpt_sft_dpo.py`](10_staged_finetuning_cpt_sft_dpo.py) | [Class 23](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-23-13-Jun-2026-Preference-Alignment), [Class 24](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-24-14-Jun-2026-Finetuning-with-unsloth) | Continued pre-training, instruction SFT and DPO with current TRL 1.x trainers and LoRA | `uv run --extra finetune python starter-templates/10_staged_finetuning_cpt_sft_dpo.py --self-test` |
+| 11 | [`11_deepeval_rag_and_agent_eval.py`](11_deepeval_rag_and_agent_eval.py) | [Class 58](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-58-14-Nov-2026-Evaluation), [Class 59](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-59-15-Nov-2026-Evaluation-part-2-deepeval) | Five DeepEval RAG metrics and tool correctness, with an offline judge or a Groq judge | `uv run --with "deepeval==4.3.7" python starter-templates/11_deepeval_rag_and_agent_eval.py --self-test` |
+| 12 | [`12_pdf_parsing_for_rag.py`](12_pdf_parsing_for_rag.py) | [Class 30](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-30-Data-Parsing-for-RAG), [Class 32](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-32-18-July-2026-Data-Parsing-Extended) | PDF text, tables and images with page and content-type metadata; OCR only when a page has no text; optional Docling | `uv run --extra parsing python starter-templates/12_pdf_parsing_for_rag.py --self-test` |
+| 13 | [`13_guardrails_offline_checks.py`](13_guardrails_offline_checks.py) | [Class 56](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-56-31-Oct-2026-Guradrails-and-Security-Part-1) | Schema validation, PII redaction, injection checks, tenant filters and tool authorization, without an LLM | `uv run python starter-templates/13_guardrails_offline_checks.py --self-test` |
+| 14 | [`14_multimodal_qdrant_rag.py`](14_multimodal_qdrant_rag.py) | [Class 39](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-39-16-Aug-2026-MM-RAG-Project-Final), [Assignment-05](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-05-RAG-MMRAG) | Local Qdrant collection for text, tables and image captions, `query_points`, tenant filters, replacement on re-ingestion | `uv run --extra multimodal python starter-templates/14_multimodal_qdrant_rag.py --self-test` |
+
+DeepEval is not a project extra. DeepEval 4.3.7 requires `click<8.4`, which conflicts with the fine-tuning stack on Windows and Python 3.13, so install it for one command with `--with`. Docling is optional and not pinned here because it pulls in a large dependency set; install it separately if you want `--docling`.
+
+Pytest example for starter 11 (needs DeepEval and pytest for that command only):
+
+```bash
+uv run --with "deepeval==4.3.7" --with pytest pytest starter-templates/test_deepeval_offline.py
+```

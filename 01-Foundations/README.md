@@ -51,3 +51,13 @@ Spend time on the Transformer intuition notes above so attention and multi-head 
 **[REASONING-MODELS-AND-MODERN-ARCHITECTURES.md](REASONING-MODELS-AND-MODERN-ARCHITECTURES.md)** — reasoning models and test-time compute, RLVR and GRPO, reasoning distillation, sparse Mixture-of-Experts, KV-cache sizing with GQA/MQA/MLA, hybrid linear-attention/SSM models, long context (RoPE, YaRN, sparse attention), FP8/FP4/INT4 quantization, Diffusion Transformers and rectified flow, native multimodal/omni models, and a December 2026 open-weight landscape with Groq / Hugging Face / Ollama options.
 
 **Important questions:** [Appendix: model-internals questions (was IMPORTANT-QUESTIONS.md §20)](../APPENDIX-MODEL-INTERNALS.md#reasoning-models--test-time-compute)
+
+## Hands-on: Tiny Transformer from Scratch
+
+[Starter 08](../starter-templates/08_tiny_transformer_from_scratch.py) builds a small encoder-decoder Transformer in PyTorch: positional encoding, multi-head attention, padding and causal masks, training and greedy decoding. It trains on a built-in toy dataset on CPU in under a minute.
+
+```bash
+uv run --extra finetune python starter-templates/08_tiny_transformer_from_scratch.py --self-test
+```
+
+Inspired by [Assignment-02](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-02-Understand-the-Transformer-code-from%20scratch) (also present as `Class-15-10-May-2026-Understand-LLM-SLM-MMLLM/updated_transformer_from_scratch_code.ipynb`) by Sunny Savita. The starter is an independent implementation and does not use the notebook's Colab paths.

@@ -266,3 +266,7 @@ Client patterns for queued jobs: **polling** `/job-status`, **webhooks**, **WebS
 See [IMPORTANT-QUESTIONS.md → RAG](../IMPORTANT-QUESTIONS.md#3-rag-systems--queued-rag).
 
 **Back to:** [03-RAG-Systems](README.md)
+
+## Multimodal Records in Local Qdrant
+
+[Starter 14](../starter-templates/14_multimodal_qdrant_rag.py) keeps text, table and image-caption records in one in-memory Qdrant collection. It searches with `query_points`, applies the tenant filter inside the query, and replaces a document's points on re-ingestion. The capstone checklist is [Must-Do Project 38](../MUST-DO-PROJECTS.md#38-multimodal-rag-capstone-local-qdrant).

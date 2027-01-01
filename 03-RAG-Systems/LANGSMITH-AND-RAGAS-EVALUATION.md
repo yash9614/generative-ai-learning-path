@@ -176,3 +176,26 @@ Notes:
 > - Course A2A project and A2A auth project (401 vs `REJECTED`, action-level scopes): [examples/course-a2a-project](https://github.com/yash9614/agentic-ai-learning-path/blob/main/examples/course-a2a-project/README.md) · [examples/course-a2a-auth-project](https://github.com/yash9614/agentic-ai-learning-path/blob/main/examples/course-a2a-auth-project/README.md)
 > - LangSmith RAG tracing and evaluation demo (synthetic dataset, `client.evaluate`, P50/P99): [examples/langsmith-rag-eval](https://github.com/yash9614/agentic-ai-learning-path/blob/main/examples/langsmith-rag-eval/README.md)
 > - Guides: [MCP prompts, resources, subscriptions and gaps](https://github.com/yash9614/agentic-ai-learning-path/blob/main/07-mcp-integration/MCP-RESOURCES-SUBSCRIPTIONS-AND-A2A-SECURITY.md) · [A2A and MCP interoperability](https://github.com/yash9614/agentic-ai-learning-path/blob/main/07-mcp-integration/A2A-AND-MCP-INTEROPERABILITY.md) · [LangSmith guide](https://github.com/yash9614/agentic-ai-learning-path/blob/main/06-workflows-and-routing/LLM-OBSERVABILITY-TRACING-AND-MONITORING.md)
+
+## 7. DeepEval for RAG and Agent Evaluation
+
+[Starter 11](../starter-templates/11_deepeval_rag_and_agent_eval.py) adds DeepEval next to RAGAS and LangSmith.
+
+| Metric | Question it answers |
+|--------|---------------------|
+| Faithfulness | Is the answer supported by the retrieved context? |
+| Answer relevancy | Does the answer address the question? |
+| Contextual precision | Are relevant chunks ranked above irrelevant ones? |
+| Contextual recall | Does the retrieved context cover the expected answer? |
+| Contextual relevancy | How much of the retrieved context is relevant? |
+| Tool correctness | Did the agent call the expected tools? (no judge model needed) |
+
+The judge metrics need an LLM. The starter defaults to a deterministic offline judge so the pipeline can be tested without keys; that judge only checks the plumbing. For real scores use `--judge groq`, which points DeepEval's `LocalModel` at Groq's OpenAI-compatible endpoint with `openai/gpt-oss-20b`.
+
+```bash
+uv run --with "deepeval==4.3.7" python starter-templates/11_deepeval_rag_and_agent_eval.py --self-test
+```
+
+DeepEval is not a project extra: DeepEval 4.3.7 requires `click<8.4`, while the fine-tuning stack on Windows with Python 3.13 requires `click>=8.4.2`. Install it with `--with`, or in a separate environment.
+
+Reference: [Class 58 — evaluation](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-58-14-Nov-2026-Evaluation) and [Class 59 — DeepEval and agent evaluation](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-59-15-Nov-2026-Evaluation-part-2-deepeval) by Sunny Savita.
