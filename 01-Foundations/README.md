@@ -38,6 +38,9 @@ See also the class mapping in the companion agentic path: [SUNNYSAVITA-FULLSTACK
 
 **Important questions:** [IMPORTANT-QUESTIONS.md → Foundations](../IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal)
 
+## Responsible AI
+Interview answers on [GenAI ethics](../IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal): section 1, **Q12** (overview) and **Q19–Q22** (reducing bias, protecting personal data, environmental impact, and copyright and intellectual property).
+
 ## What to do
 Review the classical NLP notebooks and PDFs from the original materials if you need a refresher.  
 Focus on understanding **what embeddings are** and why vector similarity works — this is the foundation of RAG.  

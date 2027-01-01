@@ -18,7 +18,7 @@ This repository rearranges high-value course materials into a clear learning jou
 
 ## ❓ Important Interview & Practice Questions
 
-**[IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)** — Master question bank with crisp answers, trade-offs, and practical gotchas covering foundations & tokenization, prompt engineering, RAG & queued RAG, agents & LangGraph, memory, voice agents, local serving, Hugging Face, and full-stack AI system design.
+**[IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)** — Master question bank with crisp answers, trade-offs, and practical gotchas covering foundations & tokenization, responsible AI (bias, privacy, environmental impact and intellectual property), prompt engineering, RAG & queued RAG, agents & LangGraph, memory, voice agents, local serving, Hugging Face, and full-stack AI system design.
 
 ---
 
@@ -82,7 +82,7 @@ LANGSMITH_TRACING=true
 
 | Stage | Folder | Focus | Time Estimate |
 |-------|--------|-------|---------------|
-| 1 | `01-Foundations` | NLP basics, **tokenization**, embeddings, RNNs, transformers, first LLM API calls (OpenAI-compatible APIs, multimodal input) | 1–2 weeks |
+| 1 | `01-Foundations` | NLP basics, **tokenization**, embeddings, RNNs, transformers, first LLM API calls (OpenAI-compatible APIs, multimodal input), [responsible AI](IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal) | 1–2 weeks |
 | 2 | `02-LangChain-Basics` | Prompt patterns, LCEL & Runnables, LangChain 1.x packages, memory, Pydantic structured output, context engineering | 1 week |
 | 3 | `03-RAG-Systems` | Simple → production RAG (hybrid, rerank, eval), vector stores (Chroma, FAISS, Qdrant, Pinecone, Weaviate, **pgvector**), LlamaIndex, queued RAG, LangSmith + RAGAS evaluation — see the [RAG Learning Path](03-RAG-Systems/RAG-LEARNING-PATH.md) | 1–2 weeks · Guides: [Production RAG §6–11](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md#6-chunking-in-production), [pgvector](03-RAG-Systems/PGVECTOR-GUIDE.md), [LangSmith + RAGAS](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md) |
 | 4 | `04-Agents-and-LangGraph` | Tool calling, LangGraph state, reducers, parallel fan-out, `Send`, subgraphs, interrupts/HITL, checkpointing, streaming, LangChain agents & middleware, memory (mem0), MCP & A2A, OpenAI Agents SDK | 1–2 weeks · Guides: [LangGraph §4–10](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers), [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md), [Codebasics companions](04-Agents-and-LangGraph/CODEBASICS-PRACTICAL-COMPANIONS.md), [OpenAI Agents SDK](04-Agents-and-LangGraph/OPENAI-AGENTS-SDK.md) |

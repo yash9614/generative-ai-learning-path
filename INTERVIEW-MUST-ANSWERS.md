@@ -78,7 +78,7 @@ The context window is the maximum number of tokens the model can consider at onc
 The KV cache stores the key and value tensors from previous tokens so the model does not recompute them for every new token. This makes autoregressive generation much faster after the first token. It is why streaming the first token can feel slower than subsequent tokens.
 
 **20. Why do models hallucinate?**  
-Models are trained to predict likely next tokens, not to verify facts. When the prompt lacks sufficient grounding or the model is unsure, it can generate plausible but incorrect text. In RAG we reduce this by retrieving relevant context and instructing the model to answer only from that context.
+Models are trained to predict likely next tokens, not to verify facts. When the prompt lacks sufficient grounding or the model is unsure, it can generate plausible but incorrect text. In RAG we reduce this by retrieving relevant context and instructing the model to answer only from that context. **Hallucination vs misinformation:** a hallucination is a fabricated or incorrect output, often delivered confidently. It becomes misinformation when people present or accept it as true. Other sources also produce misinformation, including outdated documents and deliberately deceptive content (disinformation). Besides the training objective, gaps or bias in the training data and a lack of current external evidence increase hallucinations.
 
 ---
 
