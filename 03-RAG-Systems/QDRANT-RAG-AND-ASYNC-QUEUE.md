@@ -70,7 +70,10 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_qdrant import QdrantVectorStore
 from openai import OpenAI
 
+import os
 load_dotenv()
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 openai_client = OpenAI()
 
 embedding_model = OpenAIEmbeddings(model="text-embedding-3-large")
@@ -101,7 +104,7 @@ Context:
 """
 
 response = openai_client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     messages=[
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user_query},
@@ -204,7 +207,10 @@ from openai import OpenAI
 from langchain_openai import OpenAIEmbeddings
 from langchain_qdrant import QdrantVectorStore
 
+import os
 load_dotenv()
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 openai_client = OpenAI()
 embedding_model = OpenAIEmbeddings(model="text-embedding-3-large")
 
@@ -229,7 +235,7 @@ def process_query(query: str):
     {context}
     """
     response = openai_client.chat.completions.create(
-        model="gpt-4o-mini",
+        model=OPENAI_MODEL,
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": query},

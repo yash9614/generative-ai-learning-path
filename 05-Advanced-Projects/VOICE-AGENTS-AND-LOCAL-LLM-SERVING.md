@@ -8,37 +8,57 @@
 
 ```
 🎙️ Microphone ──► Speech-to-Text (STT) ──► LLM (text reply) ──► Text-to-Speech (TTS) ──► 🔊 Speaker
-                 speech_recognition          chat.completions        gpt-4o-mini-tts
-                 + Google recognizer                                 (streamed PCM)
+                 speech_recognition          chat.completions        gpt-realtime-2.1-mini
+                 + Google recognizer                                 (Realtime PCM)
 ```
 
 ### Basic voice assistant (`voice_agent/main.py`)
 
 ```bash
-uv add SpeechRecognition openai python-dotenv
+uv sync --extra core --extra voice
 # Microphone access may need PyAudio (pip install pyaudio) and OS audio libraries.
 ```
 
 ```python
 import asyncio
+import base64
+import os
+import numpy as np
 from dotenv import load_dotenv
 import speech_recognition as sr
 from openai import OpenAI, AsyncOpenAI
 from openai.helpers import LocalAudioPlayer
 
 load_dotenv()
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 client = OpenAI()
 async_client = AsyncOpenAI()
 
 async def tts(speech: str):
-    async with async_client.audio.speech.with_streaming_response.create(
-        model="gpt-4o-mini-tts",
-        voice="coral",
-        instructions="Always speak in a cheerful manner, full of delight and happiness",
-        input=speech,
-        response_format="pcm",
-    ) as response:
-        await LocalAudioPlayer().play(response)
+    # Generate speech with the Realtime API (the old Speech API models shut down on January 6, 2027).
+    pcm = bytearray()
+    async with async_client.realtime.connect(
+        model=os.getenv("OPENAI_TTS_MODEL", "gpt-realtime-2.1-mini")
+    ) as connection:
+        await connection.response.create(response={
+            "output_modalities": ["audio"],
+            "audio": {"output": {"format": {"type": "audio/pcm", "rate": 24000}, "voice": "coral"}},
+            "instructions": "Read the supplied text aloud exactly as written, in a cheerful manner.",
+            "input": [{"type": "message", "role": "user",
+                       "content": [{"type": "input_text", "text": speech}]}],
+        })
+        while True:
+            event = await connection.recv()
+            if event.type == "response.output_audio.delta":
+                pcm.extend(base64.b64decode(event.delta))
+            elif event.type == "error":
+                raise RuntimeError(event.error.message)
+            elif event.type == "response.done":
+                if event.response.status != "completed" or not pcm or len(pcm) % 2:
+                    raise RuntimeError("The response did not produce complete audio.")
+                break
+    await LocalAudioPlayer().play(np.frombuffer(bytes(pcm), dtype=np.int16))
 
 def main():
     r = sr.Recognizer()                      # Speech to Text
@@ -67,7 +87,7 @@ def main():
             print("You said:", stt)
 
             messages.append({"role": "user", "content": stt})
-            response = client.chat.completions.create(model="gpt-4.1-mini", messages=messages)
+            response = client.chat.completions.create(model=OPENAI_MODEL, messages=messages)
             reply = response.choices[0].message.content
             messages.append({"role": "assistant", "content": reply})
 

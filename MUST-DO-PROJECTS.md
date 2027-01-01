@@ -3,10 +3,10 @@
 Complete these projects in order. Each one builds skills needed for the next.
 
 ## 1. Stateful Chatbot with Memory
-**Location:** `02-LangChain-Basics/chatbots-with-memory.ipynb`
+**Location:** [02-LangChain-Basics/chatbots-with-memory.ipynb](02-LangChain-Basics/chatbots-with-memory.ipynb)
 
 **What you learn:**
-- Using `ChatMessageHistory` and `RunnableWithMessageHistory`
+- Storing message history per conversation (and how the older `ChatMessageHistory` / `RunnableWithMessageHistory` APIs did it)
 - Session isolation with `session_id`
 - Prompt templates with `MessagesPlaceholder`
 - Trimming message history to control context length
@@ -16,7 +16,7 @@ Complete these projects in order. Each one builds skills needed for the next.
 ---
 
 ## 2. LangGraph Tool-Calling Agent
-**Location:** `04-Agents-and-LangGraph/langgraph-chatbot-with-tools.ipynb`
+**Location:** [04-Agents-and-LangGraph/langgraph-chatbot-with-tools.ipynb](04-Agents-and-LangGraph/langgraph-chatbot-with-tools.ipynb)
 
 **What you learn:**
 - Defining tools (Wikipedia, Arxiv)

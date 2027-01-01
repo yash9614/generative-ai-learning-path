@@ -11,7 +11,7 @@ from langchain_core.tools import tool
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
 
 load_dotenv()
 
@@ -33,7 +33,7 @@ def send_welcome_email(employee_id: str) -> str:
 
 tools = [create_employee, assign_equipment, send_welcome_email]
 
-model_name = os.getenv("LANGGRAPH_MODEL", "groq:llama-3.3-70b-versatile")
+model_name = os.getenv("LANGGRAPH_MODEL", "groq:openai/gpt-oss-120b")
 llm = init_chat_model(model_name, temperature=0)
 llm_with_tools = llm.bind_tools(tools)
 
@@ -43,7 +43,7 @@ class State(TypedDict):
 def chatbot(state: State):
     return {"messages": [llm_with_tools.invoke(state["messages"])]}
 
-memory = MemorySaver()
+memory = InMemorySaver()
 builder = StateGraph(State)
 builder.add_node("chatbot", chatbot)
 builder.add_node("tools", ToolNode(tools))

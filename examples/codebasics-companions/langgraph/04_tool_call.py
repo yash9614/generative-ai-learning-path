@@ -26,7 +26,7 @@ def get_weather(location: str) -> str:
 
 
 tools = [get_weather]
-model_name = os.getenv("LANGGRAPH_MODEL", "groq:llama-3.3-70b-versatile")
+model_name = os.getenv("LANGGRAPH_MODEL", "groq:openai/gpt-oss-120b")
 llm = init_chat_model(model_name, temperature=0)
 llm_with_tools = llm.bind_tools(tools)
 

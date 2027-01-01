@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
 load_dotenv()
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")  # override in .env
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 if not TELEGRAM_BOT_TOKEN:
@@ -69,7 +70,7 @@ async def chat(message: Message) -> None:
 
     try:
         response = await client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=OPENAI_MODEL,
             messages=[SYSTEM] + trim(history),
         )
         reply = response.choices[0].message.content or ""

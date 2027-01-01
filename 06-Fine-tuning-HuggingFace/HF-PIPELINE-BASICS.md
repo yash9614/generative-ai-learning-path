@@ -31,7 +31,7 @@ print(result)
 
 ## Key points
 - **`pipeline(task, model)`** downloads the model + processor/tokenizer from the Hub (cached locally) and wires up pre-processing → inference → post-processing.
-- **Task names** select the behaviour, e.g. `"text-generation"`, `"image-text-to-text"`, `"summarization"`, `"automatic-speech-recognition"`, `"feature-extraction"` (embeddings).
+- **Task names** select the behaviour, e.g. `"text-generation"`, `"image-text-to-text"`, `"text-classification"`, `"automatic-speech-recognition"`, `"feature-extraction"` (embeddings). Transformers v5 removed the older `"summarization"`, `"translation"` and `"text2text-generation"` pipelines; for those tasks, load the tokenizer and model directly and call `generate`, or prompt an instruct model.
 - **Chat format:** instruct models expect messages with `role` and `content`; for multimodal input, `content` is a list of parts (`image` + `text`) — the same idea as OpenAI's multimodal messages (see [Tokenization & LLM APIs](../01-Foundations/TOKENIZATION-AND-LLM-APIS.md)).
 - **Instruction-tuned (`-it`) models** follow chat instructions; base models just continue text.
 - **Chat templates:** the pipeline applies the model's chat template; manually, use `processor.apply_chat_template(...)`.

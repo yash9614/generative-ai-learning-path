@@ -58,6 +58,8 @@ from mem0 import Memory
 from openai import OpenAI
 
 load_dotenv()
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 client = OpenAI()
 
 config = {
@@ -68,7 +70,7 @@ config = {
     },
     "llm": {   # used by mem0 to extract/update facts from conversations
         "provider": "openai",
-        "config": {"api_key": os.getenv("OPENAI_API_KEY"), "model": "gpt-4.1"},
+        "config": {"api_key": os.getenv("OPENAI_API_KEY"), "model": OPENAI_MODEL},
     },
     "vector_store": {
         "provider": "qdrant",
@@ -107,7 +109,7 @@ while True:
 
     # 3. Generate the reply
     response = client.chat.completions.create(
-        model="gpt-4.1-mini",
+        model=OPENAI_MODEL,
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_query},

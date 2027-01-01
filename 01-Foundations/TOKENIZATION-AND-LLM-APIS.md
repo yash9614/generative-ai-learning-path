@@ -17,7 +17,7 @@ uv add tiktoken   # or: pip install tiktoken
 ```python
 import tiktoken
 
-enc = tiktoken.encoding_for_model("gpt-4o")
+enc = tiktoken.get_encoding("o200k_base")
 
 text = "Hey There! My name is Ron"
 tokens = enc.encode(text)
@@ -63,11 +63,14 @@ OPENAI_API_KEY=your_key_here
 from dotenv import load_dotenv
 from openai import OpenAI
 
+import os
 load_dotenv()                 # reads OPENAI_API_KEY from .env
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     messages=[
         {"role": "user", "content": "Hey, I am Ron! Nice to meet you"}
     ],
@@ -97,13 +100,15 @@ import os
 
 load_dotenv()
 
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
 client = OpenAI(
-    api_key=os.getenv("GEMINI_API_KEY"),
-    base_url="https://generativelanguage.googleapis.com/v1beta/",
+    api_key=(os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")),
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
 
 response = client.chat.completions.create(
-    model="gemini-2.5-flash",
+    model=GEMINI_MODEL,
     messages=[
         {"role": "system", "content": "You are an expert in Maths and only answer maths-related questions. If the query is not related to maths, just say sorry."},
         {"role": "user", "content": "Hey, can you help me solve (a + b) whole square?"},
@@ -119,10 +124,12 @@ print(response.choices[0].message.content)
 import os
 from google import genai
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+client = genai.Client(api_key=(os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")))
 
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model=GEMINI_MODEL,
     contents="Explain how AI works in a few words",
 )
 print(response.text)
@@ -140,11 +147,14 @@ Vision-capable chat models accept a **list of content parts** instead of a plain
 from dotenv import load_dotenv
 from openai import OpenAI
 
+import os
 load_dotenv()
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-4.1-mini",
+    model=OPENAI_MODEL,
     messages=[
         {
             "role": "user",

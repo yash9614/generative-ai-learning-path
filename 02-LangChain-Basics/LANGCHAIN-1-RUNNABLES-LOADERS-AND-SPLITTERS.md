@@ -26,7 +26,7 @@ Many tutorials online use older imports (`from langchain.chains import LLMChain`
 |-----|---------|------|
 | Raw HTTP (`requests`) | `POST /v1/chat/completions` with `Authorization: Bearer <key>` | Understand what the SDK does |
 | Provider SDK | `OpenAI().responses.create(...)` → `response.output_text` | Provider-specific features |
-| LangChain chat model | `ChatOpenAI(model="gpt-4o-mini").invoke("...")` → `response.content` | Same interface across providers; composable in chains and agents |
+| LangChain chat model | `ChatOpenAI(model="gpt-6-luna").invoke("...")` → `response.content` | Same interface across providers; composable in chains and agents |
 
 LangChain's value: swap `ChatOpenAI`, `ChatHuggingFace` or `ChatOllama` without rewriting prompts, parsers or tools.
 

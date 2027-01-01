@@ -19,6 +19,7 @@ dependencies = [
 core = [
     "langchain-openai==1.8.11",
     "langchain-groq==1.2.1",
+    # CrewAI 1.15.54 requires openai<3; OpenAI 3.x changed the default HTTP client to HTTPX2.
     "openai==2.54.0",
     "langchain-classic==1.1.0",
     "langsmith==0.18.3",
@@ -50,6 +51,7 @@ ui = [
 # Agents: LangChain agents, CrewAI, OpenAI Agents SDK.
 agents = [
     "crewai==1.15.54",
+    # openai-agents 0.30.0 requires openai>=3.48; kept compatible with the openai 2.x pin.
     "openai-agents==0.20.0",
 ]
 # MCP server/client demos. mcp 2.x renamed FastMCP to MCPServer, so stay on 1.x.
@@ -79,8 +81,38 @@ parsing = [
     "pdfplumber==0.11.11",
 ]
 multimodal = [
+    # CrewAI 1.15.54 requires qdrant-client>=1.14.3,<1.15.
     "qdrant-client==1.14.3",
+    # Later langchain-qdrant releases require qdrant-client>=1.15.1.
+    "langchain-qdrant==1.0.0",
     "sentence-transformers==6.3.0",
+]
+
+# Additional integrations used in the guides.
+gemini = [
+    "google-genai==3.12.0",
+    "langchain-google-genai==4.6.1",
+]
+integrations = [
+    "langchain-experimental==0.4.2",
+    "mem0ai==2.2.1",
+    "llama-index-embeddings-huggingface==0.9.0",
+    "langgraph-checkpoint-mongodb==0.5.1",
+]
+queues = [
+    "redis==8.2.1",
+    "rq==3.1.0",
+]
+local = [
+    "ollama==0.6.5",
+]
+voice = [
+    "SpeechRecognition==3.19.0",
+    "websockets==16.1.1",
+]
+web = [
+    "streamlit==1.69.0",
+    "flask==3.1.3",
 ]
 
 [tool.uv]

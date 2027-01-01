@@ -12,11 +12,13 @@ Usage:
 """
 from __future__ import annotations
 
+import os
 import chainlit as cl
 from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
 load_dotenv()
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")  # override in .env
 client = AsyncOpenAI()  # async client: one slow call doesn't block other sessions
 
 SYSTEM_INSTRUCTION = """
@@ -61,9 +63,10 @@ async def on_message(message: cl.Message):
 
     try:
         response = await client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=OPENAI_MODEL,
             messages=trim(messages),
             temperature=0,  # consistent, factual order taking
+            reasoning_effort="none",
         )
         reply = response.choices[0].message.content or ""
     except Exception as exc:

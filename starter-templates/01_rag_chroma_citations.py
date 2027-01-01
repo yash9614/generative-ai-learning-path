@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -31,6 +32,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()  # reads OPENAI_API_KEY from .env
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")  # override in .env
 
 PERSIST_DIR = "./chroma_db"
 COLLECTION = "learning_rag"
@@ -112,7 +114,7 @@ def format_docs(docs) -> str:
 def get_models(provider: str):
     """Return (chat model, embeddings). Groq + local Hugging Face embeddings by default."""
     if provider == "openai":
-                return ChatOpenAI(model="gpt-4o-mini", temperature=0), OpenAIEmbeddings(model="text-embedding-3-small")
+        return ChatOpenAI(model=OPENAI_MODEL, temperature=0, reasoning_effort="none"), OpenAIEmbeddings(model="text-embedding-3-small")
     from langchain_groq import ChatGroq
     from langchain_huggingface import HuggingFaceEmbeddings
     return (ChatGroq(model="openai/gpt-oss-20b", temperature=0),

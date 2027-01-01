@@ -30,7 +30,9 @@ This repository rearranges high-value course materials into a clear learning jou
 
 ## 🧰 Starter Templates, Diagrams & Mock Interviews
 
-- **[starter-templates/](starter-templates/README.md)** — six runnable-style Python starters adapted from the reference projects: LCEL RAG with Chroma persistence & citations, safe FastAPI PDF → Q&A → CSV service, Chainlit per-session chatbot, Telegram per-chat bot, LlamaIndex persisted query engine, and a QLoRA fine-tuning template, plus a placeholder [`.env.example`](starter-templates/.env.example) and an [import smoke test](starter-templates/smoke_test_imports.py) that needs no API keys.
+- **[starter-templates/](starter-templates/README.md)** — 14 numbered Python starters (plus MCP examples), including starters for fine-tuning, evaluation, guardrails and multimodal RAG, as well as these first six adapted from the reference projects: LCEL RAG with Chroma persistence & citations, safe FastAPI PDF → Q&A → CSV service, Chainlit per-session chatbot, Telegram per-chat bot, LlamaIndex persisted query engine, and a QLoRA fine-tuning template, plus a placeholder [`.env.example`](starter-templates/.env.example) and an [import smoke test](starter-templates/smoke_test_imports.py) that needs no API keys.
+- **[INTERVIEW-ADDITIONS-TARGET-ROLES.md](INTERVIEW-ADDITIONS-TARGET-ROLES.md)** — 40 target-role interview questions, each followed by a short answer (the former [INTERVIEW-MUST-ANSWERS.md](INTERVIEW-MUST-ANSWERS.md) points here).
+- **[MUST-DO-PROJECTS.md](MUST-DO-PROJECTS.md)** — project list with what to learn and what to deliver.
 - **[examples/codebasics-companions/](examples/codebasics-companions/README.md)** — adapted LangGraph progressive examples (01–06 + HITL), MCP server, HR Assist and Travel Assistant skeletons from Codebasics materials.
 - **[ARCHITECTURE-DIAGRAMS.md](ARCHITECTURE-DIAGRAMS.md)** — Mermaid diagrams for RAG ingestion vs query, queued RAG, LlamaIndex internals, app request lifecycles, agents, memory layers, QLoRA and voice agents.
 - **[MOCK-INTERVIEWS-AND-RUBRICS.md](MOCK-INTERVIEWS-AND-RUBRICS.md)** — four timed mock interview tracks (A–D; D covers LangGraph, MCP and behavioral) with scoring rubrics, strong vs weak answers and follow-up probes.
@@ -44,7 +46,7 @@ This repository rearranges high-value course materials into a clear learning jou
 2. Read each section’s `README.md` before diving into notebooks.
 3. Set up a virtual environment and install requirements as you go. Prefer `uv` (as used in the Telusko course).
 4. Use environment variables (`.env`) for all API keys — never hardcode them.
-5. Complete the **Must-Do Projects** listed at the bottom and in `MUST-DO-PROJECTS.md`.
+5. Complete the **Must-Do Projects** listed at the bottom and in [MUST-DO-PROJECTS.md](MUST-DO-PROJECTS.md).
 6. Use the [Unified Learning Map](UNIFIED-LEARNING-MAP.md) as your external navigation compass.
 7. Revise with **[IMPORTANT-QUESTIONS.md](IMPORTANT-QUESTIONS.md)** — interview & practice questions with answers for every stage, including debugging scenarios.
 8. Use **[CHEATSHEET-AND-DECISION-MATRICES.md](CHEATSHEET-AND-DECISION-MATRICES.md)** for quick decisions (RAG vs fine-tuning, vector stores, memory, serving, pitfalls).
@@ -59,17 +61,22 @@ uv sync --extra ui                     # FastAPI, Chainlit, Telegram (stage 05)
 uv sync --extra agents --extra mcp     # CrewAI, OpenAI Agents SDK, MCP demo (mcp pinned to 1.30.0)
 uv sync --extra eval                   # RAGAS
 uv sync --extra finetune               # stage 06 (GPU recommended)
-uv sync --all-extras                   # everything
+uv sync --extra gemini --extra voice   # Gemini, and voice with Realtime speech
+uv sync --extra integrations --extra queues --extra local --extra web   # other guide integrations
+uv sync --all-extras                   # everything except the separately installed DeepEval and Docling
 
 uv run python starter-templates/smoke_test_imports.py   # missing extras show as "skipped (install extra X)"
 
 # Without uv: pip install the pinned packages listed for each extra in pyproject.toml
 ```
 
+**Model IDs change.** Providers retire hosted models regularly, and the code in this repo was checked in January 2027. Starters and notebook examples read default model IDs from environment variables such as `OPENAI_MODEL`, `GROQ_MODEL` and `GEMINI_MODEL`; see [starter-templates/.env.example](starter-templates/.env.example). Before running or updating an example, check the deprecation pages for [OpenAI](https://developers.openai.com/api/docs/deprecations), [Groq](https://console.groq.com/docs/deprecations) and [Gemini](https://ai.google.dev/gemini-api/docs/deprecations). The historical reference descriptions keep the original model names and are labelled as historical.
+
 Create a `.env` file:
 ```
 OPENAI_API_KEY=sk-...
 GROQ_API_KEY=your_key_here
+GOOGLE_API_KEY=your_google_api_key_here
 HUGGINGFACEHUB_API_TOKEN=your_token_here
 LANGSMITH_API_KEY=your_langsmith_key
 LANGSMITH_TRACING=true
@@ -95,8 +102,8 @@ LANGSMITH_TRACING=true
 
 These give the highest learning ROI. Complete them in order.
 
-1. **Stateful Chatbot with Memory** (`02-LangChain-Basics/chatbots-with-memory.ipynb`)
-2. **LangGraph Tool-Calling Agent** (`04-Agents-and-LangGraph/langgraph-chatbot-with-tools.ipynb`)
+1. **Stateful Chatbot with Memory** ([02-LangChain-Basics/chatbots-with-memory.ipynb](02-LangChain-Basics/chatbots-with-memory.ipynb))
+2. **LangGraph Tool-Calling Agent** ([04-Agents-and-LangGraph/langgraph-chatbot-with-tools.ipynb](04-Agents-and-LangGraph/langgraph-chatbot-with-tools.ipynb))
    - **Hands-on companion track:** Work through the adapted Codebasics LangGraph examples in [`examples/codebasics-companions/langgraph/`](examples/codebasics-companions/langgraph/) (01_simple_graph → 02_conditional → 04_tool_call → 05_tool_agent → 06_memory → 08_HITL).
 3. **Conversational / Production RAG over Documents** (see `03-RAG-Systems/PRODUCTION-RAG-GUIDE.md`)
 4. **LangGraph + Vector Store Routing**
@@ -107,6 +114,5 @@ Optional starter projects: extend the [HR Assist](examples/codebasics-companions
 
 ---
 
-**Note:** The remainder of the original README (full reference tables, cross-repo materials, RAG bootcamp, target-role additions, etc.) is preserved in the previous version. The key updates above add the Codebasics practical companions. For the complete historical content, see the commit history.
 
 Happy learning! Start with `01-Foundations/README.md`.

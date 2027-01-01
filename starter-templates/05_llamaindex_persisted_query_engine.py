@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -32,6 +33,7 @@ from llama_index.embeddings.openai import OpenAIEmbedding
 from llama_index.llms.openai import OpenAI
 
 load_dotenv()
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")  # override in .env
 
 STORAGE_DIR = "./storage"
 FIN_NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-([A-Z]+)-")
@@ -73,7 +75,8 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args()
 
-    Settings.llm = OpenAI(model="gpt-4o-mini", temperature=0.2)
+    Settings.llm = OpenAI(model=OPENAI_MODEL, reasoning_effort="none",
+                          additional_kwargs={"temperature": 0.2})
     Settings.embed_model = OpenAIEmbedding(model="text-embedding-3-small")
     Settings.chunk_size = 1024
 

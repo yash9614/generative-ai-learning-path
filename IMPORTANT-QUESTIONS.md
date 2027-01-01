@@ -25,6 +25,7 @@ A master question bank for this learning path, organised by stage. Sections 1–
 | [12. Open Models, Quantization & Fine-Tuning](#12-open-models-quantization--fine-tuning) | [Open Models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) · [QLoRA & Classification](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) · Choosing a fine-tuning method (Q14) · Decoding and fine-tuning follow-ups (Q15–Q20) |
 | [13. Spot the Bug & Production Debugging Scenarios](#13-spot-the-bug--production-debugging-scenarios) | Reference notebooks & apps across all stages |
 | [14. Deep-Dive Follow-ups (Iteration 2)](#14-deep-dive-follow-ups-iteration-2) | [Vector DB & LlamaIndex Deep Dive](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) · Similarity follow-ups (Q15–Q16) |
+| [15. Materials Project Follow-ups (Iteration 3)](#15-materials-project-follow-ups-iteration-3) | [Materials Project Deep Dive](05-Advanced-Projects/MATERIALS-PROJECT-DEEP-DIVE.md) |
 | [16. LangChain 1.0, Runnables, Retrieval & Agents (Cross-Repo)](#16-langchain-10-runnables-retrieval--agents-cross-repo) | [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) · Filtered search troubleshooting (L37) |
 | [17. LangChain Spot the Bug Scenarios (Cross-Repo)](#17-langchain-spot-the-bug-scenarios-cross-repo) | Same guides (S25–S38) |
 | [18. RAG Bootcamp: Important RAG Concepts, LangGraph RAG & LangSmith](#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered) | [RAG Bootcamp Ingestion & Alternatives](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) · [LangGraph RAG & LangSmith](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) |
@@ -43,13 +44,13 @@ A token is a chunk of text (often a sub-word) mapped to an integer ID in a fixed
 It drives **cost** (billing per input/output token), **context-window limits**, **latency**, and **RAG chunk sizing**. Rough English rule: 1 token ≈ 4 characters ≈ ¾ of a word; code, emoji and many non-English scripts use more tokens per character.
 
 **Q3. How do you count tokens for an OpenAI model in Python?**  
-`tiktoken`: `enc = tiktoken.encoding_for_model("gpt-4o"); len(enc.encode(text))`. `enc.decode(ids)` converts back. Hugging Face models use their own tokenizer (`AutoTokenizer.from_pretrained(...)`).
+`tiktoken`: `enc = tiktoken.get_encoding("o200k_base"); len(enc.encode(text))`. `enc.decode(ids)` converts back. Hugging Face models use their own tokenizer (`AutoTokenizer.from_pretrained(...)`).
 
 **Q4. What are the chat message roles?**  
 `system` (behaviour/rules/persona), `user` (input), `assistant` (previous model outputs, used for history). Some newer OpenAI models also use `developer` for application-level instructions. The model itself is stateless — *you* resend history to create a "conversation".
 
 **Q5. How can you call Gemini with the OpenAI SDK?**  
-Use Gemini's OpenAI-compatible endpoint: `OpenAI(api_key=GEMINI_KEY, base_url="https://generativelanguage.googleapis.com/v1beta/")` and a Gemini model name. Benefit: easy provider switching. Gotcha: compatibility isn't total — some parameters/features differ.
+Use Gemini's OpenAI-compatible endpoint: `OpenAI(api_key=GEMINI_KEY, base_url="https://generativelanguage.googleapis.com/v1beta/openai/")` and a Gemini model name. Benefit: easy provider switching. Gotcha: compatibility isn't total — some parameters/features differ.
 
 **Q6. How do you send an image to a chat model?**  
 Make `content` a list of parts: `{"type": "text", ...}` plus `{"type": "image_url", "image_url": {"url": ...}}` (URL or base64 data URL). Only vision-capable models accept images; images consume tokens too.
@@ -201,6 +202,8 @@ Use parent-child retrieval: index small child chunks for search, and when one ma
 
 ## 4. Agents & LangGraph
 
+**Q1–Q19** are the main questions in order; **Q20–Q22** continue under MCP and A2A. **V** numbers are later review additions, grouped by topic and kept with their original IDs.
+
 **Q1. What is an AI agent?**  
 An LLM-driven system that decides actions in a loop: reason about the goal, call tools, observe results, and repeat until it can answer. Unlike a fixed chain, the control flow depends on the model's decisions. **Agentic AI** describes the broader design approach: agents that pursue goals with substantial autonomy, breaking work into steps, keeping memory, checking their own progress and replanning. **Generative AI** produces content in response to input; an **AI agent** uses a model to choose and carry out actions; an **agentic system** may coordinate one or more such agents over longer workflows. The terms overlap in practice, so describe the level of autonomy and control rather than relying on labels. More autonomy raises the need for guardrails, step limits and human approval.
 
@@ -239,6 +242,9 @@ Max step/recursion limits, timeouts, detecting repeated tool calls, and clear st
 
 **Q13. How do you build an agentic AI application from start to production?**  
 First define the task, its boundaries and measurable success criteria, and check whether a simpler workflow would be enough. Choose a model that handles tool calling well, then define a small set of narrow tools, the agent's state and any memory. Decide how the loop plans, acts, observes results, recovers and stops. Evaluate on a set of realistic tasks, add guardrails and human approval, deploy with tracing, and use production failures to improve prompts, tools and tests. Trade-off: give the model freedom only where the path is unpredictable; keep critical steps deterministic. Skipping evaluation or monitoring makes failures hard to reproduce. See [Agents & LangGraph](04-Agents-and-LangGraph/README.md).
+
+**Q14. How would you build an MCP server that lets any assistant search several internal document systems?**  
+Create a remote MCP server over Streamable HTTP and expose a few read-only tools with clear schemas: one search tool per system (for example Google Drive, Jira and Confluence), a tool to fetch a full document, and optionally one federated search tool that queries all sources in parallel. Each tool wraps the corresponding service API through a separate connector and returns concise results with source, title, snippet and link. Any MCP-compatible host can discover and call these tools, and its model decides which ones to use. Authenticate users with OAuth and call each service with that user's permissions, also applying those permissions to any cached or indexed data. Store credentials securely, limit result sizes, use timeouts and retries, and handle one source failing without failing the whole search. Gotcha: treat returned documents as untrusted because they can contain indirect prompt injection. Keep write actions separate and behind approval. See [MCP and A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md#2-mcp-server-fastmcp).
 
 **Q15. An agent reports that a task is complete, but the underlying system was not updated. How do you catch this?**  
 Check the final state independently instead of trusting the agent's closing message. For example, read back the ticket or order after creating it, and verify required fields and identifiers against the tool response. Verification adds calls, so apply strict checks to actions that change data. If verification fails, return the failure to the agent or hand it to a person rather than reporting success. See [Agents & LangGraph](04-Agents-and-LangGraph/README.md).
@@ -300,9 +306,6 @@ A JSON document describing a remote agent's identity, endpoint, skills and authe
 
 **V17. MCP vs A2A in one sentence each?**  
 MCP standardizes agent-to-tool/data connections; A2A standardizes agent-to-agent task exchange. They complement each other. An A2A caller discovers a remote agent through its Agent Card and sends a message; the remote agent can reply directly or manage a task that ends with messages or artifacts. Long-running tasks can be polled or followed through streaming or push updates, and the remote agent does not need to expose its internal tools or reasoning. Both protocols commonly exchange JSON messages over HTTP, and MCP also supports local stdio connections.
-
-**Q14. How would you build an MCP server that lets any assistant search several internal document systems?**  
-Create a remote MCP server over Streamable HTTP and expose a few read-only tools with clear schemas: one search tool per system (for example Google Drive, Jira and Confluence), a tool to fetch a full document, and optionally one federated search tool that queries all sources in parallel. Each tool wraps the corresponding service API through a separate connector and returns concise results with source, title, snippet and link. Any MCP-compatible host can discover and call these tools, and its model decides which ones to use. Authenticate users with OAuth and call each service with that user's permissions, also applying those permissions to any cached or indexed data. Store credentials securely, limit result sizes, use timeouts and retries, and handle one source failing without failing the whole search. Gotcha: treat returned documents as untrusted because they can contain indirect prompt injection. Keep write actions separate and behind approval. See [MCP and A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md#2-mcp-server-fastmcp).
 
 **Q20. When would you use a direct API integration instead of MCP or A2A?**  
 A direct integration is reasonable when one application calls one service and does not need to share that capability. A library function or API client has fewer moving parts and can give tighter control over latency and authentication. MCP pays off when several AI clients reuse the same tools; A2A pays off when independent agents must collaborate across teams or frameworks. Choose based on reuse and ownership rather than adopting a protocol by default. See [MCP and A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md).

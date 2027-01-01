@@ -7,7 +7,7 @@ Four timed mock interview tracks built from this repo's materials. Run each trac
 | [Track A — Foundations & Prompting](#track-a--foundations--prompting-30-min) | Tokens, API parameters, prompting, LangChain basics | 30 min | Stages 01–02 |
 | [Track B — RAG & Agents Systems Design](#track-b--rag--agents-systems-design-45-min) | RAG design, vector stores, LlamaIndex, queues, agents, app state | 45 min | Stages 03–05 |
 | [Track C — Open Models & Fine-Tuning](#track-c--open-models--fine-tuning-30-min) | Local/quantized models, HF pipelines, QLoRA, classification | 30 min | Stage 06 |
-| [Track D — LangGraph, MCP & Behavioral](#track-d--langgraph-mcp--behavioral-45-min) | LangGraph depth (reducers, interrupts, checkpointers, streaming), MCP & A2A, project story and behavioral answers | 45 min | Stage 04 + [Must Interview Answers](INTERVIEW-MUST-ANSWERS.md) |
+| [Track D — LangGraph, MCP & Behavioral](#track-d--langgraph-mcp--behavioral-45-min) | LangGraph depth (reducers, interrupts, checkpointers, streaming), MCP & A2A, project story and behavioral answers | 45 min | Stage 04 + [Must Interview Answers](INTERVIEW-ADDITIONS-TARGET-ROLES.md) |
 
 Companion material: [Important Questions](IMPORTANT-QUESTIONS.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) · [Starter Templates](starter-templates/README.md) · [Architecture Diagrams](ARCHITECTURE-DIAGRAMS.md)
 
@@ -93,7 +93,7 @@ Guides: [HF Pipeline Basics](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) �
 
 ## Track D — LangGraph, MCP & Behavioral (45 min)
 
-Guides: [LangGraph Workflows & Checkpointing §4–10](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers) · [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) · [OpenAI Agents SDK](04-Agents-and-LangGraph/OPENAI-AGENTS-SDK.md) · [LangSmith & RAGAS Evaluation](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md) · Answers: [Must Interview Answers §A–C](INTERVIEW-MUST-ANSWERS.md#a-langgraph-depth) · [Diagrams 3, 4, 6, 10](DIAGRAMS-TARGET-ROLES.md)
+Guides: [LangGraph Workflows & Checkpointing §4–10](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md#4-parallel-fan-out-and-reducers) · [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) · [OpenAI Agents SDK](04-Agents-and-LangGraph/OPENAI-AGENTS-SDK.md) · [LangSmith & RAGAS Evaluation](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md) · Answers: [Must Interview Answers §A–C](INTERVIEW-ADDITIONS-TARGET-ROLES.md#a-langgraph-depth-must) · [Diagrams 3, 4, 6, 10](DIAGRAMS-TARGET-ROLES.md)
 
 | # | Time | Question | Strong answer includes | Weak answer looks like | Follow-up probe |
 |---|------|----------|------------------------|------------------------|-----------------|

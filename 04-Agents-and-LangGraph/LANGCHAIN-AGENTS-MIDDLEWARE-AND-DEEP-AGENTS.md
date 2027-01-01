@@ -109,9 +109,12 @@ Telusko reference pitfalls: in `tool_calling_loop.py`, `step += 1` sits **after*
 
 ```python
 from langchain.agents import create_agent
+import os
+
+AGENT_MODEL = "openai:" + os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
 agent = create_agent(
-    model="openai:gpt-4o-mini",
+    model=AGENT_MODEL,
     tools=[current_time, multiply],
     system_prompt="You are a helpful assistant. Use the tools when they fit.",
 )
@@ -125,8 +128,11 @@ Inspecting `result["messages"]` shows the trace: `HumanMessage` → `AIMessage` 
 
 ```python
 from langgraph.checkpoint.memory import InMemorySaver
+import os
 
-agent = create_agent(model="openai:gpt-4o-mini", tools=[book_seat],
+AGENT_MODEL = "openai:" + os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
+agent = create_agent(model=AGENT_MODEL, tools=[book_seat],
                      checkpointer=InMemorySaver())
 config = {"configurable": {"thread_id": "vinay"}}
 agent.invoke({"messages": [{"role": "user", "content": "My name is vinay"}]}, config=config)
@@ -150,6 +156,9 @@ for chunk in agent.stream({"messages": [{"role": "user", "content": question}]},
 ## 7. Structured agent output
 
 ```python
+import os
+AGENT_MODEL = "openai:" + os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
 class Reply(BaseModel):
     order_id: str
     intent: Literal["status", "delivery", "refund", "other"]
@@ -157,7 +166,7 @@ class Reply(BaseModel):
     action_taken: str
     needs_human: bool
 
-agent = create_agent(model="openai:gpt-4o-mini", tools=[order_status, start_refund],
+agent = create_agent(model=AGENT_MODEL, tools=[order_status, start_refund],
                      response_format=Reply)
 reply = agent.invoke({"messages": [{"role": "user", "content": "Refund order 42"}]})["structured_response"]
 ```
@@ -210,7 +219,10 @@ flowchart LR
 | `TodoListMiddleware` | Persistent todo tool | Multi-step tasks |
 
 ```python
-agent = create_agent(model="openai:gpt-4o-mini", tools=[], middleware=[
+import os
+AGENT_MODEL = "openai:" + os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
+agent = create_agent(model=AGENT_MODEL, tools=[], middleware=[
     PIIMiddleware("email", strategy="redact"),
     PIIMiddleware("credit_card", strategy="mask"),
 ])
