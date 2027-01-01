@@ -2,6 +2,8 @@
 
 Complete these projects in order. Each one builds skills needed for the next.
 
+Starter folders for the first three projects: [projects/README.md](projects/README.md).
+
 ## 1. Stateful Chatbot with Memory
 **Location:** [02-LangChain-Basics/chatbots-with-memory.ipynb](02-LangChain-Basics/chatbots-with-memory.ipynb)
 
