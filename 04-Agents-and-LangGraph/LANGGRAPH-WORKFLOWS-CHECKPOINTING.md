@@ -1,5 +1,7 @@
 # LangGraph Workflows: State, Conditional Edges & Checkpointing
 
+> **Canonical source:** this repo is the introduction to LangGraph. For deeper LangGraph work (durable checkpoints, human-in-the-loop patterns and agent workflows), use [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path). The notes here stay as the in-repo introduction.
+
 > Source inspiration: `full-stack-ai-with-python/langraph_learn` (`chat.py`, `chat_2.py`, `chat_checkpoint.py`, `docker-compose.yml`) from the reference repo [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/full-stack-ai-with-python).
 
 ---

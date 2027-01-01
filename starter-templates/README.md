@@ -99,3 +99,83 @@ Pytest example for starter 11 (needs DeepEval and pytest for that command only):
 ```bash
 uv run --with "deepeval==4.3.7" --with pytest pytest starter-templates/test_deepeval_offline.py
 ```
+
+## Expected outputs
+
+These are shortened offline outputs from this repository. Live model answers differ. Commands that need a key are not shown.
+
+**01** prints usage with `--help`. A real run needs documents and a provider key.
+
+```text
+usage: 01_rag_chroma_citations.py [-h] [--provider {groq,openai}] [--reindex] [--k K] folder
+```
+
+**07**
+
+```text
+22/22 checks passed
+```
+
+**08 --self-test**
+
+```text
+[PASS] training loss decreases - 2.713 -> 0.624
+[PASS] held-out exact-match accuracy >= 0.75 - accuracy 0.88
+ALL OFFLINE TESTS PASSED
+```
+
+**09 --self-test**
+
+```text
+[PASS] RAG answers from the knowledge base with a citation - The probation period is six months. [handbook.md#probation]
+ALL OFFLINE TESTS PASSED
+```
+
+**10 --self-test**
+
+```text
+[PASS] cpt stage finished with a finite loss - loss 4.1366
+[PASS] sft stage finished with a finite loss - loss 4.5307
+[PASS] dpo stage finished with a finite loss - loss 0.6931
+ALL OFFLINE TESTS PASSED
+```
+
+**11 --self-test** ends with `ALL OFFLINE TESTS PASSED`.
+
+**12 --self-test**
+
+```text
+[PASS] table is extracted as Markdown - | Item | Limit | / | --- | --- | / | Travel claim | 30 days | / | Home office | 500 dollars |
+ALL OFFLINE TESTS PASSED
+```
+
+**13 --self-test**
+
+```text
+[PASS] PII is redacted - Contact [REDACTED_EMAIL] or [REDACTED_PHONE]. Card [REDACTED_CARD].
+ALL OFFLINE TESTS PASSED
+```
+
+**14 --self-test**
+
+```text
+[PASS] tenant filter blocks another tenant's content
+ALL OFFLINE TESTS PASSED
+```
+
+**MCP client**
+
+```text
+tools: ['search_notes', 'add_note']
+search_notes: ['pgvector']
+```
+
+**Smoke test**
+
+```text
+171 passed, 6 skipped, 0 failed
+```
+
+Skipped imports are optional packages that are not installed, such as DeepEval. The passed and skipped counts change with the extras you installed.
+
+Starters 02–06 are services, bots or GPU training jobs, so they have no single offline transcript. Use `--help` where the script supports it.

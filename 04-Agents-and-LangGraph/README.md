@@ -1,5 +1,7 @@
 # 04 - Agents and LangGraph
 
+> **Canonical source:** this repo is the introduction to LangGraph. For deeper LangGraph work (durable checkpoints, human-in-the-loop patterns and agent workflows), use [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path). The notes here stay as the in-repo introduction.
+
 Move from simple chains to **stateful agents** that can use tools and make decisions.
 
 ## Hands-on Practical Companions (Codebasics)

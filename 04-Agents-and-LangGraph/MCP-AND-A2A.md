@@ -1,6 +1,6 @@
 # MCP and A2A: Tools, Resources, Prompts, and Agent-to-Agent Communication
 
-> Short, runnable guide to the **Model Context Protocol (MCP)** and **Agent-to-Agent (A2A)**. Overview-level context is in [Context Engineering & Modern Post-Training §2](../02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md#2-protocols-mcp-and-a2a-overview); interview answers are in [INTERVIEW-ADDITIONS-TARGET-ROLES.md §B](../INTERVIEW-ADDITIONS-TARGET-ROLES.md#b-mcp-and-a2a-must). The companion [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path) has deeper MCP/A2A material.
+> Short, runnable guide to the **Model Context Protocol (MCP)** and **Agent-to-Agent (A2A)**. Overview-level context is in [Context Engineering & Modern Post-Training §2](../02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md#2-protocols-mcp-and-a2a-overview); interview answers are in [INTERVIEW-ADDITIONS-TARGET-ROLES.md §B](../INTERVIEW-ADDITIONS-TARGET-ROLES.md#b-mcp-and-a2a-must). **Canonical source for MCP and A2A depth:** [agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path). This guide is the introduction.
 
 Verified with the official Python MCP SDK `mcp==1.30.0` (`mcp.server.fastmcp.FastMCP`).
 
