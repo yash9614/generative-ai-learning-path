@@ -1,6 +1,6 @@
 # Must-do project starters
 
-Build the six core projects in order. Projects 7–39 are optional extensions. See [MUST-DO-PROJECTS.md](../MUST-DO-PROJECTS.md) for the full list.
+Build the six core projects in order. Projects 7–40 are optional extensions. See [MUST-DO-PROJECTS.md](../MUST-DO-PROJECTS.md) for the full list.
 
 Install the project dependencies and run all project tests from the repository root:
 
@@ -26,7 +26,7 @@ uv run --extra projects pytest projects -p no:cacheprovider --disable-warnings
 - [golden_template.jsonl](_shared/golden_template.jsonl) — template for a golden set.
 - Every RAG-related project, core or optional, needs a [10–20 item golden set and at least one recorded metric](../MUST-DO-PROJECTS.md#evaluation-habit).
 
-## Optional extensions — projects 7–39
+## Optional extensions — projects 7–40
 
 | Project | RAG evaluation |
 |---|---|
@@ -63,3 +63,4 @@ uv run --extra projects pytest projects -p no:cacheprovider --disable-warnings
 | [37. RAG Bootcamp Interview Drill](../MUST-DO-PROJECTS.md#37-rag-bootcamp-interview-drill) | — |
 | [38. Multimodal RAG Capstone (Local Qdrant)](../MUST-DO-PROJECTS.md#38-multimodal-rag-capstone-local-qdrant) | 10–20 golden items + Hit@3 or faithfulness |
 | [39. Staged Fine-Tuning, Memory RAG and Evaluation](../MUST-DO-PROJECTS.md#39-staged-fine-tuning-memory-rag-and-evaluation) | 10–20 golden items + Hit@3 or faithfulness |
+| [40. Sales-Analyst Text-to-SQL Assistant](../MUST-DO-PROJECTS.md#40-sales-analyst-text-to-sql-assistant) | 20–30 labelled questions + execution accuracy (extends project 5) |

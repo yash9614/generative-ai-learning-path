@@ -40,8 +40,8 @@ For each project, complete the Definition of Done in its README and record at le
 - [ ] [Chat with SQL](projects/05-chat-with-sql/README.md) — run offline, pass tests, record results and save a screenshot.
 - [ ] [CrewAI researcher and writer](projects/06-crewai-researcher-writer/README.md) — run offline, pass tests, record results and save a screenshot.
 
-## Projects — Optional extensions (7–39)
+## Projects — Optional extensions (7–40)
 
-- [ ] Choose and complete an [optional extension](projects/README.md#optional-extensions--projects-739).
+- [ ] Choose and complete an [optional extension](projects/README.md#optional-extensions--projects-740).
 - [ ] For every RAG-related extension, create a 10–20 item golden set and record Hit@3 or faithfulness.
 - [ ] For extensions with uploads, SQL or multiple users, follow the "Safe by default" guidance.
