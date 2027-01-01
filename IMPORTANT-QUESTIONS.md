@@ -1414,6 +1414,57 @@ The review-fix questions were folded into the topic sections (question IDs V1–
 | V33–V36 Deployment | [§11](#deployment-fastapi--docker) |
 | V-S1–V-S6 debugging scenarios | [§13](#more-debugging-scenarios-langchain-1x-langgraph-pgvector-langsmith-docker) |
 
+## 22. Text-to-SQL and Document Agents: Project Deep-Dive Questions
+
+Questions that come up when an interviewer opens a text-to-SQL or document-agent project. Practice project: [project 5 extension](projects/05-chat-with-sql/README.md#extension-sales-analyst-text-to-sql-optional).
+
+**T-SQL1. How do you stop LLM-generated SQL from harming the database?**  
+Use defence in depth, and enforce it outside the model:
+- connect with a read-only database role
+- run inside a read-only transaction with a statement timeout
+- enforce a row limit in code
+- parse the SQL (for example with sqlglot), allow only one SELECT/WITH statement, and reject writes, DDL and dangerous functions
+
+Keyword blocklists are brittle. They can be bypassed through comments or functions, and they can reject harmless identifiers that contain a keyword.  
+*Follow-up:* "Can a SELECT be harmful?" Yes. Calls such as `pg_sleep`, file-reading functions or `dblink`, and huge cross joins can cause denial of service or leak data. Use timeouts, restrict functions, and grant least privilege.
+
+**T-SQL2. The generated SQL fails. How should self-correction work?**  
+Send the failed SQL and the database error back to the model and ask for a corrected query. Run every retry through the same validation as the first attempt, cap retries (for example at 2), and log each attempt. Watch for retries that quietly change what the question asked.  
+*Follow-up:* "The SQL runs but the answer is wrong. How do you catch that?" Execution success is not correctness. Compare against reference results on a labelled set, show the SQL to the user, and add sanity checks such as row counts and totals.
+
+**T-SQL3. How do you evaluate a text-to-SQL system?**  
+Build a labelled set of questions with reference SQL or reference results. Measure:
+- execution accuracy (returned rows match the reference, ignoring order unless an order was asked for)
+- valid-SQL rate
+- refusal accuracy on off-topic questions
+- blocked rate on unsafe queries
+- latency and cost
+
+Break the results down by difficulty: filters, joins, aggregation, nested queries, follow-ups.  
+*Follow-up:* "Why not exact string match on SQL?" Different queries can return the same correct result, so execution accuracy is the main metric.
+
+**T-SQL4. How do follow-up questions like "which of those has the highest revenue?" work?**  
+Put earlier turns in the prompt. Keeping the previous SQL, not only the previous question, helps the model resolve "those". Store history per session, never in globals, and cap it by messages or tokens.  
+*Follow-up:* "Problems with long histories?" Larger context, stale filters carried into new questions, and higher cost. Keep the last few turns or summarise.
+
+**T-SQL5. How do you give the model the schema?**  
+Introspect tables, columns, keys and views from the database so the schema cannot go stale. Add short hand-written business notes such as units, status meanings and generated columns. For large schemas, retrieve only the tables relevant to the question.  
+*Follow-up:* "Why mention views?" Pre-joined views reduce join mistakes on common questions.
+
+**T-SQL6. What prompt-injection risks does a text-to-SQL agent have?**  
+A user's question can try to override the instructions. Values stored in the database can also carry instructions if query results are fed back to the model. Treat both as untrusted, keep enforcement outside the model (parser and read-only role), and never rely on the prompt alone.  
+*Follow-up:* "Should an LLM summarise the results?" It can, but mark results as data and give the summarising step no tools.
+
+**T-SQL7. Fixed prompt-to-SQL pipeline or tool-calling SQL agent?**  
+A fixed pipeline is simpler, cheaper and predictable for single-question analytics. A tool-calling agent helps with multi-step analysis, combining SQL with other tools, or asking clarifying questions, but it makes more calls and has more ways to fail.
+
+**T-SQL8. When would you use a managed agent service with hosted file search instead of building RAG yourself?**  
+Managed services are quick to prototype and handle parsing, chunking, indexing and tool orchestration. The trade-offs are less control over chunking and retrieval, vendor lock-in, data residency, cost, and harder custom evaluation. Build your own when you need hybrid search, custom reranking, strict tenant isolation or portability.  
+*Follow-up:* "How do you evaluate either one?" Use a golden set of questions with expected source sections. Measure retrieval hit rate, groundedness, citation correctness, and correct refusals of out-of-scope or personal-data requests.
+
+**T-SQL9. How should a backend authenticate to a managed agent, and how do you support multi-turn chat?**  
+Prefer a managed identity or workload identity. If you use a client secret, keep it in a secret store, rotate it and scope permissions minimally. For user-facing apps, prefer per-user sign-in so access control and audit logs map to real users. Never commit credentials. For multi-turn chat, keep a conversation or thread per user, or pass previous turns, so follow-ups resolve, and keep sessions isolated.
+
 ---
 
 **Back to:** [README](README.md) · [Must-Do Projects](MUST-DO-PROJECTS.md) · [Unified Learning Map](UNIFIED-LEARNING-MAP.md)
