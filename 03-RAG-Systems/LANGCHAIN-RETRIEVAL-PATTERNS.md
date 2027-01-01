@@ -96,6 +96,8 @@ The fusion notebook builds a BM25 keyword index and a vector store, retrieves fr
 
 LangChain's `EnsembleRetriever` (now in `langchain_classic`) combines several retrievers with weighted RRF, for example BM25 + dense.
 
+To improve both keyword and vector search by adding document context to each chunk, see [Contextual Retrieval and Late Chunking](CONTEXTUAL-RETRIEVAL-AND-LATE-CHUNKING.md).
+
 ## 4. Reranking
 
 Retrieve a broad candidate set cheaply, then rerank precisely.

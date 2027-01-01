@@ -89,10 +89,10 @@
 
 | Phase | Duration | Focus | Primary Resources (Direct) | This Repo Stage |
 |-------|----------|-------|----------------------------|-----------------|
-| **1. Foundations** | 1–2 weeks | NLP basics, embeddings, transformers intuition, [responsible AI](IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal) | sunnysavita Classes 1–15 · [Generative-AI-Indepth](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance) · Stage 01 | `01-Foundations` |
-| **2. LangChain Basics** | 1 week | Chains, prompts, memory, LCEL, structured output | [campusx langchain-models](https://github.com/campusx-official/langchain-models) · [langchain-prompts](https://github.com/campusx-official/langchain-prompts) · Stage 02 | `02-LangChain-Basics` |
-| **3. RAG Systems** | 1–2 weeks | Document Q&A → production (hybrid, rerank, eval) | sunnysavita Classes 29–39 · [Generative-AI-Indepth](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance) · Stage 03 + PRODUCTION-RAG-GUIDE | `03-RAG-Systems` |
-| **4. Agents & LangGraph** | 1–2 weeks | Tool calling, stateful agents, routing, HITL | [campusx langgraph-tutorials](https://github.com/campusx-official/langgraph-tutorials) (esp. 9–15) · [chatbot-in-langgraph](https://github.com/campusx-official/chatbot-in-langgraph) · Stage 04 | `04-Agents-and-LangGraph` |
+| **1. Foundations** | 1–2 weeks | NLP basics, embeddings, transformers intuition, [responsible AI](IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal), [Responses API](01-Foundations/OPENAI-RESPONSES-API-VS-CHAT-COMPLETIONS.md) | sunnysavita Classes 1–15 · [Generative-AI-Indepth](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance) · Stage 01 | `01-Foundations` |
+| **2. LangChain Basics** | 1 week | Chains, prompts, memory, LCEL, structured output, [Contextual retrieval & late chunking](03-RAG-Systems/CONTEXTUAL-RETRIEVAL-AND-LATE-CHUNKING.md) | [campusx langchain-models](https://github.com/campusx-official/langchain-models) · [langchain-prompts](https://github.com/campusx-official/langchain-prompts) · Stage 02 | `02-LangChain-Basics` |
+| **3. RAG Systems** | 1–2 weeks | Document Q&A → production (hybrid, rerank, eval), [LLM security](04-Agents-and-LangGraph/LLM-SECURITY-OWASP-AND-BROWSER-AGENTS.md) | sunnysavita Classes 29–39 · [Generative-AI-Indepth](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance) · Stage 03 + PRODUCTION-RAG-GUIDE | `03-RAG-Systems` |
+| **4. Agents & LangGraph** | 1–2 weeks | Tool calling, stateful agents, routing, HITL, [EU AI Act](05-Advanced-Projects/EU-AI-ACT-ESSENTIALS-FOR-GENAI.md) | [campusx langgraph-tutorials](https://github.com/campusx-official/langgraph-tutorials) (esp. 9–15) · [chatbot-in-langgraph](https://github.com/campusx-official/chatbot-in-langgraph) · Stage 04 | `04-Agents-and-LangGraph` |
 | **5. Advanced Projects** | 1 week | Multi-agent, SQL chat, search | Stage 05 · CampusX GenAI projects | `05-Advanced-Projects` |
 | **6. Fine-tuning (Optional)** | Optional | Hugging Face, LoRA, etc. | sunnysavita Classes 18–28 · Stage 06 | `06-Fine-tuning-HuggingFace` |
 
@@ -127,6 +127,10 @@ Complete in order. Full details in [MUST-DO-PROJECTS.md](MUST-DO-PROJECTS.md).
 | **Checkpointer / Memory** | Persist state across turns | Stage 02/04 · [campusx 10_persistence](https://github.com/campusx-official/langgraph-tutorials/blob/main/10_persistence.ipynb) |
 | **HITL** | Interrupt for human approval | [campusx 14_hitl](https://github.com/campusx-official/langgraph-tutorials/blob/main/14_hitl.ipynb) |
 | **Subgraph** | Nested graph for modularity | [campusx 15_subgraphs](https://github.com/campusx-official/langgraph-tutorials/blob/main/15_subgraphs.ipynb) |
+| Responses API | OpenAI-recommended API for new projects, with typed items and hosted tools | [Responses API](01-Foundations/OPENAI-RESPONSES-API-VS-CHAT-COMPLETIONS.md) |
+| Contextual retrieval & late chunking | Add document context to chunks as text or through the embedding model | [Contextual retrieval & late chunking](03-RAG-Systems/CONTEXTUAL-RETRIEVAL-AND-LATE-CHUNKING.md) |
+| LLM security | OWASP risks, jailbreak defenses and safe browser agents | [LLM security](04-Agents-and-LangGraph/LLM-SECURITY-OWASP-AND-BROWSER-AGENTS.md) |
+| EU AI Act | Risk-based EU rules for AI systems and general-purpose models | [EU AI Act](05-Advanced-Projects/EU-AI-ACT-ESSENTIALS-FOR-GENAI.md) |
 
 ---
 

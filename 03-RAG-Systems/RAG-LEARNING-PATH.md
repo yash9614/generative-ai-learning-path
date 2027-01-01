@@ -25,6 +25,8 @@ flowchart LR
     D --> E[6-8 Retrieval, ingestion, bootcamp map] --> F[9 Production RAG] --> G[10 Evaluation] --> H[11 LangGraph RAG] --> I[12 Deployment]
 ```
 
+**Optional after step 6:** read [Contextual Retrieval and Late Chunking](CONTEXTUAL-RETRIEVAL-AND-LATE-CHUNKING.md) to see how to preserve document context when indexing chunks, then compare the techniques with the evaluation steps below.
+
 ## If you only have a weekend
 
 1. Step 1 (simple RAG) → 2. Step 4 (pgvector) → 3. Step 9 (production RAG) → 4. Step 10 (evaluation) → 5. Step 12 (deployment).

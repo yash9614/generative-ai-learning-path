@@ -100,3 +100,7 @@ Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshu
 - Overlap topic, link only: [Class 42 Groq tool calling](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-42-29-and-30-Aug-2026-tool-calling-methods-and-agent-with-tool-calling).
 
 Source: Sunny Savita's [Full-Stack GenAI Bootcamp](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0). It has no license, so the folders are linked and the code here is original.
+
+## LLM Security: OWASP Top 10, Jailbreaks and Browser Agents
+**[LLM-SECURITY-OWASP-AND-BROWSER-AGENTS.md](LLM-SECURITY-OWASP-AND-BROWSER-AGENTS.md)** — OWASP 2026 risks, jailbreak defenses and controls for computer-use agents.  
+**Important questions:** [IMPORTANT-QUESTIONS.md](../IMPORTANT-QUESTIONS.md#llm-security-and-browser-agents)
