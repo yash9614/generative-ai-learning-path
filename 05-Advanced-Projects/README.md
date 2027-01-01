@@ -50,3 +50,7 @@ Pick at least one and extend it.
 ## Review Additions: CrewAI & Deployment
 - **[CREWAI-MULTI-AGENT.md](CREWAI-MULTI-AGENT.md)** — agents, tasks, crews, sequential/hierarchical processes, tools, flows, Groq LLM config.
 - **[FASTAPI-DEPLOYMENT-DOCKER.md](FASTAPI-DEPLOYMENT-DOCKER.md)** — RAG API with FastAPI + pgvector, Dockerfile and docker-compose ([deployment/](deployment/)).
+
+## EU AI Act Essentials for GenAI Engineers
+**[EU-AI-ACT-ESSENTIALS-FOR-GENAI.md](EU-AI-ACT-ESSENTIALS-FOR-GENAI.md)** — risk tiers, GPAI obligations, application dates and a compliance checklist.  
+**Important questions:** [IMPORTANT-QUESTIONS.md](../IMPORTANT-QUESTIONS.md#eu-ai-act-for-genai-engineers)

@@ -39,7 +39,7 @@ See also the class mapping in the companion agentic path: [SUNNYSAVITA-FULLSTACK
 **Important questions:** [IMPORTANT-QUESTIONS.md → Foundations](../IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal)
 
 ## Responsible AI
-Interview answers on [GenAI ethics](../IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal): section 1, **Q12** (overview) and **Q19–Q22** (reducing bias, protecting personal data, environmental impact, and copyright and intellectual property).
+Interview answers on [GenAI ethics](../IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal): section 1, **Q12** (overview) and **Q19–Q22** (reducing bias, protecting personal data, environmental impact, and copyright and intellectual property). For regulation, see [EU AI Act Essentials for GenAI Engineers](../05-Advanced-Projects/EU-AI-ACT-ESSENTIALS-FOR-GENAI.md).
 
 ## What to do
 Review the classical NLP notebooks and PDFs from the original materials if you need a refresher.  
@@ -64,3 +64,7 @@ uv run --extra finetune python starter-templates/08_tiny_transformer_from_scratc
 ```
 
 Inspired by [Assignment-02](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-02-Understand-the-Transformer-code-from%20scratch) (also present as `Class-15-10-May-2026-Understand-LLM-SLM-MMLLM/updated_transformer_from_scratch_code.ipynb`) by Sunny Savita. The starter is an independent implementation and does not use the notebook's Colab paths.
+
+## OpenAI Responses API vs Chat Completions
+**[OPENAI-RESPONSES-API-VS-CHAT-COMPLETIONS.md](OPENAI-RESPONSES-API-VS-CHAT-COMPLETIONS.md)** — built-in tools, conversation state, structured outputs and migration.  
+**Important questions:** [IMPORTANT-QUESTIONS.md](../IMPORTANT-QUESTIONS.md#openai-responses-api)

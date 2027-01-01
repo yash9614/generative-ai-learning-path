@@ -158,6 +158,8 @@ else:
 
 See also the from-scratch agent loop in [COT-TOOL-AGENT.md](../04-Agents-and-LangGraph/COT-TOOL-AGENT.md).
 
+For the API OpenAI recommends for new projects, continue with [OpenAI Responses API vs Chat Completions](OPENAI-RESPONSES-API-VS-CHAT-COMPLETIONS.md).
+
 ---
 
 ## 5. Audio — Whisper Transcription & Translation

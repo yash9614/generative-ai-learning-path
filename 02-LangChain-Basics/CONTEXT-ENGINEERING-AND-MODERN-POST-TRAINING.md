@@ -234,7 +234,7 @@ flowchart LR
     OG --> APP[App / user]
 ```
 
-No single guardrail is sufficient; combine deterministic checks with model-based classifiers and limit the damage a successful injection can do. See also [Guardrails with LangChain](../04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md#10-guardrails-with-langchain).
+No single guardrail is sufficient; combine deterministic checks with model-based classifiers and limit the damage a successful injection can do. For the broader OWASP risk list, jailbreaks and browser agents, see [LLM Security](../04-Agents-and-LangGraph/LLM-SECURITY-OWASP-AND-BROWSER-AGENTS.md). See also [Guardrails with LangChain](../04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md#10-guardrails-with-langchain).
 
 ---
 

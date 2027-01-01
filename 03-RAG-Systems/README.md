@@ -135,3 +135,7 @@ Original starters, linked to Sunny Savita's [Full-Stack GenAI Bootcamp](https://
 - [Starter 12 — PDF parsing](../starter-templates/12_pdf_parsing_for_rag.py), from [Class 30](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-30-Data-Parsing-for-RAG) and [Class 32](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-32-18-July-2026-Data-Parsing-Extended). See [ingestion §12](PRODUCTION-RAG-GUIDE.md#12-ingestion-and-parsing-before-retrieval).
 - [Starter 14 — multimodal Qdrant RAG](../starter-templates/14_multimodal_qdrant_rag.py), from [Class 39](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-39-16-Aug-2026-MM-RAG-Project-Final) and [Assignment-05](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-05-RAG-MMRAG).
 - Overlap topics, link only: [Class 36 retrievers](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-36-29-July-5-Aug-2026-Retriever) and [Class 37 advanced retrievers](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-37-08-Aug-2026-prompting-advance-retriever).
+
+## Contextual Retrieval and Late Chunking
+**[CONTEXTUAL-RETRIEVAL-AND-LATE-CHUNKING.md](CONTEXTUAL-RETRIEVAL-AND-LATE-CHUNKING.md)** — preserving document context in RAG chunks, with cost trade-offs.  
+**Important questions:** [IMPORTANT-QUESTIONS.md](../IMPORTANT-QUESTIONS.md#contextual-retrieval-and-late-chunking)

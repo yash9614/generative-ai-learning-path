@@ -11,17 +11,17 @@ A master question bank for this learning path, organised by stage. Sections 1–
 
 | Section | Stage material |
 |---------|----------------|
-| [1. Foundations](#1-foundations-tokenization-llm-apis-multimodal) | [01-Foundations](01-Foundations/README.md) · [Tokenization & LLM APIs](01-Foundations/TOKENIZATION-AND-LLM-APIS.md) · GenAI concepts and ethics (Q8–Q12) · GenAI concepts and follow-ups (Q13–Q18) · Responsible AI: bias, privacy, environment, IP (Q19–Q22) |
+| [1. Foundations](#1-foundations-tokenization-llm-apis-multimodal) | [01-Foundations](01-Foundations/README.md) · [Tokenization & LLM APIs](01-Foundations/TOKENIZATION-AND-LLM-APIS.md) · GenAI concepts and ethics (Q8–Q12) · GenAI concepts and follow-ups (Q13–Q18) · Responsible AI: bias, privacy, environment, IP (Q19–Q22) · [OpenAI Responses API](01-Foundations/OPENAI-RESPONSES-API-VS-CHAT-COMPLETIONS.md) · [OpenAI Responses API questions (Q23–Q27)](#openai-responses-api) |
 | [2. Prompt Engineering & Structured Outputs](#2-prompt-engineering--structured-outputs) | [02-LangChain-Basics](02-LangChain-Basics/README.md) · [Prompt Patterns](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md) · Bulk content generation (Q9) · Prompting follow-ups (Q10–Q11) |
-| [3. RAG Systems & Queued RAG](#3-rag-systems--queued-rag) | [03-RAG-Systems](03-RAG-Systems/README.md) · [Qdrant RAG & Async Queue](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md) · [Production RAG Guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md) · Long-document Q&A (Q12) · RAG follow-ups (Q13–Q16) |
-| [4. Agents & LangGraph](#4-agents--langgraph) | [04-Agents-and-LangGraph](04-Agents-and-LangGraph/README.md) · [LangGraph Workflows](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) · [CoT Tool Agent](04-Agents-and-LangGraph/COT-TOOL-AGENT.md) · [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) (Q13–Q14) · Agent and MCP follow-ups (Q15–Q22) |
+| [3. RAG Systems & Queued RAG](#3-rag-systems--queued-rag) | [03-RAG-Systems](03-RAG-Systems/README.md) · [Qdrant RAG & Async Queue](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md) · [Production RAG Guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md) · Long-document Q&A (Q12) · RAG follow-ups (Q13–Q16) · [Contextual retrieval and late chunking](03-RAG-Systems/CONTEXTUAL-RETRIEVAL-AND-LATE-CHUNKING.md) · [Contextual Retrieval and Late Chunking questions (Q17–Q21)](#contextual-retrieval-and-late-chunking) |
+| [4. Agents & LangGraph](#4-agents--langgraph) | [04-Agents-and-LangGraph](04-Agents-and-LangGraph/README.md) · [LangGraph Workflows](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) · [CoT Tool Agent](04-Agents-and-LangGraph/COT-TOOL-AGENT.md) · [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) (Q13–Q14) · Agent and MCP follow-ups (Q15–Q22) · [LLM security](04-Agents-and-LangGraph/LLM-SECURITY-OWASP-AND-BROWSER-AGENTS.md) · [LLM Security and Browser Agents questions (Q23–Q27)](#llm-security-and-browser-agents) |
 | [5. Memory-Enabled Agents](#5-memory-enabled-agents) | [Memory Agent with mem0](04-Agents-and-LangGraph/MEMORY-AGENT-MEM0.md) |
 | [6. Voice Agents & Full-Stack Serving](#6-voice-agents--full-stack-serving) | [05-Advanced-Projects](05-Advanced-Projects/README.md) · [Voice & Local LLM Serving](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md) |
 | [7. Hugging Face & Fine-Tuning](#7-hugging-face--fine-tuning) | [06-Fine-tuning-HuggingFace](06-Fine-tuning-HuggingFace/README.md) · [HF Pipeline Basics](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) |
 | [8. Full-Stack AI System Design](#8-full-stack-ai-system-design-rapid-fire) | Across stages · Rule-based vs LLM bots, adaptable platforms (Q7–Q8) · Evaluation and support follow-ups (Q9–Q11) |
 | [9. LangChain Building Blocks, Chains & Memory Types](#9-langchain-building-blocks-chains--memory-types) | [LangChain Building Blocks & Memory](02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md) · Testing LangChain chains (Q10) |
 | [10. Vector Stores, LlamaIndex & RAG Apps](#10-vector-stores-llamaindex--rag-apps) | [Vector Stores, LlamaIndex & RAG Apps](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md) · Vector search recall and database choice (Q13–Q14) |
-| [11. GenAI App Projects & Deployment Patterns](#11-genai-app-projects--deployment-patterns) | [GenAI App Projects](05-Advanced-Projects/GENAI-APP-PROJECTS.md) · [DataFrame Agents](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) |
+| [11. GenAI App Projects & Deployment Patterns](#11-genai-app-projects--deployment-patterns) | [GenAI App Projects](05-Advanced-Projects/GENAI-APP-PROJECTS.md) · [DataFrame Agents](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) · [EU AI Act](05-Advanced-Projects/EU-AI-ACT-ESSENTIALS-FOR-GENAI.md) · [EU AI Act for GenAI Engineers questions (Q12–Q16)](#eu-ai-act-for-genai-engineers) |
 | [12. Open Models, Quantization & Fine-Tuning](#12-open-models-quantization--fine-tuning) | [Open Models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) · [QLoRA & Classification](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) · Choosing a fine-tuning method (Q14) · Decoding and fine-tuning follow-ups (Q15–Q20) |
 | [13. Spot the Bug & Production Debugging Scenarios](#13-spot-the-bug--production-debugging-scenarios) | Reference notebooks & apps across all stages |
 | [14. Deep-Dive Follow-ups (Iteration 2)](#14-deep-dive-follow-ups-iteration-2) | [Vector DB & LlamaIndex Deep Dive](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) · Similarity follow-ups (Q15–Q16) |
@@ -102,6 +102,25 @@ Training large models takes a great deal of energy, and serving them uses more e
 
 **Q22. How do copyright and intellectual property apply to a generative AI project?**  
 **Intellectual property (IP)** covers rights over creations of the mind. **Copyright** protects original works such as text, images, music and software, giving the rights holder control over copying, distributing and adapting them. **Patents** protect inventions, **trademarks** distinguish the goods or services of one business, such as brand names and logos, and **trade secrets** protect confidential business information kept secret for its commercial value. Before using a model or dataset, check the licences of both, separately: some open-weight models and datasets restrict commercial use, require attribution or impose other conditions, and being publicly downloadable does not mean free to use. Record the sources and licence versions, review outputs for copied material or brand misuse, and avoid sending the company's confidential information or another party's trade secrets to a service that is not approved to receive them. Licensing and copyright rules differ by jurisdiction, so get legal review for commercial or high-risk uses. See [Foundations](01-Foundations/README.md).
+
+### OpenAI Responses API
+
+Guide: [OpenAI Responses API](01-Foundations/OPENAI-RESPONSES-API-VS-CHAT-COMPLETIONS.md).
+
+**Q23. When would you choose the OpenAI Responses API over Chat Completions?**  
+Use Responses for new projects, as OpenAI recommends, especially for reasoning models and agents that use hosted tools such as web search, file search or remote MCP. Keep Chat Completions for a stable existing integration, for compatibility with other providers that implement its interface, or when you need multiple candidates through `n` or spoken audio output. Chat Completions is still supported, so migration can happen one flow at a time.
+
+**Q24. What changes when you migrate code from Chat Completions to the Responses API?**  
+Send `input` instead of `messages`, read the final text from `output_text`, and inspect the typed items in `output` when you need reasoning or tool calls. Move structured-output schemas from `response_format` to `text.format`, flatten function definitions, and return tool results as `function_call_output` items with the matching `call_id`. Replace chunk-delta streaming with handlers for typed events. Then choose how to carry state between turns and compare quality, latency and cost before moving all traffic.
+
+**Q25. `previous_response_id` vs the Conversations API: which would you use?**  
+Use `previous_response_id` to extend a recent response, such as a tool loop or a short chat, or to branch by continuing from an earlier response. Use the Conversations API when a conversation must last across sessions, devices or jobs. Responses are stored for 30 days by default, while conversation items do not have that expiry. If data must not be stored by the provider, set `store=False` and replay the history yourself. Neither server-side option removes the cost of previous input tokens, which are still billed.
+
+**Q26. A Responses conversation ignores the system instructions on the second turn. Why?**  
+Top-level `instructions` apply only to the request in which they are sent, so they must be repeated on every follow-up. If the rules should persist through a chain, put a `developer` message in the initial `input`. Another possible cause is manual history that kept only the text and dropped earlier output items; replay all items, including reasoning and tool-call items.
+
+**Q27. How do you get and safely use structured output from the Responses API?**  
+Define a strict JSON Schema in `text.format`, or pass a Pydantic model as `text_format` to `responses.parse`. Every property must be required, and additional properties must be disallowed; represent an optional value by allowing `null`. Check `output_parsed` or the response status, because a refusal or a token-limit cutoff may leave no valid object. A schema only guarantees structure, so still verify that the values are correct before acting on them.
 
 🧪 Tokenize an English, a Hindi and a code snippet; compare tokens per character.
 
@@ -195,6 +214,25 @@ No. Top-k retrieval returns only a limited set and can miss relevant clauses. Sc
 
 **Q16. How can you get the precise matching of short passages while giving the model the context of a longer passage?**  
 Use parent-child retrieval: index small child chunks for search, and when one matches, return its larger parent section to the model. Another option is to retrieve short chunks and add their neighbouring chunks. Deduplicate parents when several children point to the same section. This adds storage and a mapping to maintain. Parent sections can still be too large, so cap the total context and fall back to the matching child when necessary. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
+
+### Contextual Retrieval and Late Chunking
+
+Guide: [Contextual retrieval and late chunking](03-RAG-Systems/CONTEXTUAL-RETRIEVAL-AND-LATE-CHUNKING.md).
+
+**Q17. What is contextual retrieval, and how does it differ from ordinary chunking?**  
+Ordinary chunking indexes each passage on its own, which can lose the subject or time period stated elsewhere in the document. In Anthropic's contextual retrieval, an LLM reads the document and one chunk and writes a short description of where that chunk fits. The description is prepended to the chunk before building both the embedding index and the BM25 index. Because this happens during ingestion, queries do not need an extra LLM call.
+
+**Q18. How does late chunking work, and how is it different from late interaction?**  
+Late chunking passes a long document through a long-context embedding model first, then uses chunk boundaries to pool the resulting token vectors into one vector per chunk. Each chunk vector therefore contains information from surrounding text. Naive chunking embeds each chunk separately. Late interaction, such as ColBERT, is different: it stores many token-level vectors and matches them against query tokens at search time.
+
+**Q19. How would you choose between contextual retrieval and late chunking?**  
+First measure a baseline that adds simple metadata such as titles and headings. Choose late chunking if you run an embedding model that exposes token vectors and want to avoid an LLM call per chunk. Choose contextual retrieval if chunks miss identifying terms, if you rely on hybrid keyword search, or if you want readable context that you can review. Compare recall@k, ingestion cost and memory on your own questions; the benefit depends on the corpus.
+
+**Q20. What does contextual retrieval cost, and how would you reduce that cost?**  
+The main cost is an LLM call per chunk, and without caching each call resends the whole document. Put the unchanged document at the start of the prompt so prompt caching can reuse it, use a small model, and cache generated contexts by document hash and prompt version. Regenerate only documents that changed. The index also grows slightly because each chunk carries extra text. Reranking, which Anthropic combined with this method, adds a separate cost at query time.
+
+**Q21. What limits late chunking on very long documents or hosted embedding APIs?**  
+The document must fit within the embedding model's context window. Longer documents must be split into windows, and information does not flow between windows. Encoding long inputs also uses more memory and compute because full attention grows quadratically with length. Most simple hosted embedding APIs return only pooled vectors, so you need either a self-hosted encoder or an API that offers late chunking directly. Keyword search does not improve, because the stored text itself is unchanged.
 
 🧪 Index a PDF into Qdrant, answer with page citations, then expose it via FastAPI + RQ.
 
@@ -336,6 +374,25 @@ Create an `AsyncOpenAI` client with Groq's base URL and pass it to `OpenAIChatCo
 **V32. Handoffs vs agents-as-tools?**  
 A handoff transfers control of the conversation to another agent. Agents-as-tools keep the main agent in control and call another agent like a tool, returning its result.
 
+
+### LLM Security and Browser Agents
+
+Guide: [LLM security](04-Agents-and-LangGraph/LLM-SECURITY-OWASP-AND-BROWSER-AGENTS.md).
+
+**Q23. How would you use the OWASP Top 10 for LLM Applications to review an application?**  
+Take each entry in the current 2026 list and ask whether the application has that exposure. The list runs from prompt injection, sensitive information disclosure and excessive agency through supply chain, poisoning, unbounded consumption, misinformation, hidden context exposure, vector weaknesses and improper output handling. For each relevant risk, record the affected asset, the control and a test. Cite the year, because the order and some categories changed; for example, hidden context exposure replaced the narrower system prompt leakage entry.
+
+**Q24. How do jailbreaks differ from indirect prompt injection, and what types of jailbreaks exist?**  
+A jailbreak tries to make the model break its safety rules, and the user is often the attacker. In indirect prompt injection, a third party places instructions in content that a trusted user's application reads. Common jailbreak types include role-play, fake priority instructions, encoding or other languages, gradual multi-turn escalation, many-shot examples in a long context, automated adversarial inputs and multimodal attacks. Defenses combine safety-trained models, input and output moderation, conversation monitoring and limited permissions.
+
+**Q25. Can you protect an application by keeping its system prompt secret?**  
+No. OWASP 2026 lists hidden context exposure because system prompts, tool definitions and other hidden instructions can be extracted or inferred. Assume that this context may become known. Keep credentials and sensitive data out of it, and enforce authorization in application code. Telling the model not to reveal something is not an access-control mechanism.
+
+**Q26. How would you secure a browser agent that reads untrusted websites?**  
+Treat every page, screenshot and downloaded file as untrusted data that cannot authorize actions. Run the agent in a disposable browser profile or VM with a separate, low-privilege account, restrict it to allowed domains and actions, and keep credentials out of the model's context. Separate reading untrusted content from access to private data where possible. Add step and time limits, a stop control and audit logs, and test the agent with pages that contain conflicting instructions.
+
+**Q27. How do you design a confirmation gate for an agent that can purchase items or send messages?**  
+Enforce the gate in the agent's runtime, outside the model. Ask immediately before the consequential action and show the exact details, such as recipient, amount and data being shared, in trusted UI. Tie the approval to that one action, use it only once, and deny the action if approval is missing, denied or timed out. Asking once at the start of a task is insufficient because a later page could change what the agent tries to do.
 
 ---
 
@@ -594,6 +651,25 @@ Because it executes LLM-generated Python, which can be harmful if manipulated. U
 
 **Q11. DataFrame agent vs text-to-SQL agent?**  
 DataFrame agents operate on in-memory pandas data via Python code; SQL agents query databases via SQL. Both generate and execute code, so both need safety controls (e.g. read-only DB users).
+
+### EU AI Act for GenAI Engineers
+
+Guide: [EU AI Act](05-Advanced-Projects/EU-AI-ACT-ESSENTIALS-FOR-GENAI.md).
+
+**Q12. How does the EU AI Act classify AI systems, and how would you classify a chatbot built on an LLM?**  
+The Act prohibits unacceptable-risk practices, imposes strict requirements on high-risk systems, sets transparency duties for systems such as chatbots and content generators, and leaves minimal-risk systems largely unregulated. Classification depends on intended use. A general support chatbot mainly has transparency duties, while a chatbot that screens job applicants is likely high-risk. The underlying general-purpose model has its own GPAI obligations, which fall mainly on the model provider.
+
+**Q13. What obligations apply to providers of general-purpose AI models under the EU AI Act?**  
+They must maintain technical documentation, provide information to downstream integrators, adopt an EU copyright policy and publish a summary of training content. Qualifying open-source models are exempt from some documentation duties but not from copyright or the training summary. Models with systemic risk, presumed when training compute exceeds 10^25^ FLOP, also require evaluation, risk mitigation, incident reporting and cybersecurity protections.
+
+**Q14. Does the EU AI Act apply to a company outside the EU that uses a third-party model?**  
+It can. A provider outside the EU is covered when it places a system on the EU market or when the system's output is used in the EU. The company that sells the application under its own name is usually the provider of that AI system, even though another company supplies the model. Ordinary API use or light fine-tuning does not usually make it a GPAI model provider, but it still owns the obligations of its application.
+
+**Q15. What changed in the EU AI Act timeline by January 2027?**  
+The Digital Omnibus on AI, in force since July 27, 2026, moved high-risk obligations to December 2, 2027 for Annex III use cases and August 2, 2028 for AI in Annex I regulated products. It also added a prohibition, applying from December 2, 2026, on generating non-consensual intimate content and child sexual abuse material. Prohibitions, GPAI rules and Article 50 transparency were not generally delayed; transparency has applied since August 2, 2026, and the transition for marking by pre-existing generative systems ended on December 2, 2026.
+
+**Q16. What transparency features would you build into a GenAI product for EU users?**  
+Tell users they are interacting with AI at the first interaction, unless it is obvious. Ensure generated audio, images, video and text carry machine-readable marks, and provide labels for deepfakes and for public-interest text published without human review or editorial control. Record which duty belongs to your company as provider and which belongs to customers as deployers. Check that markings survive export or format conversion. These duties have applied since August 2, 2026.
 
 🧪 Build the question-creator pipeline and check 10 generated Q&A pairs for correctness against the PDF.
 
