@@ -143,6 +143,10 @@ def save_upload(root: Path, filename: str, content_type: str, data: bytes) -> tu
 
 Session ids in this learning app are supplied by the client. Before exposing it publicly, add authentication and bind each session to the signed-in user. Use a reverse proxy or server limit to cap the size of incoming multipart requests as well.
 
+## Optional extension: secure multi-role RAG
+
+[secure-multi-role](secure-multi-role/README.md) is a 1-2 day exercise. It adds HTTP Basic authentication to a small `/ask` endpoint, looks up the caller's role on the server, filters chunks by department before retrieval, and ignores a forged `role` in the request body. Its pytest checks run offline.
+
 ## Files
 
 [.dockerignore](.dockerignore), [Dockerfile](Dockerfile), [docker-compose.qdrant.yml](docker-compose.qdrant.yml), [docker-compose.yml](docker-compose.yml), [eval.py](eval.py), [golden.jsonl](golden.jsonl), [rag.py](rag.py), [rag_api.py](rag_api.py), [requirements.txt](requirements.txt), [test_project3.py](test_project3.py)
