@@ -11,18 +11,18 @@ A master question bank for this learning path, organised by stage. Sections 1–
 
 | Section | Stage material |
 |---------|----------------|
-| [1. Foundations](#1-foundations-tokenization-llm-apis-multimodal) | [01-Foundations](01-Foundations/README.md) · [Tokenization & LLM APIs](01-Foundations/TOKENIZATION-AND-LLM-APIS.md) |
-| [2. Prompt Engineering & Structured Outputs](#2-prompt-engineering--structured-outputs) | [02-LangChain-Basics](02-LangChain-Basics/README.md) · [Prompt Patterns](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md) |
-| [3. RAG Systems & Queued RAG](#3-rag-systems--queued-rag) | [03-RAG-Systems](03-RAG-Systems/README.md) · [Qdrant RAG & Async Queue](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md) · [Production RAG Guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md) |
-| [4. Agents & LangGraph](#4-agents--langgraph) | [04-Agents-and-LangGraph](04-Agents-and-LangGraph/README.md) · [LangGraph Workflows](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) · [CoT Tool Agent](04-Agents-and-LangGraph/COT-TOOL-AGENT.md) |
+| [1. Foundations](#1-foundations-tokenization-llm-apis-multimodal) | [01-Foundations](01-Foundations/README.md) · [Tokenization & LLM APIs](01-Foundations/TOKENIZATION-AND-LLM-APIS.md) · GenAI concepts and ethics (Q8–Q12) |
+| [2. Prompt Engineering & Structured Outputs](#2-prompt-engineering--structured-outputs) | [02-LangChain-Basics](02-LangChain-Basics/README.md) · [Prompt Patterns](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md) · Bulk content generation (Q9) |
+| [3. RAG Systems & Queued RAG](#3-rag-systems--queued-rag) | [03-RAG-Systems](03-RAG-Systems/README.md) · [Qdrant RAG & Async Queue](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md) · [Production RAG Guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md) · Long-document Q&A (Q12) |
+| [4. Agents & LangGraph](#4-agents--langgraph) | [04-Agents-and-LangGraph](04-Agents-and-LangGraph/README.md) · [LangGraph Workflows](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) · [CoT Tool Agent](04-Agents-and-LangGraph/COT-TOOL-AGENT.md) · [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) (Q13–Q14) |
 | [5. Memory-Enabled Agents](#5-memory-enabled-agents) | [Memory Agent with mem0](04-Agents-and-LangGraph/MEMORY-AGENT-MEM0.md) |
 | [6. Voice Agents & Full-Stack Serving](#6-voice-agents--full-stack-serving) | [05-Advanced-Projects](05-Advanced-Projects/README.md) · [Voice & Local LLM Serving](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md) |
 | [7. Hugging Face & Fine-Tuning](#7-hugging-face--fine-tuning) | [06-Fine-tuning-HuggingFace](06-Fine-tuning-HuggingFace/README.md) · [HF Pipeline Basics](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) |
-| [8. Full-Stack AI System Design](#8-full-stack-ai-system-design-rapid-fire) | Across stages |
+| [8. Full-Stack AI System Design](#8-full-stack-ai-system-design-rapid-fire) | Across stages · Rule-based vs LLM bots, adaptable platforms (Q7–Q8) |
 | [9. LangChain Building Blocks, Chains & Memory Types](#9-langchain-building-blocks-chains--memory-types) | [LangChain Building Blocks & Memory](02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md) |
 | [10. Vector Stores, LlamaIndex & RAG Apps](#10-vector-stores-llamaindex--rag-apps) | [Vector Stores, LlamaIndex & RAG Apps](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md) |
 | [11. GenAI App Projects & Deployment Patterns](#11-genai-app-projects--deployment-patterns) | [GenAI App Projects](05-Advanced-Projects/GENAI-APP-PROJECTS.md) · [DataFrame Agents](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) |
-| [12. Open Models, Quantization & Fine-Tuning](#12-open-models-quantization--fine-tuning) | [Open Models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) · [QLoRA & Classification](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) |
+| [12. Open Models, Quantization & Fine-Tuning](#12-open-models-quantization--fine-tuning) | [Open Models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) · [QLoRA & Classification](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) · Choosing a fine-tuning method (Q14) |
 | [13. Spot the Bug & Production Debugging Scenarios](#13-spot-the-bug--production-debugging-scenarios) | Reference notebooks & apps across all stages |
 | [14. Deep-Dive Follow-ups (Iteration 2)](#14-deep-dive-follow-ups-iteration-2) | [Vector DB & LlamaIndex Deep Dive](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) |
 | [16. LangChain 1.0, Runnables, Retrieval & Agents (Cross-Repo)](#16-langchain-10-runnables-retrieval--agents-cross-repo) | [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) |
@@ -57,6 +57,21 @@ Make `content` a list of parts: `{"type": "text", ...}` plus `{"type": "image_ur
 **Q7. Where should API keys live?**  
 In environment variables / `.env` loaded with `python-dotenv`, never in source code or git. Add `.env` to `.gitignore`. If a key is committed, rotate it.
 
+**Q8. What is generative AI, and how does it differ from traditional AI?**  
+Generative AI models learn patterns from large datasets and produce new content such as text, images, audio or code. Traditional AI usually follows hand-written rules or uses discriminative models to classify inputs, predict values or choose actions, for example spam detection or fraud scoring. Generative models learn the data distribution itself, often through self-supervised pre-training. Trade-off: generative models are flexible across tasks but are harder to make predictable; for a narrow task with fixed outputs, a classical model may be cheaper and easier to test. See [Foundations](01-Foundations/README.md).
+
+**Q9. What is a large language model (LLM), and how is it structured?**  
+An LLM is a neural network with a very large number of parameters, pre-trained on huge text corpora. Most are decoder-only transformers trained to predict the next token: text is split into tokens, tokens plus position information become vectors, these pass through many attention and feed-forward blocks, and a final layer scores the vocabulary. The chosen token is appended and the process repeats. Chat assistants usually add post-training such as instruction tuning and preference optimisation. Gotcha: an LLM does not look up facts in a database by default, and its knowledge stops at training time, so use RAG or tools for current or private data. BERT-style encoders are bidirectional and better suited to understanding tasks than to generation. See [Transformer diagram](DIAGRAMS-TARGET-ROLES.md#1-transformer--attention-high-level).
+
+**Q10. Where are generative AI and AI agents used in practice?**  
+Generative AI is used for drafting content, summarising documents, answering questions over company knowledge, translating, writing code, and creating images or audio. Agents go further by taking actions: a support agent can look up an order and start a return, a coding agent can edit files and run tests, and a research agent can search several sources and compile a report. Trade-off: start with generation or retrieval when a human can review the output; allow actions only when tools, permissions, evaluation and fallbacks are in place. See [Must-Do Projects](MUST-DO-PROJECTS.md).
+
+**Q11. What are the main limitations and challenges of generative AI?**  
+Models can hallucinate, reproduce bias from training data, leak private or confidential information, and produce unsafe content. They are also hard to explain, sensitive to prompt wording, inconsistent across repeated calls, and expensive in compute and latency. Knowledge becomes stale, and provider model updates can change behaviour. Mitigations: ground answers with RAG and citations, filter or redact sensitive data, add input and output guardrails, pin model versions, and run a regression evaluation set before every prompt or model change. None of these removes every failure. See [Cheat sheet pitfalls checklist](CHEATSHEET-AND-DECISION-MATRICES.md#10-production-genai-pitfalls-checklist).
+
+**Q12. What ethical issues arise with generative AI and autonomous agents?**  
+Generative AI raises concerns about deepfakes and misinformation, discrimination, copyright of training data and outputs, and user consent and privacy. Agents add the risk of acting beyond what the user intended, unclear responsibility when something goes wrong, manipulation of users, and misuse at scale. Mitigations: disclose that users are interacting with AI, label synthetic media, evaluate outcomes across user groups, keep audit logs, assign a responsible owner, and require human approval for consequential actions. Too many restrictions can hurt usefulness, so match controls to the level of risk. See [MCP security checklist](04-Agents-and-LangGraph/MCP-AND-A2A.md#5-mcp-security-checklist).
+
 🧪 Tokenize an English, a Hindi and a code snippet; compare tokens per character.
 
 ---
@@ -64,7 +79,7 @@ In environment variables / `.env` loaded with `python-dotenv`, never in source c
 ## 2. Prompt Engineering & Structured Outputs
 
 **Q1. Zero-shot vs few-shot prompting?**  
-Zero-shot gives only the instruction; few-shot adds example input→output pairs. Few-shot improves format adherence, style and edge-case handling, at the cost of more tokens. Start zero-shot; add examples when outputs are inconsistent.
+Zero-shot gives only the instruction; few-shot adds example input→output pairs. Few-shot improves format adherence, style and edge-case handling, at the cost of more tokens. Start zero-shot; add examples when outputs are inconsistent. Prompt engineering is the iterative design and testing of instructions, context, examples and output requirements; it changes behaviour without changing model weights. **One-shot** prompting is the middle case, with exactly one example.
 
 **Q2. What makes good few-shot examples?**  
 Correct labels, consistent formatting, coverage of typical and edge cases (e.g. refusals), and no accidental bias toward one answer. The model imitates examples — a mislabelled example (as in the reference few-shot file) teaches the wrong behaviour.
@@ -86,6 +101,9 @@ Templates that open models were trained on: Alpaca (`### Instruction:`, `### Inp
 
 **Q8. Common prompt-engineering gotchas?**  
 Conflicting instructions; vague output formats; examples with invalid JSON; doubled braces `{{ }}` outside format strings; putting critical rules only in the user message; trusting the model to always obey scope restrictions (enforce critical rules in code too).
+
+**Q9. How would you generate consistent, accurate descriptions for a catalogue of 1,000 products?**  
+Use one versioned prompt template with a shared brand style guide: tone, length, required fields and prohibited claims. Fill it with each product's verified catalogue data, add two or three approved examples, and request structured output such as a title and description. Run the jobs through a batch API or a queue, then validate every result against a schema and check that specifications match the source data. Trade-off: a low temperature improves consistency but can make copy repetitive. Review a sample manually, send failed items for regeneration, and pilot on a small set first. Treat catalogue text from suppliers as data, not instructions, and key each job by SKU and prompt version so retries do not create duplicates. See [Prompt engineering patterns](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md).
 
 🧪 Build a zero-shot and a few-shot JSON classifier and compare consistency over 10 inputs.
 
@@ -126,6 +144,9 @@ Jobs must be importable by module path; `async def` jobs return coroutine object
 **Q11. RAG vs fine-tuning vs long context?**  
 RAG injects up-to-date external knowledge at query time with citations and easy updates. Fine-tuning teaches style/format/behaviour, not a reliable way to add frequently changing facts. Long context can stuff many documents but costs more per call and can suffer "lost in the middle" effects. They can be combined.
 
+**Q12. How would you answer questions about a 100-page contract when the model has only a 4K-token context?**  
+Split the contract along its sections and clauses into small chunks with some overlap, keeping section numbers, page numbers and definitions as metadata. Index the chunks and retrieve only the few most relevant ones, combining vector search with keyword search for exact clause names and terms. Rerank, and fit the best passages into the context while reserving room for the instructions and the answer. For broad questions, summarise sections offline or use map-reduce, and split complex questions into sub-questions. Tell the model to answer only from the supplied text, cite clauses, and say when evidence is missing; then verify citations. Gotchas: legal clauses often refer to other clauses or amendments, so fetch referenced sections too; summaries can drop important exceptions. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
+
 🧪 Index a PDF into Qdrant, answer with page citations, then expose it via FastAPI + RQ.
 
 ---
@@ -133,7 +154,7 @@ RAG injects up-to-date external knowledge at query time with citations and easy 
 ## 4. Agents & LangGraph
 
 **Q1. What is an AI agent?**  
-An LLM-driven system that decides actions in a loop: reason about the goal, call tools, observe results, and repeat until it can answer. Unlike a fixed chain, the control flow depends on the model's decisions.
+An LLM-driven system that decides actions in a loop: reason about the goal, call tools, observe results, and repeat until it can answer. Unlike a fixed chain, the control flow depends on the model's decisions. **Agentic AI** describes the broader design approach: agents that pursue goals with substantial autonomy, breaking work into steps, keeping memory, checking their own progress and replanning. **Generative AI** produces content in response to input; an **AI agent** uses a model to choose and carry out actions; an **agentic system** may coordinate one or more such agents over longer workflows. The terms overlap in practice, so describe the level of autonomy and control rather than relying on labels. More autonomy raises the need for guardrails, step limits and human approval.
 
 **Q2. What is tool (function) calling?**  
 You describe tools (name, description, parameter schema). The model returns a structured request to call a tool with arguments; *your code* executes it and returns the result to the model. The model never executes code itself.
@@ -167,6 +188,9 @@ Prompt injection and over-privileged tools. An agent with arbitrary shell execut
 
 **Q12. How do you prevent infinite agent loops?**  
 Max step/recursion limits, timeouts, detecting repeated tool calls, and clear stopping criteria in the prompt.
+
+**Q13. How do you build an agentic AI application from start to production?**  
+First define the task, its boundaries and measurable success criteria, and check whether a simpler workflow would be enough. Choose a model that handles tool calling well, then define a small set of narrow tools, the agent's state and any memory. Decide how the loop plans, acts, observes results, recovers and stops. Evaluate on a set of realistic tasks, add guardrails and human approval, deploy with tracing, and use production failures to improve prompts, tools and tests. Trade-off: give the model freedom only where the path is unpredictable; keep critical steps deterministic. Skipping evaluation or monitoring makes failures hard to reproduce. See [Agents & LangGraph](04-Agents-and-LangGraph/README.md).
 
 🧪 Build the weather agent from scratch, then rebuild it with LangGraph + checkpointing.
 
@@ -213,6 +237,9 @@ A JSON document describing a remote agent's identity, endpoint, skills and authe
 
 **V17. MCP vs A2A in one sentence each?**  
 MCP standardizes agent-to-tool/data connections; A2A standardizes agent-to-agent task exchange. They complement each other.
+
+**Q14. How would you build an MCP server that lets any assistant search several internal document systems?**  
+Create a remote MCP server over Streamable HTTP and expose a few read-only tools with clear schemas: one search tool per system (for example Google Drive, Jira and Confluence), a tool to fetch a full document, and optionally one federated search tool that queries all sources in parallel. Each tool wraps the corresponding service API through a separate connector and returns concise results with source, title, snippet and link. Any MCP-compatible host can discover and call these tools, and its model decides which ones to use. Authenticate users with OAuth and call each service with that user's permissions, also applying those permissions to any cached or indexed data. Store credentials securely, limit result sizes, use timeouts and retries, and handle one source failing without failing the whole search. Gotcha: treat returned documents as untrusted because they can contain indirect prompt injection. Keep write actions separate and behind approval. See [MCP and A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md#2-mcp-server-fastmcp).
 
 ### CrewAI and OpenAI Agents SDK
 
@@ -327,13 +354,19 @@ Streaming (SSE) for progressive output; background jobs + polling/webhooks for h
 Pick smaller models for easy tasks and route hard ones to bigger models, trim/summarize history, retrieve fewer/better chunks, cache repeated queries/embeddings, count tokens, and batch offline work.
 
 **Q4. How do you evaluate an LLM app?**  
-Build a labelled test set; measure retrieval (Hit@K, MRR) and generation (groundedness, relevance, correctness via LLM-as-judge/RAGAS); track latency, cost and user feedback; run regressions before prompt/model changes.
+Build a labelled test set; measure retrieval (Hit@K, MRR) and generation (groundedness, relevance, correctness via LLM-as-judge/RAGAS); track latency, cost and user feedback; run regressions before prompt/model changes. **For agents**, also evaluate the whole trajectory: task completion and final environment state, correct tool choice and arguments, unnecessary or repeated steps, recovery from tool errors, and safety or policy violations. Combine deterministic checks on tool traces with calibrated judges and human review, and repeat runs because the same task can take different paths. See [LangSmith, RAGAS and DeepEval](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md#7-deepeval-for-rag-and-agent-evaluation).
 
 **Q5. Key security practices?**  
 Keep keys in env vars, validate inputs/outputs, treat retrieved text and tool outputs as untrusted (prompt injection), least-privilege tools, human approval for risky actions, and per-user data isolation.
 
 **Q6. How do you make a system provider-agnostic?**  
 Use OpenAI-compatible endpoints or abstraction layers (LangChain `init_chat_model`), isolate provider config, and test feature differences (structured output, tools) per provider.
+
+**Q7. When should a customer-support chatbot use rules, and when should it use an LLM?**  
+Use rules or fixed flows when requests are repetitive and predictable and the answer must be exact, such as order-status lookups, password resets or collecting required fields. Use an LLM when users phrase questions in many ways or need explanations from a large knowledge base. A hybrid is common: a classifier or the LLM identifies intent, deterministic code handles structured actions, and the LLM answers open questions with RAG. Trade-off: rules are fast, cheap, auditable and predictable, but become hard to maintain as exceptions grow. LLMs cover more cases but cost more, respond more slowly and can hallucinate. In either design, offer escalation to a human for sensitive or unresolved issues. See [Cheat sheet](CHEATSHEET-AND-DECISION-MATRICES.md).
+
+**Q8. How would you design an AI platform that stays adaptable as models, protocols and regulations change?**  
+Separate the application from providers behind a gateway or adapter layer, keep retrieval behind its own interface, and expose tools through standard protocols such as MCP. Store prompts and model settings as versioned configuration. Build new vector indexes alongside old ones when embeddings change, and promote models only after regression tests, shadow traffic or a canary release, with a quick rollback. For regulation, centralise policy checks, access control, data retention, logging and regional routing so a new rule does not require rewriting every feature. Trade-off: a fully generic abstraction can hide useful provider-specific features, so standardise the common path and allow controlled extensions. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
 
 ---
 
@@ -497,7 +530,7 @@ Accept the request, enqueue a background job/worker, return a job id, and let cl
 Hosted: no GPU needed but network/cost/limits. Local Transformers pipelines: full control and privacy but need hardware. llama.cpp with quantized models: efficient CPU/consumer-GPU inference with some quality loss.
 
 **Q2. What is quantization?**  
-Representing model weights with fewer bits (e.g. 8-bit, 4-bit) to cut memory and increase speed, trading off some accuracy. NF4 is a 4-bit data type designed for normally distributed weights.
+Representing model weights with fewer bits (e.g. 8-bit, 4-bit) to cut memory and increase speed, trading off some accuracy. NF4 is a 4-bit data type designed for normally distributed weights. **4-bit latency vs accuracy:** smaller weights reduce memory traffic and let a larger model fit on the GPU, often speeding up memory-bound decoding. It is not always faster: weights may need to be dequantized, and without optimised kernels for that format and hardware, latency can increase. Accuracy loss is usually small but grows for smaller models and can show up in math, coding and complex reasoning. Avoid aggressive quantization, or test it much more carefully, for high-stakes decisions, small models, and hardware without good low-bit support; use 8-bit, FP8 or mixed precision instead, and benchmark both quality and latency. See [Quantization formats](01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md#4-quantization-fp8-fp4-int4).
 
 **Q3. GGML vs GGUF?**  
 File formats for llama.cpp models; GGUF replaced GGML and is the current standard.
@@ -531,6 +564,9 @@ They show the model's confidence for candidate labels, useful for thresholding a
 
 **Q13. Fine-tuning vs RAG vs prompting — how to choose?**  
 Prompting for quick behaviour changes; RAG for external, changing knowledge with citations; fine-tuning for consistent style/format/task behaviour when you have quality data.
+
+**Q14. You want to fine-tune on 10,000 private support conversations. Would you pick LoRA, QLoRA or full fine-tuning?**  
+First establish a prompting or RAG baseline. If fine-tuning is justified, start with **LoRA** when the base model fits in GPU memory, or **QLoRA** when it does not. Both update only small adapters, so they need far less memory than full fine-tuning, and each adapter is a small file that is easy to version, swap or roll back. Choose **full fine-tuning** only if adapters miss the quality target on evaluation and the budget supports training and storing a complete model per variant. Trade-off: QLoRA saves the most memory but can train more slowly because of dequantization; full fine-tuning offers the most flexibility at the highest cost and with more risk of overfitting or forgetting. Before training, remove personal data, deduplicate, check that the model runs in an environment allowed to hold private data, and keep a held-out test set. An adapter is tied to the base model it was trained on. See [Fine-tuning with QLoRA](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md#1-why-parameter-efficient-fine-tuning).
 
 🧪 Fine-tune with QLoRA, then compare base vs fine-tuned outputs on the same prompts using the correct chat template.
 
@@ -666,7 +702,7 @@ Realistic code-review and debugging scenarios inspired by actual pitfalls in the
 ## 14. Deep-Dive Follow-ups (Iteration 2)
 
 **Q1. What do similarity scores mean, and can you compare them across vector stores?**  
-They express closeness between query and chunk vectors, but the scale depends on the metric (cosine similarity, dot product, L2 distance) and store implementation. For distances lower is better; for similarities higher is better. Don't compare raw scores across different stores/metrics without checking.
+They express closeness between query and chunk vectors, but the scale depends on the metric (cosine similarity, dot product, L2 distance) and store implementation. For distances lower is better; for similarities higher is better. Don't compare raw scores across different stores/metrics without checking. **Euclidean (L2) distance** is the straight-line distance, computed as the square root of the sum of squared differences between components, from 0 (identical) upward; it reflects both direction and magnitude. **Cosine similarity** divides the dot product by the product of the two vector lengths and ranges from −1 to 1; it compares direction only, and higher means more similar. For unit-length vectors the two give the same ranking. Use the metric the embedding model was trained or recommended for. See [pgvector guide](03-RAG-Systems/PGVECTOR-GUIDE.md).
 
 **Q2. Why might top-k retrieval include irrelevant chunks?**  
 Top-k always returns k results, even if nothing is truly relevant. Use score thresholds, better retrieval (hybrid + reranking), and prompts that allow "I don't know".
@@ -770,7 +806,7 @@ Legacy classes such as `LLMChain`, `AgentExecutor`, `initialize_agent` and `Retr
 ### Documents, loaders & splitters
 
 **L9. Why does `Document` metadata matter?**  
-It stores `source`, `page` and other fields used for citations, metadata filtering, debugging retrieval and access control. `split_documents` copies metadata to each chunk; losing it makes answers uncitable.
+It stores `source`, `page` and other fields used for citations, metadata filtering, debugging retrieval and access control. `split_documents` copies metadata to each chunk; losing it makes answers uncitable. **Designing filters:** define a fixed schema at ingestion with normalised values (for example `jurisdiction` = `IN` or `US-CA`, `case_type` = `civil`), tag every chunk, and validate user-supplied values against that list. Pass the filter with the similarity query; in Chroma, combine conditions with `{"$and": [{"jurisdiction": "IN"}, {"case_type": "civil"}]}`. Then add lexical search for exact terms such as case numbers. Gotcha: very selective filters can return too few results, and a user-controlled filter must never be the only thing enforcing access control; always add the permissions filter on the server.
 
 **L10. `.load()` vs `.lazy_load()`?**  
 `.load()` returns all documents in memory; `.lazy_load()` yields them one at a time, better for large PDFs or many files. Gotcha: a lazy generator can be consumed only once.
