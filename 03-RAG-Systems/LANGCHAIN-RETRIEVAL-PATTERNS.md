@@ -5,6 +5,39 @@
 > - [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) — `RAG Fundamentals and Production Techniques 27-09-2026`, `RAG Evaluation and Production Techniques 03-10-2026`.
 > - [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path) — RAG fundamentals, production RAG and LangChain retriever guides.
 
+## Safe by default
+
+For optional project 26: apply these checks when extending the guide.
+
+Reject client filenames that contain path components. Save uploads under a unique server-generated name, verify that the resolved path stays inside the upload directory, and enforce a size limit and an allowlist of extensions, content types and file signatures. Delete temporary files when the job finishes. The example below accepts PDFs; for text or audio, change the allowlist and check the matching signature or encoding.
+
+```python
+from pathlib import Path, PurePosixPath
+from uuid import uuid4
+
+ALLOWED = {".pdf": "application/pdf"}  # extend for other document types
+MAX_BYTES = 5_000_000
+
+def save_pdf(root: Path, filename: str, content_type: str, stream) -> Path:
+    if not filename or any(c in filename for c in ("/", chr(92), chr(0))):
+        raise ValueError("Invalid filename")
+    suffix = PurePosixPath(filename).suffix.lower()
+    if suffix not in ALLOWED or content_type != ALLOWED[suffix]:
+        raise ValueError("File type is not allowed")
+    data = stream.read(MAX_BYTES + 1)
+    if not data or len(data) > MAX_BYTES:
+        raise ValueError("File is empty or too large")
+    if not data.startswith(b"%PDF-"):
+        raise ValueError("File content is not a PDF")
+    base = root.resolve()
+    target = (base / f"{uuid4().hex}{suffix}").resolve()
+    if target.parent != base:
+        raise ValueError("Upload path escapes the upload directory")
+    with target.open("xb") as handle:
+        handle.write(data)
+    return target
+```
+
 Complements [Production RAG Guide](PRODUCTION-RAG-GUIDE.md), [Vector Stores, LlamaIndex & RAG Apps](VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md) and [Vector DB & LlamaIndex Deep Dive](VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md). It focuses on LangChain retriever APIs and the retrieval-quality techniques shown in the tutorials. Loaders, splitters and the LCEL RAG chain are in [LangChain 1.0 Runnables, Loaders & Splitters](../02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md).
 
 ## 1. Vector stores and FAISS safety

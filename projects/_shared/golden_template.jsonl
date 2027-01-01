@@ -1,0 +1,2 @@
+{"id":"q01","question":"Replace with a question","answer":"Expected answer","relevant_doc_ids":["doc-1"]}
+{"id":"q02","question":"Replace with a second question","answer":"Expected answer that needs two documents","relevant_doc_ids":["doc-1","doc-2"]}

@@ -2,6 +2,28 @@
 
 > Source inspiration: `full-stack-ai-with-python/mem_agent` (`mem.py`, `docker-compose.yml`) from the reference repo [Nrish_Karik_SataDience](https://github.com/yash9614/Nrish_Karik_SataDience/tree/main/full-stack-ai-with-python). Credentials from the reference are **not** reproduced — use environment variables.
 
+## Safe by default
+
+For optional project 10: apply these checks when extending the guide.
+
+Keep history in an object owned by the application, keyed by user and session, rather than in a module-level list. Limit history length, delete sessions when they end, and derive the user id from authentication before exposing the service to multiple users.
+
+```python
+class SessionStore:
+    """Create one store per application and pass it where needed."""
+
+    def __init__(self, max_messages: int = 10):
+        self.sessions = {}
+        self.max_messages = max_messages
+
+    def add(self, user_id: str, session_id: str, message: str) -> list[str]:
+        # user_id must come from the authenticated user.
+        history = self.sessions.setdefault((user_id, session_id), [])
+        history.append(message)
+        del history[:-self.max_messages]
+        return list(history)
+```
+
 ---
 
 ## Why a Memory Layer?

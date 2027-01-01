@@ -5,6 +5,39 @@
 > - [telusko-aliens/agentic-ai-engineering-with-python](https://github.com/telusko-aliens/agentic-ai-engineering-with-python) (Telusko) — `Getting Started with LangChain` (23-08-2026, 29-08-2026), `Data Modeling with Pydantic`.
 > - [yash9614/agentic-ai-learning-path](https://github.com/yash9614/agentic-ai-learning-path) — `LANGCHAIN-CORE-BUILDING-BLOCKS.md` and `LANGCHAIN-RUNNABLES-LOADERS-AND-RETRIEVERS.md`.
 
+## Safe by default
+
+For optional project 24: apply these checks when extending the guide.
+
+Reject client filenames that contain path components. Save uploads under a unique server-generated name, verify that the resolved path stays inside the upload directory, and enforce a size limit and an allowlist of extensions, content types and file signatures. Delete temporary files when the job finishes. The example below accepts PDFs; for text or audio, change the allowlist and check the matching signature or encoding.
+
+```python
+from pathlib import Path, PurePosixPath
+from uuid import uuid4
+
+ALLOWED = {".pdf": "application/pdf"}  # extend for other document types
+MAX_BYTES = 5_000_000
+
+def save_pdf(root: Path, filename: str, content_type: str, stream) -> Path:
+    if not filename or any(c in filename for c in ("/", chr(92), chr(0))):
+        raise ValueError("Invalid filename")
+    suffix = PurePosixPath(filename).suffix.lower()
+    if suffix not in ALLOWED or content_type != ALLOWED[suffix]:
+        raise ValueError("File type is not allowed")
+    data = stream.read(MAX_BYTES + 1)
+    if not data or len(data) > MAX_BYTES:
+        raise ValueError("File is empty or too large")
+    if not data.startswith(b"%PDF-"):
+        raise ValueError("File content is not a PDF")
+    base = root.resolve()
+    target = (base / f"{uuid4().hex}{suffix}").resolve()
+    if target.parent != base:
+        raise ValueError("Upload path escapes the upload directory")
+    with target.open("xb") as handle:
+        handle.write(data)
+    return target
+```
+
 Builds on [LangChain Building Blocks & Memory](LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md), which covers models, prompt templates, LCEL chains and memory. This guide goes deeper into the pieces every LangChain RAG pipeline and agent is built from.
 
 ## 1. LangChain 1.0 package layout

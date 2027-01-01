@@ -1,0 +1,14 @@
+{"id":"q01","question":"How many days after delivery can I request a refund?","answer":"Customers can request a refund within 30 days of delivery.","relevant_doc_ids":["refunds-1"]}
+{"id":"q02","question":"Which payment method receives my refund?","answer":"The original payment method.","relevant_doc_ids":["refunds-1"]}
+{"id":"q03","question":"Is it possible to get my money back for a voucher?","answer":"No, not once the code has been revealed.","relevant_doc_ids":["refunds-2"]}
+{"id":"q04","question":"When does express shipping arrive?","answer":"The next business day for orders placed before 2 pm.","relevant_doc_ids":["shipping-1"]}
+{"id":"q05","question":"Who charges customs duties on international orders?","answer":"The destination country.","relevant_doc_ids":["shipping-2"]}
+{"id":"q06","question":"When does a password reset link expire?","answer":"After 30 minutes.","relevant_doc_ids":["account-1"]}
+{"id":"q07","question":"How do I enable two-factor authentication?","answer":"From account security settings using an authenticator app.","relevant_doc_ids":["account-2"]}
+{"id":"q08","question":"How soon will a premium customer hear back?","answer":"Within 4 hours.","relevant_doc_ids":["support-1"]}
+{"id":"q09","question":"Does the warranty cover accidental damage?","answer":"No.","relevant_doc_ids":["warranty-1"]}
+{"id":"q10","question":"Do you take physical cash from couriers?","answer":"No.","relevant_doc_ids":["payment-1"]}
+{"id":"q11","question":"Can I cancel an order before it is dispatched?","answer":"Yes.","relevant_doc_ids":["cancel-1"]}
+{"id":"q12","question":"What reward do I receive for shopping here?","answer":"One hundred points.","relevant_doc_ids":["loyalty-1"]}
+{"id":"q13","question":"How long are invoices retained and when is account deletion processed?","answer":"Invoices are retained for seven years; account deletion takes up to 14 days.","relevant_doc_ids":["privacy-1"]}
+{"id":"q14","question":"What happens if I cancel an order, and where does a refund go?","answer":"Cancelled orders are refunded automatically; refunds go to the original payment method.","relevant_doc_ids":["cancel-1","refunds-1"]}

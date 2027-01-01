@@ -7,7 +7,18 @@ Every guide and practice file in this repository. Start from the [README](../REA
 - [Unified Learning Map](../UNIFIED-LEARNING-MAP.md) — cross-repo map of courses, notebooks and projects.
 - [Progress checklist](../PROGRESS-CHECKLIST.md) — tick off the six stages.
 - [Must-do projects](../MUST-DO-PROJECTS.md) — project list in priority order.
-- [Must-do project starters](../projects/README.md) — starter folders for the first three projects.
+- [Must-do project starters](../projects/README.md) — six Core projects and a list of optional extensions.
+
+## Core projects
+
+- [1. Stateful chatbot with memory](../projects/01-stateful-chatbot-with-memory/README.md)
+- [2. LangGraph tool-calling agent](../projects/02-langgraph-tool-calling-agent/README.md)
+- [3. Document Q&A / RAG](../projects/03-document-qa-rag/README.md)
+- [4. LangGraph vector store routing](../projects/04-vector-store-routing/README.md)
+- [5. Chat with SQL](../projects/05-chat-with-sql/README.md)
+- [6. CrewAI researcher and writer](../projects/06-crewai-researcher-writer/README.md)
+- [Shared evaluation helpers](../projects/_shared/eval_utils.py) and [golden-set template](../projects/_shared/golden_template.jsonl)
+- [Optional extensions 7–39](../MUST-DO-PROJECTS.md#optional-extensions--projects-739)
 
 ## Stages
 
@@ -85,6 +96,7 @@ uv sync --extra ui
 uv sync --extra mcp
 uv sync --extra eval
 uv sync --extra finetune
+uv sync --extra projects
 uv sync --all-extras
 ```
 
@@ -99,5 +111,14 @@ uv sync --all-extras
 | Hybrid RAG example | `make run-rag` | `uv run --extra core --extra rag python examples/hybrid-rag/hybrid_rag.py` |
 | LangGraph approval agent | `make run-agent` | `uv run python examples/langgraph-hitl-agent/agent.py` |
 | Stage 03 offline RAG check | `make run-stage-03` | `uv run --extra multimodal python starter-templates/14_multimodal_qdrant_rag.py --self-test` |
+| Core project tests | `make test-projects` | `uv run --extra projects pytest projects -p no:cacheprovider --disable-warnings` |
+| Core project 1: Stateful chatbot with memory | `make run-project-1` | `uv run --extra projects python projects/01-stateful-chatbot-with-memory/chatbot.py` |
+| Core project 2: LangGraph tool-calling agent | `make run-project-2` | `uv run --extra projects python projects/02-langgraph-tool-calling-agent/tool_agent.py` |
+| Core project 3: Document Q&A / RAG | `make run-project-3` | `uv run --extra projects python projects/03-document-qa-rag/rag.py` |
+| Core project 4: LangGraph vector store routing | `make run-project-4` | `uv run --extra projects python projects/04-vector-store-routing/router_agent.py` |
+| Core project 5: Chat with SQL | `make run-project-5` | `uv run --extra projects python projects/05-chat-with-sql/sql_agent.py` |
+| Core project 6: CrewAI researcher and writer | `make run-project-6` | `uv run --extra projects python projects/06-crewai-researcher-writer/crew_app.py` |
+| Evaluate project 3 RAG | `make eval-rag` | `uv run --extra projects python projects/03-document-qa-rag/eval.py` |
+| Evaluate a running RAG API | — | `uv run --extra projects python projects/03-document-qa-rag/eval.py --url http://localhost:8003` |
 
 GNU Make is not installed on Windows by default. Use the `uv run` column in PowerShell.
