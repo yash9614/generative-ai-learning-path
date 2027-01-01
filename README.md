@@ -58,7 +58,7 @@ Copy [starter-templates/.env.example](starter-templates/.env.example) to `.env` 
 
 - [Hybrid RAG example](examples/hybrid-rag/README.md) — BM25 plus vectors, reranking and citations, offline by default.
 - [LangGraph agent with approval](examples/langgraph-hitl-agent/README.md) — tools, `interrupt` and `Command(resume=...)`.
-- [Must-do project starters](projects/README.md) — six **Core** projects; projects 7–39 are optional extensions.
+- [Must-do project starters](projects/README.md) — six **Core** projects; projects 7–40 are optional extensions.
   - [1. Stateful chatbot with memory](projects/01-stateful-chatbot-with-memory/README.md) · [2. LangGraph tool-calling agent](projects/02-langgraph-tool-calling-agent/README.md) · [3. Document Q&A / RAG](projects/03-document-qa-rag/README.md)
   - [4. LangGraph vector store routing](projects/04-vector-store-routing/README.md) · [5. Chat with SQL](projects/05-chat-with-sql/README.md) · [6. CrewAI researcher and writer](projects/06-crewai-researcher-writer/README.md)
 - [Makefile](Makefile) — `make setup`, `make test`, `make run-rag`, `make run-agent`. Also use `make run-project-1` through `make run-project-6` and `make eval-rag`. Windows equivalents are listed in the [docs index](docs/INDEX.md#commands).

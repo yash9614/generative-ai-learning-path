@@ -1,11 +1,11 @@
 # Must-Do Projects
 
-Complete the six **Core** projects in order. The remaining projects, 7–39, are **Optional extensions**; choose the ones that match your goals.
+Complete the six **Core** projects in order. The remaining projects, 7–40, are **Optional extensions**; choose the ones that match your goals.
 
 Starter folders for all six core projects: [projects/README.md](projects/README.md).
 
 - [**Core — projects 1–6**](#core--projects-16)
-- [**Optional extensions — projects 7–39**](#optional-extensions--projects-739)
+- [**Optional extensions — projects 7–40**](#optional-extensions--projects-740)
 
 ## Evaluation habit
 
@@ -113,7 +113,7 @@ Define multiple specialized agents, assign tasks, and let them collaborate using
 
 ---
 
-## Optional extensions — projects 7–39
+## Optional extensions — projects 7–40
 
 These projects are optional. Pick individual extensions after the core projects, or when a course or interview needs them.
 
@@ -439,3 +439,17 @@ Design checklist:
 - [Starter 09 — memory-augmented RAG](starter-templates/09_memory_augmented_rag.py).
 - [Starter 08 — tiny Transformer](starter-templates/08_tiny_transformer_from_scratch.py).
 - [Starter 11 — DeepEval](starter-templates/11_deepeval_rag_and_agent_eval.py) and [Starter 13 — guardrails](starter-templates/13_guardrails_offline_checks.py).
+
+## Portfolio-Inspired Practice
+
+### 40. Sales-Analyst Text-to-SQL Assistant
+**Optional extension** · extends [Core project 5](projects/05-chat-with-sql/README.md)
+
+**Spec:** [Project 5 → Extension: sales-analyst text-to-SQL](projects/05-chat-with-sql/README.md#extension-sales-analyst-text-to-sql-optional)  
+**Inspired by:** [anay-singh-gh/AI-Sales-Data-Analyst-Agent](https://github.com/anay-singh-gh/AI-Sales-Data-Analyst-Agent) (no license; ideas only, write your own code).
+
+**What you learn:** schema prompts built by introspection, layered SQL safety (parser, read-only transaction, timeout, code-enforced row limit), error-feedback self-correction, per-session follow-up history, off-topic refusals, and execution-accuracy evaluation by difficulty.
+
+**Deliverable:** the extended project 5 with a 20–30 question labelled evaluation set and a results table for at least one real open-weight model run.
+
+**Challenge:** move the database to Postgres, connect with a read-only role, and expose the assistant through FastAPI with per-session history.

@@ -18,7 +18,7 @@ Every guide and practice file in this repository. Start from the [README](../REA
 - [5. Chat with SQL](../projects/05-chat-with-sql/README.md)
 - [6. CrewAI researcher and writer](../projects/06-crewai-researcher-writer/README.md)
 - [Shared evaluation helpers](../projects/_shared/eval_utils.py) and [golden-set template](../projects/_shared/golden_template.jsonl)
-- [Optional extensions 7–39](../MUST-DO-PROJECTS.md#optional-extensions--projects-739)
+- [Optional extensions 7–40](../MUST-DO-PROJECTS.md#optional-extensions--projects-740)
 
 ## Stages
 
