@@ -89,7 +89,7 @@
 
 | Phase | Duration | Focus | Primary Resources (Direct) | This Repo Stage |
 |-------|----------|-------|----------------------------|-----------------|
-| **1. Foundations** | 1–2 weeks | NLP basics, embeddings, transformers intuition | sunnysavita Classes 1–15 · [Generative-AI-Indepth](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance) · Stage 01 | `01-Foundations` |
+| **1. Foundations** | 1–2 weeks | NLP basics, embeddings, transformers intuition, [responsible AI](IMPORTANT-QUESTIONS.md#1-foundations-tokenization-llm-apis-multimodal) | sunnysavita Classes 1–15 · [Generative-AI-Indepth](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance) · Stage 01 | `01-Foundations` |
 | **2. LangChain Basics** | 1 week | Chains, prompts, memory, LCEL, structured output | [campusx langchain-models](https://github.com/campusx-official/langchain-models) · [langchain-prompts](https://github.com/campusx-official/langchain-prompts) · Stage 02 | `02-LangChain-Basics` |
 | **3. RAG Systems** | 1–2 weeks | Document Q&A → production (hybrid, rerank, eval) | sunnysavita Classes 29–39 · [Generative-AI-Indepth](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance) · Stage 03 + PRODUCTION-RAG-GUIDE | `03-RAG-Systems` |
 | **4. Agents & LangGraph** | 1–2 weeks | Tool calling, stateful agents, routing, HITL | [campusx langgraph-tutorials](https://github.com/campusx-official/langgraph-tutorials) (esp. 9–15) · [chatbot-in-langgraph](https://github.com/campusx-official/chatbot-in-langgraph) · Stage 04 | `04-Agents-and-LangGraph` |
