@@ -37,6 +37,8 @@ MODULE_EXTRA = {
     "crewai": "agents", "agents": "agents",
     "mcp": "mcp", "langchain_mcp_adapters": "mcp",
     "ragas": "eval",
+    "pymupdf": "parsing", "pdfplumber": "parsing",
+    "qdrant_client": "multimodal",
     "torch": "finetune", "datasets": "finetune", "peft": "finetune",
     "transformers": "finetune", "trl": "finetune", "bitsandbytes": "finetune", "accelerate": "finetune",
 }
@@ -50,6 +52,8 @@ EXTRA_PACKAGES = {
     "agents": ["crewai", "openai-agents"],
     "mcp": ["mcp", "langchain-mcp-adapters"],
     "eval": ["ragas"],
+    "parsing": ["pymupdf", "pdfplumber"],
+    "multimodal": ["qdrant-client", "sentence-transformers"],
     "finetune": ["torch", "transformers", "datasets", "peft", "trl", "bitsandbytes", "accelerate"],
 }
 IMPORT_NAME = {"faiss-cpu": "faiss", "openai-agents": "agents",
@@ -69,6 +73,10 @@ def skip_or_fail(err: str, what: str) -> None:
     extra = MODULE_EXTRA.get(mod) if mod else None
     if extra:
         record("SKIP", what, f"skipped (install extra {extra}): {mod} not installed")
+    elif mod == "docling":
+        record("SKIP", what, "skipped (optional; install docling separately): docling not installed")
+    elif mod == "deepeval":
+        record("SKIP", what, "skipped (install with: uv run --with deepeval==4.3.7): deepeval not installed")
     else:
         record("FAIL", what, err)
 
@@ -130,6 +138,8 @@ def main() -> int:
         # Import the starter module itself (module-level code must not need real keys).
         spec = importlib.util.spec_from_file_location(starter.stem, starter)
         module = importlib.util.module_from_spec(spec)
+        # dataclasses looks the module up in sys.modules while the class is created.
+        sys.modules[starter.stem] = module
         try:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")

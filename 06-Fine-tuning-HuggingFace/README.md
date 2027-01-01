@@ -35,3 +35,10 @@ Master RAG and agents first. Fine-tuning is useful when you need a model that co
 - [Modern post-training: SFT, DPO, RLVR/GRPO, LoRA/QLoRA/DoRA](../02-LangChain-Basics/CONTEXT-ENGINEERING-AND-MODERN-POST-TRAINING.md#3-modern-post-training)
 - [Quantization formats FP8 / MXFP4 / NVFP4 / INT4 and open-weight landscape](../01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md#4-quantization-fp8-fp4-int4)
 - [Reasoning models, RLVR and GRPO](../01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md#2-reasoning-models-and-test-time-compute)
+
+## Staged Post-Training (Bootcamp-Inspired)
+
+- [STAGED-POST-TRAINING-CPT-SFT-DPO.md](STAGED-POST-TRAINING-CPT-SFT-DPO.md) — continued pre-training, instruction SFT and DPO with the current TRL 1.x API, model choice, optional Unsloth, and short notes on vision fine-tuning and PPO.
+- [Starter 10](../starter-templates/10_staged_finetuning_cpt_sft_dpo.py) — offline CPU self-test, dry run, and a real run on `HuggingFaceTB/SmolLM2-135M`.
+
+Inspired by Sunny Savita's bootcamp: [Class 23](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-23-13-Jun-2026-Preference-Alignment), [Class 24](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-24-14-Jun-2026-Finetuning-with-unsloth), [Class 25](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-25-20-Jun-2026-Multimodel-Finetuning) and [Class 28](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-28-28-June-2026-RLHF-DPO). The bootcamp has no license; link to it rather than copying its notebooks.

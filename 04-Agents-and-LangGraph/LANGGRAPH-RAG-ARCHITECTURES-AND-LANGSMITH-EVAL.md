@@ -175,3 +175,19 @@ The RAG graders use structured output schemas with an `explanation` field **befo
 - [ ] Add input and output guardrails to a RAG chatbot.
 
 **Next:** [Important Questions §18–19](../IMPORTANT-QUESTIONS.md#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered)
+
+## 13. Offline Guardrail Checks
+
+[Starter 13](../starter-templates/13_guardrails_offline_checks.py) turns the guardrail layers above into deterministic tests that run without a model:
+
+1. Pydantic schema validation of structured output.
+2. PII detection and span-based redaction.
+3. Prompt-injection heuristics for user input and retrieved documents.
+4. Tenant and role filters applied before retrieval.
+5. Tool allow-lists, argument checks and approval for risky actions.
+
+```bash
+uv run python starter-templates/13_guardrails_offline_checks.py --self-test
+```
+
+Inspired by [Class 56 — guardrails and security](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-56-31-Oct-2026-Guradrails-and-Security-Part-1) by Sunny Savita. Class 57 repeats the same notebooks.

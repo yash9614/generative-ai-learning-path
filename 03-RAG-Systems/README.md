@@ -125,3 +125,13 @@ Sources: [sourangshupal/genai-langchain-tutorials](https://github.com/sourangshu
 - **[PGVECTOR-GUIDE.md](PGVECTOR-GUIDE.md)** — pgvector with `langchain-postgres`, HNSW/IVFFlat indexes, metadata filters, hybrid search with `tsvector`.
 - **[LANGSMITH-AND-RAGAS-EVALUATION.md](LANGSMITH-AND-RAGAS-EVALUATION.md)** — tracing, datasets, offline/online evaluation, prompt hub, RAGAS metrics.
 - **[PRODUCTION-RAG-GUIDE.md §6–11](PRODUCTION-RAG-GUIDE.md#6-chunking-in-production)** — chunking, citations, caching, evaluation gates, failure modes, checklist.
+
+## Bootcamp-Inspired Parsing, Memory and Evaluation Starters
+
+Original starters, linked to Sunny Savita's [Full-Stack GenAI Bootcamp](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0) (no license; reference only):
+
+- [Starter 09 — memory-augmented RAG](../starter-templates/09_memory_augmented_rag.py), from [Assignment-06](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-06-memory_augmented_rag_assignment).
+- [Starter 11 — DeepEval for RAG and agents](../starter-templates/11_deepeval_rag_and_agent_eval.py), from [Class 58](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-58-14-Nov-2026-Evaluation) and [Class 59](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-59-15-Nov-2026-Evaluation-part-2-deepeval). See [DeepEval §7](LANGSMITH-AND-RAGAS-EVALUATION.md#7-deepeval-for-rag-and-agent-evaluation).
+- [Starter 12 — PDF parsing](../starter-templates/12_pdf_parsing_for_rag.py), from [Class 30](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-30-Data-Parsing-for-RAG) and [Class 32](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-32-18-July-2026-Data-Parsing-Extended). See [ingestion §12](PRODUCTION-RAG-GUIDE.md#12-ingestion-and-parsing-before-retrieval).
+- [Starter 14 — multimodal Qdrant RAG](../starter-templates/14_multimodal_qdrant_rag.py), from [Class 39](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-39-16-Aug-2026-MM-RAG-Project-Final) and [Assignment-05](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-05-RAG-MMRAG).
+- Overlap topics, link only: [Class 36 retrievers](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-36-29-July-5-Aug-2026-Retriever) and [Class 37 advanced retrievers](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-37-08-Aug-2026-prompting-advance-retriever).

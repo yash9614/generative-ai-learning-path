@@ -165,3 +165,14 @@ Graph Q&A suits questions about **relationships and aggregations** ("which actor
 - [ ] Ask relationship questions over Neo4j with `GraphCypherQAChain` and few-shot examples.
 
 **Next:** [LangGraph RAG Architectures & LangSmith Evaluation](../04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) · [Important Questions §18](../IMPORTANT-QUESTIONS.md#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered)
+
+## 8. Complex PDF Parsing and Multimodal Retrieval (Bootcamp-Inspired Starters)
+
+Inspired by Sunny Savita's bootcamp parsing and multimodal RAG classes. The code in this repo is original; the source folders are linked for reference.
+
+- [Starter 12 — PDF parsing for RAG](../starter-templates/12_pdf_parsing_for_rag.py): extracts text blocks, tables as Markdown, and image locations with PyMuPDF, keeps `source`, `page` and `content_type`, and runs OCR with Tesseract only on pages that have no text layer. `--self-test` builds a small sample PDF, including an image-only page, and checks each step. Docling is optional (`--docling`).
+- [Starter 14 — multimodal RAG with local Qdrant](../starter-templates/14_multimodal_qdrant_rag.py): stores text, table and image-caption records in one in-memory Qdrant collection, searches with `query_points`, filters by `tenant_id` inside the query, can filter by `content_type`, and replaces a document's points when it is re-ingested.
+
+Source folders: [Class 30 — data parsing](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-30-Data-Parsing-for-RAG), [Class 32 — parsing extended (Docling, LlamaParse)](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-32-18-July-2026-Data-Parsing-Extended), [Class 35 — chunking](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-35-26-July-2026-Chuking-Retriever), [Class 39 — multimodal RAG project (final)](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-39-16-Aug-2026-MM-RAG-Project-Final). Class 38 is an earlier, incomplete snapshot of the same project. [Assignment-05](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-05-RAG-MMRAG) is a design brief for turning that prototype into a multi-tenant production system, not code.
+
+LlamaParse is a hosted service and needs a Llama Cloud account; prefer local parsers unless you need it.

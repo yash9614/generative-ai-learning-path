@@ -316,3 +316,28 @@ These builds come from [generative-ai-mastery/Materials](https://github.com/yash
 ### 37. RAG Bootcamp Interview Drill
 **Guide:** [IMPORTANT-QUESTIONS.md §18](IMPORTANT-QUESTIONS.md#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered) and [§19](IMPORTANT-QUESTIONS.md#19-rag-bootcamp-spot-the-bug-scenarios)  
 **Deliverable:** Answer R1–R29 aloud and fix S39–S52, writing root cause → fix for each.
+
+## Bootcamp-Inspired Practice
+
+### 38. Multimodal RAG Capstone (Local Qdrant)
+**Guides:** [Starter 14](starter-templates/14_multimodal_qdrant_rag.py) · [Starter 12](starter-templates/12_pdf_parsing_for_rag.py) · [Qdrant RAG](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md) · [Parsing and multimodal notes §8](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md#8-complex-pdf-parsing-and-multimodal-retrieval-bootcamp-inspired-starters)  
+**Inspired by:** [Class 39](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Class-39-16-Aug-2026-MM-RAG-Project-Final) and the [Assignment-05 design brief](https://github.com/sunnysavita10/Full-Stack-GenAI-Bootcamp-1.0/tree/main/Assignment-05-RAG-MMRAG) by Sunny Savita. Class 38 is an earlier incomplete snapshot; skip it.
+
+**Deliverable:** a local multimodal RAG service over PDFs that contain text, tables and figures.
+
+Design checklist:
+- [ ] Parse text, tables and images, and keep `source`, `page` and `content_type` on every record.
+- [ ] Caption figures at ingestion with a local open-weight vision model (Hugging Face or Ollama), and store the caption with the image path.
+- [ ] Store text, table and image records in one local Qdrant collection and search with `query_points`.
+- [ ] Filter by `tenant_id` inside the query, and add a `content_type` filter when the question asks for a table or figure.
+- [ ] Use stable document IDs and replace a document's points when it is re-ingested.
+- [ ] Return citations with document, page and content type.
+- [ ] Generate the answer with Groq `openai/gpt-oss-20b` or a local open model, not a paid API.
+- [ ] Evaluate retrieval and answers, including tenant-isolation cases where another tenant's content must not appear.
+- [ ] Keep an offline mode so ingestion and retrieval tests run without keys.
+
+### 39. Staged Fine-Tuning, Memory RAG and Evaluation
+- [Starter 10 — CPT, SFT and DPO](starter-templates/10_staged_finetuning_cpt_sft_dpo.py) and [the Stage 06 guide](06-Fine-tuning-HuggingFace/STAGED-POST-TRAINING-CPT-SFT-DPO.md).
+- [Starter 09 — memory-augmented RAG](starter-templates/09_memory_augmented_rag.py).
+- [Starter 08 — tiny Transformer](starter-templates/08_tiny_transformer_from_scratch.py).
+- [Starter 11 — DeepEval](starter-templates/11_deepeval_rag_and_agent_eval.py) and [Starter 13 — guardrails](starter-templates/13_guardrails_offline_checks.py).
