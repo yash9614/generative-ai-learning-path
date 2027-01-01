@@ -11,7 +11,7 @@ These are simplified for learning: environment variables for keys, minimal depen
   - `02_conditional_edges.py` — Conditional routing
   - `04_tool_call.py` — Basic tool calling
   - `05_tool_agent.py` — Full tool-calling agent
-  - `06_memory.py` — MemorySaver + thread_id
+  - `06_memory.py` — InMemorySaver + thread_id
   - `08_hitl_approval.py` — Interrupt + resume for approvals
 - [`mcp/`](mcp/) — Simple FastMCP server (policy resource + weather tool)
 - [`hr-assist-skeleton/`](hr-assist-skeleton/) — HR onboarding agent (MCP server + LangGraph agent outline)

@@ -10,3 +10,10 @@ venv/
 
 # Allow sharing the placeholder env template
 !.env.example
+
+# Local runtime artifacts
+.chainlit/
+*.sqlite
+*.sqlite3
+.pytest_cache/
+chroma_db/

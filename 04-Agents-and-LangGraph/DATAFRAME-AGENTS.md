@@ -22,9 +22,12 @@ Question ("How many people are older than 23?")
 import pandas as pd
 from langchain_experimental.agents.agent_toolkits import create_pandas_dataframe_agent
 from langchain_openai import ChatOpenAI
+import os
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
 df = pd.read_csv("https://raw.githubusercontent.com/adamerose/datasets/master/titanic.csv")
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=OPENAI_MODEL, temperature=0, reasoning_effort="none")
 
 # Single DataFrame
 agent = create_pandas_dataframe_agent(llm, df, verbose=True, allow_dangerous_code=True)

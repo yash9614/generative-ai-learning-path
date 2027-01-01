@@ -1,5 +1,5 @@
 """Adapted from Codebasics langgraph-crash-course 6_memory.ipynb
-Persistent conversation memory using MemorySaver and thread_id.
+Conversation memory across turns using InMemorySaver and thread_id (lost when the process exits).
 """
 import os
 from typing import Annotated
@@ -7,7 +7,7 @@ from typing_extensions import TypedDict
 
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
 
@@ -18,7 +18,7 @@ class State(TypedDict):
     messages: Annotated[list, add_messages]
 
 
-model_name = os.getenv("LANGGRAPH_MODEL", "groq:llama-3.3-70b-versatile")
+model_name = os.getenv("LANGGRAPH_MODEL", "groq:openai/gpt-oss-120b")
 llm = init_chat_model(model_name, temperature=0)
 
 
@@ -26,7 +26,7 @@ def chatbot(state: State):
     return {"messages": [llm.invoke(state["messages"])]}
 
 
-memory = MemorySaver()
+memory = InMemorySaver()
 builder = StateGraph(State)
 builder.add_node("chatbot", chatbot)
 builder.add_edge(START, "chatbot")

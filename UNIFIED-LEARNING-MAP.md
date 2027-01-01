@@ -104,8 +104,8 @@ Complete in order. Full details in [MUST-DO-PROJECTS.md](MUST-DO-PROJECTS.md).
 
 | # | Project | Skills | Direct Links to Start |
 |---|---------|--------|-----------------------|
-| 1 | Stateful Chatbot with Memory | Memory, session isolation, LCEL | Stage 02 `chatbots-with-memory.ipynb` · [campusx 9_basic_chatbot](https://github.com/campusx-official/langgraph-tutorials/blob/main/9_basic_chatbot.ipynb) |
-| 2 | LangGraph Tool-Calling Agent | Tools, conditional edges, ReAct | Stage 04 `langgraph-chatbot-with-tools.ipynb` · [campusx 11_tools](https://github.com/campusx-official/langgraph-tutorials/blob/main/11_tools.ipynb) · [chatbot-in-langgraph](https://github.com/campusx-official/chatbot-in-langgraph) |
+| 1 | Stateful Chatbot with Memory | Memory, session isolation, LCEL | Stage 02 [chatbots-with-memory.ipynb](02-LangChain-Basics/chatbots-with-memory.ipynb) · [campusx 9_basic_chatbot](https://github.com/campusx-official/langgraph-tutorials/blob/main/9_basic_chatbot.ipynb) |
+| 2 | LangGraph Tool-Calling Agent | Tools, conditional edges, ReAct | Stage 04 [langgraph-chatbot-with-tools.ipynb](04-Agents-and-LangGraph/langgraph-chatbot-with-tools.ipynb) · [campusx 11_tools](https://github.com/campusx-official/langgraph-tutorials/blob/main/11_tools.ipynb) · [chatbot-in-langgraph](https://github.com/campusx-official/chatbot-in-langgraph) |
 | 3 | Conversational / Production RAG | Hybrid search, rerank, eval, citations | Stage 03 + [PRODUCTION-RAG-GUIDE.md](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md) · [sunnysavita Generative-AI-Indepth](https://github.com/sunnysavita10/Generative-AI-Indepth-Basic-to-Advance) · [campusx 13_rag](https://github.com/campusx-official/langgraph-tutorials/blob/main/13_rag.ipynb) |
 | 4 | LangGraph + Vector Store Routing | Conditional routing + RAG | Stage 04 routing examples · CampusX workflows |
 | 5 | Chat with SQL | Structured data tools | Stage 05 · CampusX practical projects |
@@ -141,7 +141,7 @@ uv run jupyter lab
 
 - Prefer `uv`.
 - Never hardcode keys.
-- Start with cheaper models (`gpt-4o-mini`).
+- Start with cheaper models (`gpt-6-luna` or `openai/gpt-oss-20b` on Groq).
 - Enable LangSmith tracing early for agents and RAG.
 
 ---

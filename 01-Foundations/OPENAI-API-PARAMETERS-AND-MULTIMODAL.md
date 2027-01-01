@@ -16,11 +16,14 @@
 from dotenv import load_dotenv
 from openai import OpenAI
 
+import os
 load_dotenv()
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Hello, how are you?"},
@@ -57,19 +60,24 @@ messages = [
 | `response_format` | JSON mode / structured outputs | Machine-readable output |
 
 ```python
+import os
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     messages=[{"role": "user", "content": "What is Python?"}],
     temperature=0.6,
-    max_tokens=25,     # output may be cut off mid-sentence
+    max_completion_tokens=25,     # output may be cut off mid-sentence
     n=3,               # three candidate answers
+    reasoning_effort="none",
 )
 for choice in response.choices:
     print("-", choice.message.content)
-print(response.choices[0].finish_reason)   # "stop" or "length" (hit max_tokens)
+print(response.choices[0].finish_reason)   # "stop" or "length" (hit the token limit)
 ```
 
 **Gotchas**
+- `gpt-6-luna` reasons by default. Set `reasoning_effort="none"` when you use `temperature` or `top_p`, or when calling tools through Chat Completions; otherwise remove those sampling parameters. For reasoning together with tools, use the Responses API.
 - `temperature=0` is *mostly* deterministic but not guaranteed identical across runs/infrastructure.
 - If `finish_reason == "length"`, the answer was truncated by the token limit.
 - Output tokens are billed too — set sensible limits.
@@ -107,6 +115,9 @@ Modern equivalent with `tools` (supports parallel calls):
 
 ```python
 import json
+import os
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
 def get_current_weather(location: str):
     # In production this would call a real weather API (keep its key in .env)
@@ -128,7 +139,7 @@ tools = [{
 }]
 
 messages = [{"role": "user", "content": "What is the temperature of Bangalore?"}]
-first = client.chat.completions.create(model="gpt-4o-mini", messages=messages, tools=tools)
+first = client.chat.completions.create(model=OPENAI_MODEL, messages=messages, tools=tools, reasoning_effort="none")
 msg = first.choices[0].message
 
 if msg.tool_calls:
@@ -137,7 +148,7 @@ if msg.tool_calls:
         args = json.loads(call.function.arguments)          # use json.loads, never eval()
         result = get_current_weather(**args)
         messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
-    second = client.chat.completions.create(model="gpt-4o-mini", messages=messages, tools=tools)
+    second = client.chat.completions.create(model=OPENAI_MODEL, messages=messages, tools=tools, reasoning_effort="none")
     print(second.choices[0].message.content)
 else:
     print(msg.content)
@@ -151,33 +162,35 @@ See also the from-scratch agent loop in [COT-TOOL-AGENT.md](../04-Agents-and-Lan
 
 ## 5. Audio — Whisper Transcription & Translation
 
-The reference `Audio-transilation` app (Flask) takes an uploaded audio file and a target language:
-1. **Whisper translation** converts the audio into **English** text (`translate` always outputs English; `transcribe` keeps the original language).
-2. A chat model translates that English text into the chosen target language.
+The historical reference `Audio-transilation` app (Flask) takes an uploaded audio file and a target language. It used `whisper-1` to translate audio into English, then used a chat model to translate that text into the chosen language. Whisper's translation endpoint and `whisper-1` are deprecated (shutdown February 26, 2027). Now transcribe the recording in its original language and let a chat model translate the text directly.
 
 ```python
 from openai import OpenAI
+import os
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 client = OpenAI()
 
-# Speech -> English text
+# Speech -> text in the original language
 with open("recording.mp3", "rb") as audio_file:
-    transcript = client.audio.translations.create(model="whisper-1", file=audio_file)
+    transcript = client.audio.transcriptions.create(model="gpt-transcribe", file=audio_file)
 
-# English text -> target language
+# Transcript -> target language
 target_language = "Hindi"
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model=OPENAI_MODEL,
     messages=[
-        {"role": "system", "content": f"You will be given a sentence in English; translate it into {target_language}."},
+        {"role": "system", "content": f"Translate the given text into {target_language}."},
         {"role": "user", "content": transcript.text},
     ],
     temperature=0,
-    max_tokens=256,
+    max_completion_tokens=256,
+    reasoning_effort="none",
 )
 print(response.choices[0].message.content)
 ```
 
-For speech-to-text in the original language use `client.audio.transcriptions.create(model="whisper-1", file=...)`. Newer transcription/TTS models also exist; for text-to-speech see [Voice Agents](../05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md).
+For live translation during a conversation, OpenAI offers the Realtime translation API with `gpt-realtime-translate`. For text-to-speech see [Voice Agents](../05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md).
 
 **Gotchas:** the reference Flask app saves the upload under its own filename but always reads `static/Recording.mp3` — use the saved path. Validate file type/size for uploads.
 
@@ -188,22 +201,28 @@ For speech-to-text in the original language use `client.audio.transcriptions.cre
 The reference `DALLE-demo` (Flask) exposes `/generateimages/<prompt>` and requests several images.
 
 ```python
+import base64
+import os
+
 response = client.images.generate(
-    model="gpt-image-1",     # DALL·E models are being retired; check current availability
+    model=os.getenv("OPENAI_IMAGE_MODEL", "gpt-image-2.6-flare"),
     prompt="A cozy library inside a treehouse, watercolor style",
     n=1,
     size="1024x1024",
 )
+assert response.data and response.data[0].b64_json
+with open("library.png", "wb") as f:
+    f.write(base64.b64decode(response.data[0].b64_json))
 ```
 
-Image models return URLs or base64 data depending on the model. Watch content policies, cost per image, and size options. Always check the provider docs for currently available image models.
+GPT Image models return base64-encoded image data. Watch content policies, cost per image, and size options. Always check the provider docs for currently available image models.
 
 ---
 
 ## Practice Checklist
 - [ ] Call chat completions with different `temperature`, `max_tokens`, and `n`; inspect `finish_reason`.
 - [ ] Implement modern tool calling with a weather function using `json.loads`.
-- [ ] Translate an audio clip to English with Whisper, then to another language with a chat model.
+- [ ] Transcribe an audio clip, then translate the text into another language with a chat model.
 - [ ] Generate an image from a prompt.
 
 ## Important Questions

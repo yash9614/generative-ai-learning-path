@@ -161,7 +161,7 @@ Retrieval tools are created per source. The hierarchical example uses `PythonREP
 | **Retrieval relevance** | Retrieved documents vs question | No |
 | **Concision** (chatbot) | Output length < 2× reference length | Yes |
 
-The RAG graders use structured output schemas with an `explanation` field **before** the verdict, so the judge reasons before grading. Comparing experiments (for example `gpt-4o-mini` vs `gpt-4-turbo`) on the same dataset shows which configuration performs better.
+The RAG graders use structured output schemas with an `explanation` field **before** the verdict, so the judge reasons before grading. Comparing experiments (for example `gpt-6-luna` vs `gpt-6.2-sol`) on the same dataset shows which configuration performs better.
 
 `3-Debugging/` contains a `langgraph.json` that registers a graph (`openai_agent.py:agent`) for LangGraph tooling, with keys loaded from `.env`.
 

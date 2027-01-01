@@ -303,7 +303,7 @@ Model line-ups change monthly; treat this as orientation, not a ranking. Always 
 | Qwen3 / Qwen3-Next / Qwen3.5 → Qwen3.8, Qwen4 | Alibaba | Many sizes; hybrid linear attention in Next/3.5; strong multilingual and coding models; smaller dense models suit local use |
 | gpt-oss-120b / 20b | OpenAI | Open-weight MoE reasoning models released in MXFP4; available on Groq |
 | Gemma 3 / Gemma 4 | Google | Open models incl. small edge sizes; multimodal; Gemma 4 includes "thinking" variants |
-| Llama 3.x / Llama 4 | Meta | Widely supported; Llama 3.1 8B and 3.3 70B are served on Groq |
+| Llama 3.x / Llama 4 | Meta | Widely supported by local and hosted runtimes; on Groq, Llama 3.1 8B and 3.3 70B are now enterprise-only |
 | GLM-4.x / GLM-5.x | Zhipu AI | Strong open-weight MoE models in 2026 leaderboards |
 | Kimi K2.x / K3 | Moonshot AI | Large open-weight MoE models focused on agentic/coding use |
 | MiniMax M2.x / M3 | MiniMax | Open-weight models; M2.7 appears on Groq's preview list |
@@ -313,7 +313,7 @@ Model line-ups change monthly; treat this as orientation, not a ranking. Always 
 
 | Option | Best for |
 |--------|----------|
-| Groq API (free tier, rate-limited) | Fast hosted inference of open-weight models such as `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `llama-3.3-70b-versatile` |
+| Groq API (free tier, rate-limited) | Fast hosted inference of open-weight models such as `openai/gpt-oss-20b`, `openai/gpt-oss-120b` |
 | Hugging Face Hub + Inference Providers | Trying many open models, downloading weights, Spaces demos |
 | Ollama / llama.cpp (GGUF) | Private local use on a laptop |
 | vLLM / SGLang | High-throughput self-hosted serving on GPUs (see [Modern Inference & Serving](../05-Advanced-Projects/MODERN-INFERENCE-AND-SERVING.md)) |

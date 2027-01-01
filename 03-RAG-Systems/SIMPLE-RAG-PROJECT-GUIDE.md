@@ -99,6 +99,8 @@ from langchain_core.runnables import RunnablePassthrough
 
 load_dotenv()  # expects OPENAI_API_KEY in .env
 
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
 # ---------- 1. Load and split ----------
 loader = PyPDFLoader("policy.pdf")
 docs = loader.load()
@@ -131,7 +133,7 @@ Context:
 Question: {question}
 """)
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=OPENAI_MODEL, temperature=0, reasoning_effort="none")
 
 def format_docs(docs):
     return "\n\n".join(

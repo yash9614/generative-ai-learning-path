@@ -131,8 +131,11 @@ Modern configuration uses `Settings` instead of the older `ServiceContext`:
 from llama_index.core import Settings, VectorStoreIndex, SimpleDirectoryReader
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.llms.openai import OpenAI
+import os
 
-Settings.llm = OpenAI(model="gpt-4o-mini", temperature=0)
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
+Settings.llm = OpenAI(model=OPENAI_MODEL, reasoning_effort="none", additional_kwargs={"temperature": 0})
 Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-base-en-v1.5")
 Settings.chunk_size = 1024
 Settings.chunk_overlap = 20

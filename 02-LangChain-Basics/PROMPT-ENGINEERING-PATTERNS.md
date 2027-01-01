@@ -27,9 +27,11 @@ import os
 
 load_dotenv()
 
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
 client = OpenAI(
-    api_key=os.getenv("GEMINI_API_KEY"),
-    base_url="https://generativelanguage.googleapis.com/v1beta/",
+    api_key=(os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")),
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
 
 # Zero-shot: the instruction alone defines the behaviour
@@ -39,7 +41,7 @@ SYSTEM_PROMPT = (
 )
 
 response = client.chat.completions.create(
-    model="gemini-2.5-flash",
+    model=GEMINI_MODEL,
     messages=[
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": "Hey, can you write Python code to translate the word hello to Hindi?"},
@@ -61,6 +63,9 @@ print(response.choices[0].message.content)
 Add **examples of inputs and expected outputs** so the model copies the format and decision rules.
 
 ```python
+import os
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
 SYSTEM_PROMPT = """
 You should only answer coding-related questions. Do not answer anything else.
 Your name is Alexa. If the user asks something other than coding, just say sorry.
@@ -83,7 +88,7 @@ A: {{ "code": "def add(a, b):\n    return a + b", "isCodingQuestion": true }}
 """
 
 response = client.chat.completions.create(
-    model="gemini-2.5-flash",
+    model=GEMINI_MODEL,
     response_format={"type": "json_object"},   # JSON mode
     messages=[
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -111,7 +116,10 @@ import json
 from dotenv import load_dotenv
 from openai import OpenAI
 
+import os
 load_dotenv()
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 client = OpenAI()
 
 SYSTEM_PROMPT = """
@@ -145,7 +153,7 @@ messages.append({"role": "user", "content": input("Ask: ")})
 MAX_STEPS = 20
 for _ in range(MAX_STEPS):
     response = client.chat.completions.create(
-        model="gpt-4o",
+        model=OPENAI_MODEL,
         response_format={"type": "json_object"},
         messages=messages,
     )

@@ -29,7 +29,7 @@ Clean, progressive, runnable notebooks that map well to Stage 4:
 3. Adapt the HITL pattern to your own tools (the stock-buying example is a good starting point).
 4. Then deepen with the LangGraph mechanics notes in this path and the agentic path.
 
-**Adapted clean examples** (keys from environment, Groq-friendly where possible) live in [`examples/codebasics-companions/langgraph/`](../../examples/codebasics-companions/langgraph/):
+**Adapted clean examples** (keys from environment, Groq-friendly where possible) live in [`examples/codebasics-companions/langgraph/`](../examples/codebasics-companions/langgraph/):
 
 - `01_simple_graph.py`
 - `02_conditional_edges.py`
@@ -66,7 +66,7 @@ Simple FastMCP server + client that exposes:
 1. Complete the exercise (or study the solution).
 2. Then move to the industrial MCP practices and production patterns in the agentic-ai-learning-path (`07-mcp-integration/`).
 
-An adapted starter (stdio server + client) is included in [`examples/codebasics-companions/mcp/`](../../examples/codebasics-companions/mcp/).
+An adapted starter (stdio server + client) is included in [`examples/codebasics-companions/mcp/`](../examples/codebasics-companions/mcp/).
 
 ---
 
@@ -85,8 +85,8 @@ High-signal project shapes from the Codebasics materials:
 - Use the domain framing and tool design from HR Assist or Travel Assistant when building the priority projects in the agentic path (support-ticket triage) or your own portfolio pieces.
 - Prefer LangGraph + FastAPI + Docker + evaluation over pure notebook demos for final projects.
 - Simplified skeletons:
-  - HR Assist: [`examples/codebasics-companions/hr-assist-skeleton/`](../../examples/codebasics-companions/hr-assist-skeleton/) (MCP server + agent outline)
-  - Travel Assistant: [`examples/codebasics-companions/travel-assistant-skeleton/`](../../examples/codebasics-companions/travel-assistant-skeleton/)
+  - HR Assist: [`examples/codebasics-companions/hr-assist-skeleton/`](../examples/codebasics-companions/hr-assist-skeleton/) (MCP server + agent outline)
+  - Travel Assistant: [`examples/codebasics-companions/travel-assistant-skeleton/`](../examples/codebasics-companions/travel-assistant-skeleton/)
 
 ---
 

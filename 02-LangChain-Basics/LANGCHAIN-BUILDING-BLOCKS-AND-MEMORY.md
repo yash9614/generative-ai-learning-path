@@ -14,8 +14,11 @@
 
 ```python
 from langchain.chat_models import init_chat_model
+import os
 
-llm = init_chat_model("gpt-4o-mini", model_provider="openai", temperature=0.9)
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
+llm = init_chat_model(OPENAI_MODEL, model_provider="openai", temperature=0.9, reasoning_effort="none")
 print(llm.invoke("What would be a good company name for a company that makes colorful socks?").content)
 ```
 
@@ -101,8 +104,11 @@ The reference uses `initialize_agent(..., agent=AgentType.ZERO_SHOT_REACT_DESCRI
 
 ```python
 from langchain.agents import create_agent   # API names vary by LangChain version
+import os
 
-agent = create_agent(model="openai:gpt-4o-mini", tools=[...])
+AGENT_MODEL = "openai:" + os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
+agent = create_agent(model=AGENT_MODEL, tools=[...])
 agent.invoke({"messages": [{"role": "user", "content": "What was the GDP of the US in 2024?"}]})
 ```
 

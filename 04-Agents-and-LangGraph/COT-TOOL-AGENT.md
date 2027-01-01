@@ -55,7 +55,10 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel, Field
 
+import os
 load_dotenv()
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 client = OpenAI()
 
 def get_weather(city: str):
@@ -110,7 +113,7 @@ while True:
 
     for _ in range(MAX_STEPS):
         response = client.chat.completions.parse(
-            model="gpt-4o",
+            model=OPENAI_MODEL,
             response_format=AgentStep,          # structured output via Pydantic
             messages=messages,
         )

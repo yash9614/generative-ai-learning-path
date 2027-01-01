@@ -24,6 +24,7 @@ import csv
 import json
 import threading
 import uuid
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -31,6 +32,7 @@ from fastapi import BackgroundTasks, FastAPI, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
 load_dotenv()
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")  # override in .env
 
 BASE = Path(__file__).resolve().parent
 UPLOAD_DIR = BASE / "uploads"
@@ -115,7 +117,7 @@ def run_pipeline(job_id: str, pdf_path: Path) -> None:
         big_chunks = RecursiveCharacterTextSplitter(chunk_size=12000, chunk_overlap=500).split_documents(pages)
         small_chunks = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150).split_documents(pages)
 
-        llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.3)
+        llm = ChatOpenAI(model=OPENAI_MODEL, temperature=0.3, reasoning_effort="none")
         q_prompt = ChatPromptTemplate.from_template(QUESTION_PROMPT)
 
         questions: list[str] = []

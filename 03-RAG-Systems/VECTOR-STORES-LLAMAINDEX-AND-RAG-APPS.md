@@ -91,6 +91,9 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda, RunnableParallel, RunnablePassthrough
 from langchain_groq import ChatGroq   # or: from langchain_openai import ChatOpenAI
+import os
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
 system_prompt = (
     "You are an assistant for question-answering tasks. "
@@ -101,7 +104,7 @@ system_prompt = (
 )
 prompt = ChatPromptTemplate.from_messages([("system", system_prompt), ("human", "{input}")])
 
-llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.3)   # OpenAI alternative: ChatOpenAI(model="gpt-4o-mini", ...)
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.3)   # OpenAI alternative: ChatOpenAI(model=OPENAI_MODEL, ...)
 
 def format_docs(docs):
     """'Stuff' all retrieved docs into one context string."""
@@ -127,7 +130,7 @@ print(response["context"])   # retrieved documents
 - Other combine strategies for many/large docs: **map-reduce**, **refine**, **map-rerank** (more LLM calls).
 
 ### Provider swap: Gemini
-`RAG-gemini` keeps the same chain but uses `GoogleGenerativeAIEmbeddings(model="models/embedding-001")` and `ChatGoogleGenerativeAI(model="gemini-1.5-pro")` with `GOOGLE_API_KEY` in `.env` — a good example of swapping providers.
+`RAG-gemini` keeps the same chain but uses `GoogleGenerativeAIEmbeddings(model="models/embedding-001")` and `ChatGoogleGenerativeAI(model="gemini-1.5-pro")` with `GOOGLE_API_KEY` in `.env` — a good example of swapping providers. These are the historical models of the original demo and have been shut down; use `gemini-embedding-2` and `gemini-3.5-flash-lite` (omit `temperature`) today.
 
 ---
 

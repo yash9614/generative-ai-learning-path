@@ -1,6 +1,6 @@
 """Adapted from Codebasics langgraph-crash-course 8_HITL.py
 Human-in-the-loop approval for a sensitive tool (stock purchase).
-Uses interrupt() + Command(resume=...) + MemorySaver.
+Uses interrupt() + Command(resume=...) + InMemorySaver.
 """
 import os
 from typing import Annotated
@@ -9,7 +9,7 @@ from typing_extensions import TypedDict
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 from langchain_core.tools import tool
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -40,7 +40,7 @@ def buy_stocks(symbol: str, quantity: int, total_price: float) -> str:
 tools = [get_stock_price, buy_stocks]
 
 # Prefer Groq if available; fall back to OpenAI or the model set in env
-model_name = os.getenv("LANGGRAPH_MODEL", "groq:llama-3.3-70b-versatile")
+model_name = os.getenv("LANGGRAPH_MODEL", "groq:openai/gpt-oss-120b")
 llm = init_chat_model(model_name, temperature=0)
 llm_with_tools = llm.bind_tools(tools)
 
@@ -50,7 +50,7 @@ def chatbot_node(state: State):
     return {"messages": [msg]}
 
 
-memory = MemorySaver()
+memory = InMemorySaver()
 builder = StateGraph(State)
 builder.add_node("chatbot", chatbot_node)
 builder.add_node("tools", ToolNode(tools))

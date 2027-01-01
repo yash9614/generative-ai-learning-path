@@ -36,9 +36,12 @@ from langgraph.graph.message import add_messages
 from langgraph.graph import StateGraph, START, END
 from langchain.chat_models import init_chat_model
 
+import os
 load_dotenv()
 
-llm = init_chat_model(model="gpt-4.1-mini", model_provider="openai")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
+llm = init_chat_model(model=OPENAI_MODEL, model_provider="openai")
 
 class State(TypedDict):
     messages: Annotated[list, add_messages]
@@ -90,9 +93,13 @@ from typing_extensions import TypedDict
 from typing import Optional, Literal
 from langgraph.graph import StateGraph, START, END
 from langchain.chat_models import init_chat_model
+import os
 
-small_llm = init_chat_model("gpt-4.1-mini", model_provider="openai")
-big_llm = init_chat_model("gpt-4.1", model_provider="openai")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+OPENAI_LARGE_MODEL = os.getenv("OPENAI_LARGE_MODEL", "gpt-6.2-sol")
+
+small_llm = init_chat_model(OPENAI_MODEL, model_provider="openai", reasoning_effort="none")
+big_llm = init_chat_model(OPENAI_LARGE_MODEL, model_provider="openai", use_responses_api=True)
 
 class State(TypedDict):
     user_query: str
@@ -172,7 +179,9 @@ from langgraph.graph import StateGraph, START, END
 from langchain.chat_models import init_chat_model
 from langgraph.checkpoint.mongodb import MongoDBSaver
 
-llm = init_chat_model(model="gpt-4.1-mini", model_provider="openai")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
+llm = init_chat_model(model=OPENAI_MODEL, model_provider="openai")
 
 class State(TypedDict):
     messages: Annotated[list, add_messages]

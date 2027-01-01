@@ -37,7 +37,7 @@ Use `uv` for environments (preferred over plain venv in the course).
 **Important questions:** [IMPORTANT-QUESTIONS.md → LangChain & Memory](../IMPORTANT-QUESTIONS.md#9-langchain-building-blocks-chains--memory-types)
 
 ## Must-Do Notebook
-- `chatbots-with-memory.ipynb` — Complete this first.
+- [chatbots-with-memory.ipynb](chatbots-with-memory.ipynb) — Complete this first.
 
 ## What you should be able to do after this section
 - Build a chatbot that remembers previous messages within a session.

@@ -117,12 +117,15 @@ async def main(message: cl.Message):
 # src/llm.py
 from openai import OpenAI
 from src.prompt import system_instruction
+import os
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
 client = OpenAI()
 messages = [{"role": "system", "content": system_instruction}]
 
-def ask_order(messages, model="gpt-4o-mini", temperature=0):
-    response = client.chat.completions.create(model=model, messages=messages, temperature=temperature)
+def ask_order(messages, model=OPENAI_MODEL, temperature=0):
+    response = client.chat.completions.create(model=model, messages=messages, temperature=temperature, reasoning_effort="none")
     return response.choices[0].message.content
 ```
 
@@ -148,13 +151,16 @@ any text → send to chat model → reply
 ```
 
 ```python
+import os
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
 # Conceptual flow (modern aiogram 3.x uses Router + Dispatcher.start_polling)
 history_by_chat = {}   # per chat_id history
 
 async def chatgpt(message):
     history = history_by_chat.setdefault(message.chat.id, [])
     history.append({"role": "user", "content": message.text})
-    response = client.chat.completions.create(model="gpt-4o-mini", messages=history)
+    response = client.chat.completions.create(model=OPENAI_MODEL, messages=history)
     reply = response.choices[0].message.content
     history.append({"role": "assistant", "content": reply})
     await bot.send_message(chat_id=message.chat.id, text=reply)
@@ -243,6 +249,9 @@ async def save_pdf(pdf_file: UploadFile = File(...)):
 ```python
 import chainlit as cl
 from openai import AsyncOpenAI
+import os
+
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
 client = AsyncOpenAI()
 
@@ -255,7 +264,7 @@ async def start():
 async def main(message: cl.Message):
     messages = cl.user_session.get("messages")
     messages.append({"role": "user", "content": message.content})
-    response = await client.chat.completions.create(model="gpt-4o-mini", messages=messages, temperature=0)
+    response = await client.chat.completions.create(model=OPENAI_MODEL, messages=messages, temperature=0, reasoning_effort="none")
     reply = response.choices[0].message.content
     messages.append({"role": "assistant", "content": reply})
     cl.user_session.set("messages", messages)

@@ -83,6 +83,8 @@ Both apps share the same LCEL skeleton: loader → `RecursiveCharacterTextSplitt
 | Env key | `OPENAI_API_KEY` | `GOOGLE_API_KEY` |
 | Package | `langchain-openai` | `langchain-google-genai` |
 
+Historical note: the table shows the models used by the original reference apps. Google has since shut down `gemini-1.5-pro` and `embedding-001`; for a new version use `gemini-3.5-flash-lite` (without `temperature`) and `gemini-embedding-2`, and rebuild the vector store.
+
 Lessons:
 
 - **Provider swap is mostly embeddings + LLM + key.** Keep the chain, prompt and vector store the same.
@@ -121,6 +123,8 @@ from pathlib import Path
 from flask import Flask, request, jsonify
 from openai import OpenAI
 
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024   # reject oversized uploads
 client = OpenAI()                                    # reads OPENAI_API_KEY
@@ -138,11 +142,11 @@ def translate():
     file.save(path)
     try:
         with open(path, "rb") as audio:
-            english = client.audio.translations.create(model="whisper-1", file=audio).text
+            transcript = client.audio.transcriptions.create(model="gpt-transcribe", file=audio).text
         reply = client.chat.completions.create(
-            model="gpt-4o-mini", temperature=0,
+            model=OPENAI_MODEL, temperature=0,
             messages=[{"role": "system", "content": f"Translate into {language}."},
-                      {"role": "user", "content": english}],
+                      {"role": "user", "content": transcript}], reasoning_effort="none",
         )
         return jsonify(text=reply.choices[0].message.content)
     finally:

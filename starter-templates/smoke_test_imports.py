@@ -53,11 +53,21 @@ EXTRA_PACKAGES = {
     "mcp": ["mcp", "langchain-mcp-adapters"],
     "eval": ["ragas"],
     "parsing": ["pymupdf", "pdfplumber"],
-    "multimodal": ["qdrant-client", "sentence-transformers"],
+    "multimodal": ["qdrant-client", "langchain-qdrant", "sentence-transformers"],
+    "gemini": ["google-genai", "langchain-google-genai"],
+    "integrations": ["langchain-experimental", "mem0ai", "llama-index-embeddings-huggingface", "langgraph-checkpoint-mongodb"],
+    "queues": ["redis", "rq"],
+    "local": ["ollama"],
+    "voice": ["SpeechRecognition", "websockets"],
+    "web": ["streamlit", "flask"],
     "finetune": ["torch", "transformers", "datasets", "peft", "trl", "bitsandbytes", "accelerate"],
 }
 IMPORT_NAME = {"faiss-cpu": "faiss", "openai-agents": "agents",
-               "sentence-transformers": "sentence_transformers"}
+               "sentence-transformers": "sentence_transformers",
+               "google-genai": "google.genai", "mem0ai": "mem0",
+               "llama-index-embeddings-huggingface": "llama_index.embeddings.huggingface",
+               "langgraph-checkpoint-mongodb": "langgraph.checkpoint.mongodb",
+               "SpeechRecognition": "speech_recognition"}
 
 
 def missing_module(err: str) -> str | None:
@@ -181,9 +191,15 @@ def main() -> int:
         record("FAIL", "deployment/rag_api.py: compiles", str(e))
 
     print("\nExtras available:")
+
+    def installed(d):
+        try:
+            return importlib.util.find_spec(IMPORT_NAME.get(d, d.replace("-", "_"))) is not None
+        except ModuleNotFoundError:
+            return False
+
     for extra, dists in EXTRA_PACKAGES.items():
-        missing = [d for d in dists
-                   if importlib.util.find_spec(IMPORT_NAME.get(d, d.replace("-", "_"))) is None]
+        missing = [d for d in dists if not installed(d)]
         if missing:
             print(f"  {extra}: not installed ({', '.join(missing)}) -> uv sync --extra {extra}")
         else:

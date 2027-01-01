@@ -56,8 +56,8 @@ Adapted from the `full-stack-ai-with-python` reference (`langraph_learn`, `weath
 
 ## Must-Do Notebooks
 
-1. `getting-started-langgraph.ipynb`
-2. `langgraph-chatbot-with-tools.ipynb` ← Highest priority
+1. [getting-started-langgraph.ipynb](getting-started-langgraph.ipynb)
+2. [langgraph-chatbot-with-tools.ipynb](langgraph-chatbot-with-tools.ipynb) ← Highest priority
 3. Codebasics LangGraph crash course (1–5 + HITL) via [CODEBASICS-PRACTICAL-COMPANIONS.md](CODEBASICS-PRACTICAL-COMPANIONS.md)
 
 ## What you should be able to do
