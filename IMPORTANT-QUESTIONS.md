@@ -11,21 +11,21 @@ A master question bank for this learning path, organised by stage. Sections 1–
 
 | Section | Stage material |
 |---------|----------------|
-| [1. Foundations](#1-foundations-tokenization-llm-apis-multimodal) | [01-Foundations](01-Foundations/README.md) · [Tokenization & LLM APIs](01-Foundations/TOKENIZATION-AND-LLM-APIS.md) · GenAI concepts and ethics (Q8–Q12) |
-| [2. Prompt Engineering & Structured Outputs](#2-prompt-engineering--structured-outputs) | [02-LangChain-Basics](02-LangChain-Basics/README.md) · [Prompt Patterns](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md) · Bulk content generation (Q9) |
-| [3. RAG Systems & Queued RAG](#3-rag-systems--queued-rag) | [03-RAG-Systems](03-RAG-Systems/README.md) · [Qdrant RAG & Async Queue](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md) · [Production RAG Guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md) · Long-document Q&A (Q12) |
-| [4. Agents & LangGraph](#4-agents--langgraph) | [04-Agents-and-LangGraph](04-Agents-and-LangGraph/README.md) · [LangGraph Workflows](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) · [CoT Tool Agent](04-Agents-and-LangGraph/COT-TOOL-AGENT.md) · [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) (Q13–Q14) |
+| [1. Foundations](#1-foundations-tokenization-llm-apis-multimodal) | [01-Foundations](01-Foundations/README.md) · [Tokenization & LLM APIs](01-Foundations/TOKENIZATION-AND-LLM-APIS.md) · GenAI concepts and ethics (Q8–Q12) · GenAI concepts and follow-ups (Q13–Q18) |
+| [2. Prompt Engineering & Structured Outputs](#2-prompt-engineering--structured-outputs) | [02-LangChain-Basics](02-LangChain-Basics/README.md) · [Prompt Patterns](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md) · Bulk content generation (Q9) · Prompting follow-ups (Q10–Q11) |
+| [3. RAG Systems & Queued RAG](#3-rag-systems--queued-rag) | [03-RAG-Systems](03-RAG-Systems/README.md) · [Qdrant RAG & Async Queue](03-RAG-Systems/QDRANT-RAG-AND-ASYNC-QUEUE.md) · [Production RAG Guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md) · Long-document Q&A (Q12) · RAG follow-ups (Q13–Q16) |
+| [4. Agents & LangGraph](#4-agents--langgraph) | [04-Agents-and-LangGraph](04-Agents-and-LangGraph/README.md) · [LangGraph Workflows](04-Agents-and-LangGraph/LANGGRAPH-WORKFLOWS-CHECKPOINTING.md) · [CoT Tool Agent](04-Agents-and-LangGraph/COT-TOOL-AGENT.md) · [MCP & A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md) (Q13–Q14) · Agent and MCP follow-ups (Q15–Q22) |
 | [5. Memory-Enabled Agents](#5-memory-enabled-agents) | [Memory Agent with mem0](04-Agents-and-LangGraph/MEMORY-AGENT-MEM0.md) |
 | [6. Voice Agents & Full-Stack Serving](#6-voice-agents--full-stack-serving) | [05-Advanced-Projects](05-Advanced-Projects/README.md) · [Voice & Local LLM Serving](05-Advanced-Projects/VOICE-AGENTS-AND-LOCAL-LLM-SERVING.md) |
 | [7. Hugging Face & Fine-Tuning](#7-hugging-face--fine-tuning) | [06-Fine-tuning-HuggingFace](06-Fine-tuning-HuggingFace/README.md) · [HF Pipeline Basics](06-Fine-tuning-HuggingFace/HF-PIPELINE-BASICS.md) |
-| [8. Full-Stack AI System Design](#8-full-stack-ai-system-design-rapid-fire) | Across stages · Rule-based vs LLM bots, adaptable platforms (Q7–Q8) |
-| [9. LangChain Building Blocks, Chains & Memory Types](#9-langchain-building-blocks-chains--memory-types) | [LangChain Building Blocks & Memory](02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md) |
-| [10. Vector Stores, LlamaIndex & RAG Apps](#10-vector-stores-llamaindex--rag-apps) | [Vector Stores, LlamaIndex & RAG Apps](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md) |
+| [8. Full-Stack AI System Design](#8-full-stack-ai-system-design-rapid-fire) | Across stages · Rule-based vs LLM bots, adaptable platforms (Q7–Q8) · Evaluation and support follow-ups (Q9–Q11) |
+| [9. LangChain Building Blocks, Chains & Memory Types](#9-langchain-building-blocks-chains--memory-types) | [LangChain Building Blocks & Memory](02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md) · Testing LangChain chains (Q10) |
+| [10. Vector Stores, LlamaIndex & RAG Apps](#10-vector-stores-llamaindex--rag-apps) | [Vector Stores, LlamaIndex & RAG Apps](03-RAG-Systems/VECTOR-STORES-LLAMAINDEX-AND-RAG-APPS.md) · Vector search recall and database choice (Q13–Q14) |
 | [11. GenAI App Projects & Deployment Patterns](#11-genai-app-projects--deployment-patterns) | [GenAI App Projects](05-Advanced-Projects/GENAI-APP-PROJECTS.md) · [DataFrame Agents](04-Agents-and-LangGraph/DATAFRAME-AGENTS.md) |
-| [12. Open Models, Quantization & Fine-Tuning](#12-open-models-quantization--fine-tuning) | [Open Models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) · [QLoRA & Classification](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) · Choosing a fine-tuning method (Q14) |
+| [12. Open Models, Quantization & Fine-Tuning](#12-open-models-quantization--fine-tuning) | [Open Models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md) · [QLoRA & Classification](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md) · Choosing a fine-tuning method (Q14) · Decoding and fine-tuning follow-ups (Q15–Q20) |
 | [13. Spot the Bug & Production Debugging Scenarios](#13-spot-the-bug--production-debugging-scenarios) | Reference notebooks & apps across all stages |
-| [14. Deep-Dive Follow-ups (Iteration 2)](#14-deep-dive-follow-ups-iteration-2) | [Vector DB & LlamaIndex Deep Dive](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) |
-| [16. LangChain 1.0, Runnables, Retrieval & Agents (Cross-Repo)](#16-langchain-10-runnables-retrieval--agents-cross-repo) | [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) |
+| [14. Deep-Dive Follow-ups (Iteration 2)](#14-deep-dive-follow-ups-iteration-2) | [Vector DB & LlamaIndex Deep Dive](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md) · [Cheat Sheet](CHEATSHEET-AND-DECISION-MATRICES.md) · Similarity follow-ups (Q15–Q16) |
+| [16. LangChain 1.0, Runnables, Retrieval & Agents (Cross-Repo)](#16-langchain-10-runnables-retrieval--agents-cross-repo) | [LangChain 1.0 Runnables](02-LangChain-Basics/LANGCHAIN-1-RUNNABLES-LOADERS-AND-SPLITTERS.md) · [Retrieval Patterns](03-RAG-Systems/LANGCHAIN-RETRIEVAL-PATTERNS.md) · [Agents & Middleware](04-Agents-and-LangGraph/LANGCHAIN-AGENTS-MIDDLEWARE-AND-DEEP-AGENTS.md) · Filtered search troubleshooting (L37) |
 | [17. LangChain Spot the Bug Scenarios (Cross-Repo)](#17-langchain-spot-the-bug-scenarios-cross-repo) | Same guides (S25–S38) |
 | [18. RAG Bootcamp: Important RAG Concepts, LangGraph RAG & LangSmith](#18-rag-bootcamp-important-rag-concepts-langgraph-rag--langsmith-answered) | [RAG Bootcamp Ingestion & Alternatives](03-RAG-Systems/RAG-BOOTCAMP-INGESTION-MULTIMODAL-AND-ALTERNATIVES.md) · [LangGraph RAG & LangSmith](04-Agents-and-LangGraph/LANGGRAPH-RAG-ARCHITECTURES-AND-LANGSMITH-EVAL.md) |
 | [19. RAG Bootcamp Spot the Bug Scenarios](#19-rag-bootcamp-spot-the-bug-scenarios) | Same guides (S39–S52) |
@@ -72,6 +72,24 @@ Models can hallucinate, reproduce bias from training data, leak private or confi
 **Q12. What ethical issues arise with generative AI and autonomous agents?**  
 Generative AI raises concerns about deepfakes and misinformation, discrimination, copyright of training data and outputs, and user consent and privacy. Agents add the risk of acting beyond what the user intended, unclear responsibility when something goes wrong, manipulation of users, and misuse at scale. Mitigations: disclose that users are interacting with AI, label synthetic media, evaluate outcomes across user groups, keep audit logs, assign a responsible owner, and require human approval for consequential actions. Too many restrictions can hurt usefulness, so match controls to the level of risk. See [MCP security checklist](04-Agents-and-LangGraph/MCP-AND-A2A.md#5-mcp-security-checklist).
 
+**Q13. Why might a high-volume spam filter keep a traditional classifier and use a generative model only for some messages?**  
+A traditional classifier can score millions of messages quickly and cheaply. The generative model can then review borderline messages or explain why a suspicious message looks like phishing. Sending every message to a generative model costs more and makes decisions harder to reproduce. Track how many borderline cases the second stage corrects, along with latency and cost per thousand messages. See [Foundations](01-Foundations/README.md).
+
+**Q14. If a user teaches an LLM a new fact during a chat, does the model remember it for the next conversation?**  
+The model's weights normally stay unchanged during inference. The fact remains available while it is in the conversation context; carrying it into a later conversation requires the application to store it in memory or a retrievable knowledge base. Later training on collected data is a separate process. This separation keeps model behaviour stable between releases, but the application must decide what to save, who can retrieve it and when to delete it. See [Foundations](01-Foundations/README.md).
+
+**Q15. How would you pick the first business process to automate with generative AI or an agent?**  
+Look for a frequent task with clear success criteria, accessible data and mistakes that are easy to detect or reverse, such as drafting replies that a person reviews. Measure the current time and error rate first, then compare the assisted process against that baseline. A task that is rare, involves irreversible actions or lacks reliable data is a poor first choice even if it looks impressive. Start with suggestions for a human and increase autonomy after measuring results. See [Foundations](01-Foundations/README.md).
+
+**Q16. How can you monitor hallucinations after launch when most user questions have no reference answer?**  
+Sample production responses and run a groundedness checker against the retrieved sources or tool results. Add user feedback such as thumbs-down and corrections, and have people review a sample, including flagged cases, to check the automated checker itself. Track the unsupported-answer rate by topic and by model version. Check every response only if the extra latency and cost are acceptable; sampling is cheaper but can miss rare failures. See [LangSmith and RAGAS evaluation](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md).
+
+**Q17. How would you test an AI assistant that screens job applications for unfair treatment?**  
+Create paired test applications that differ only in attributes such as a name associated with a gender or ethnicity, or in indirect proxies, and compare the scores and recommendations. Also measure selection and error rates across real groups, and keep a person responsible for the final decision. Removing explicit demographic fields is not enough because schools, locations or career history can act as proxies. Repeat the tests after model or prompt changes, and handle the demographic data used for auditing with appropriate privacy controls. See [Foundations](01-Foundations/README.md).
+
+**Q18. Why does scaled dot-product attention divide by the square root of the key dimension?**  
+If the components of the query and key are roughly independent with unit variance, the variance of their dot product grows with the dimension. Large dot products push softmax toward nearly one-hot weights, where gradients become very small. Dividing by the square root of the key dimension keeps the scores in a more stable range. The scaling does not change which key has the highest score, but it changes how concentrated the attention weights are. It also does not remove the quadratic cost of comparing token pairs. See [Foundations](01-Foundations/README.md).
+
 🧪 Tokenize an English, a Hindi and a code snippet; compare tokens per character.
 
 ---
@@ -105,6 +123,12 @@ Conflicting instructions; vague output formats; examples with invalid JSON; doub
 **Q9. How would you generate consistent, accurate descriptions for a catalogue of 1,000 products?**  
 Use one versioned prompt template with a shared brand style guide: tone, length, required fields and prohibited claims. Fill it with each product's verified catalogue data, add two or three approved examples, and request structured output such as a title and description. Run the jobs through a batch API or a queue, then validate every result against a schema and check that specifications match the source data. Trade-off: a low temperature improves consistency but can make copy repetitive. Review a sample manually, send failed items for regeneration, and pilot on a small set first. Treat catalogue text from suppliers as data, not instructions, and key each job by SKU and prompt version so retries do not create duplicates. See [Prompt engineering patterns](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md).
 
+**Q10. Why might adding more few-shot examples make a prompt worse?**  
+Examples consume context and can bias the model toward the labels or topics that appear most often. The order of examples can also affect the result, and examples that resemble each other add little information. Keep a small, balanced set that covers distinct cases and compare changes on a fixed test set. If different inputs need very different examples, select relevant examples dynamically for each request. That adds retrieval complexity, so measure whether the gain justifies it. See [Prompt engineering patterns](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md).
+
+**Q11. A product record is missing its battery life and dimensions. How should a description generator handle it?**  
+Tell the model to omit missing attributes or return them as unknown fields, and forbid estimates that are not in the input. After generation, compare every stated specification with the product record using rules or a separate verification step, and flag unsupported claims. A shorter description may be less persuasive, but inventing specifications can cause returns and legal complaints. Track the share of descriptions rejected for missing data so the catalogue team can fix the source records. See [Prompt engineering patterns](02-LangChain-Basics/PROMPT-ENGINEERING-PATTERNS.md).
+
 🧪 Build a zero-shot and a few-shot JSON classifier and compare consistency over 10 inputs.
 
 ---
@@ -112,7 +136,7 @@ Use one versioned prompt template with a shared brand style guide: tone, length,
 ## 3. RAG Systems & Queued RAG
 
 **Q1. Explain the RAG pipeline.**  
-*Indexing:* load documents → split into chunks (with overlap) → embed → store in a vector DB with metadata. *Querying:* embed the question → retrieve top-k similar chunks → insert them into the prompt as context → LLM answers grounded in that context.
+*Indexing:* load documents → split into chunks (with overlap) → embed → store in a vector DB with metadata. *Querying:* embed the question → retrieve top-k similar chunks → insert them into the prompt as context → LLM answers grounded in that context. **Purpose and benefits:** RAG lets a model use private or recent information without retraining. Updating means changing the indexed documents, and attaching source metadata to each chunk lets the answer cite where it came from, which makes verification easier and reduces, but does not eliminate, hallucinations. Permissions stored with the documents can also limit which content reaches the model. Limitations: the answer is only as good as the retrieved context, and retrieval adds latency.
 
 **Q2. Why separate indexing and querying?**  
 Indexing is expensive and only needed when documents change. Querying must be fast per request and just connects to the existing collection (`from_existing_collection`).
@@ -121,7 +145,7 @@ Indexing is expensive and only needed when documents change. Querying must be fa
 Similarity search compares vectors in one embedding space. Different models produce incompatible spaces (often different dimensions), so results become meaningless or the DB errors.
 
 **Q4. How do chunk size and overlap affect RAG?**  
-Small chunks → precise retrieval but less context; large chunks → more context but diluted relevance and bigger prompts. Overlap prevents answers being split across chunk boundaries, but increases storage and duplicates. Tune empirically with an evaluation set.
+Small chunks → precise retrieval but less context; large chunks → more context but diluted relevance and bigger prompts. Overlap prevents answers being split across chunk boundaries, but increases storage and duplicates. Tune empirically with an evaluation set. Short passages give faster, cheaper responses and more targeted citations, but a fact spread across several paragraphs may be incomplete. Long passages suit reasoning across a whole section, but each one must fit the embedding model's input limit, and fitting fewer of them into the prompt can crowd out other relevant sources.
 
 **Q5. How do you add citations to RAG answers?**  
 Keep metadata (source file, page number from `PyPDFLoader`) on each chunk, include it in the context, and instruct the model to reference page numbers/sources in its answer.
@@ -130,7 +154,7 @@ Keep metadata (source file, page number from `PyPDFLoader`) on each chunk, inclu
 Retrieve better context (hybrid search, reranking, query rewriting), instruct "answer only from the context; if not present, say you don't know", require citations, and evaluate groundedness (LLM-as-judge/RAGAS). See [PRODUCTION-RAG-GUIDE.md](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
 
 **Q7. What is Qdrant and why use a vector database?**  
-Qdrant is an open-source vector database for storing embeddings and doing fast similarity search with metadata filtering. Vector DBs add indexing (ANN), persistence, filtering and scaling beyond in-memory arrays.
+Qdrant is an open-source vector database for storing embeddings and doing fast similarity search with metadata filtering. Vector DBs add indexing (ANN), persistence, filtering and scaling beyond in-memory arrays. **Why LLMs need one:** an LLM only knows what it learned during training and what fits in its prompt. A vector database stores embeddings of documents or memories and finds the passages closest in meaning to a query, even when the wording differs. The application puts those passages into the prompt, or retrieves an earlier memory, without sending the entire corpus. For a small collection, brute-force comparison can be enough; at scale, approximate indexes trade a little recall for speed.
 
 **Q8. Why put RAG behind a job queue (RQ + Redis/Valkey)?**  
 Retrieval + LLM generation can take seconds. Enqueueing the work lets the API return a `job_id` immediately, workers process jobs in the background, and you can scale workers independently, retry failures, and absorb traffic spikes. The client polls `/job-status` or gets notified via webhook/WebSocket.
@@ -147,6 +171,18 @@ RAG injects up-to-date external knowledge at query time with citations and easy 
 **Q12. How would you answer questions about a 100-page contract when the model has only a 4K-token context?**  
 Split the contract along its sections and clauses into small chunks with some overlap, keeping section numbers, page numbers and definitions as metadata. Index the chunks and retrieve only the few most relevant ones, combining vector search with keyword search for exact clause names and terms. Rerank, and fit the best passages into the context while reserving room for the instructions and the answer. For broad questions, summarise sections offline or use map-reduce, and split complex questions into sub-questions. Tell the model to answer only from the supplied text, cite clauses, and say when evidence is missing; then verify citations. Gotchas: legal clauses often refer to other clauses or amendments, so fetch referenced sections too; summaries can drop important exceptions. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
 
+**Q13. A document was deleted from the source system, but the RAG assistant still answers from it. How do you keep the index consistent?**  
+Subscribe to change events or run incremental syncs that upsert changed documents and delete every chunk belonging to a deleted document. Use a stable document ID on each chunk, and periodically compare the source and index to catch missed events. Invalidate cached responses that depend on the changed document. For sensitive deletions, check permissions or document status again when retrieving, because sync delays can leave a window of stale data. Deletion must also cover derived summaries and memory stores. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
+
+**Q14. Two retrieved passages give different refund periods. How should the RAG system answer?**  
+Store version, effective date and authority in metadata, and filter out superseded documents before generation when possible. If a conflict remains, give the model the dated sources and instruct it to prefer the current authoritative policy or to explain the discrepancy with citations. Silently combining conflicting passages produces an answer that neither source supports. If the conflict affects a consequential decision, return the conflict and refer the user to a person. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
+
+**Q15. A user asks for every clause in a long contract that mentions a penalty, and the document does not fit in context. Is top-k retrieval enough?**  
+No. Top-k retrieval returns only a limited set and can miss relevant clauses. Scan all chunks in batches, combine exact keyword matching with model-based extraction, and merge the results using section IDs to remove duplicates. Processing the whole document costs more and takes longer, but it is appropriate when completeness matters. For repeated aggregation questions, extract structured fields once during ingestion and query those fields instead. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
+
+**Q16. How can you get the precise matching of short passages while giving the model the context of a longer passage?**  
+Use parent-child retrieval: index small child chunks for search, and when one matches, return its larger parent section to the model. Another option is to retrieve short chunks and add their neighbouring chunks. Deduplicate parents when several children point to the same section. This adds storage and a mapping to maintain. Parent sections can still be too large, so cap the total context and fall back to the matching child when necessary. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
+
 🧪 Index a PDF into Qdrant, answer with page citations, then expose it via FastAPI + RQ.
 
 ---
@@ -160,7 +196,7 @@ An LLM-driven system that decides actions in a loop: reason about the goal, call
 You describe tools (name, description, parameter schema). The model returns a structured request to call a tool with arguments; *your code* executes it and returns the result to the model. The model never executes code itself.
 
 **Q3. Explain START, PLAN, TOOL, OBSERVE, OUTPUT in a prompted agent loop.**  
-START = user input; PLAN = one reasoning step; TOOL = model requests a tool call; OBSERVE = your program's tool result fed back (e.g. as a `developer` message); OUTPUT = final answer. The loop continues until OUTPUT (with a step limit).
+START = user input; PLAN = one reasoning step; TOOL = model requests a tool call; OBSERVE = your program's tool result fed back (e.g. as a labelled `user` observation in a prompted loop, or a `tool` message with native tool calling); OUTPUT = final answer. The loop continues until OUTPUT (with a step limit).
 
 **Q4. Prompted JSON agent loop vs native tool calling?**  
 The prompted loop relies on the prompt + JSON/Pydantic output to express tool calls and exposes PLAN steps — great for learning. Native tool calling uses provider-supported schemas and structured `tool_calls`, usually more reliable and supports parallel calls.
@@ -191,6 +227,21 @@ Max step/recursion limits, timeouts, detecting repeated tool calls, and clear st
 
 **Q13. How do you build an agentic AI application from start to production?**  
 First define the task, its boundaries and measurable success criteria, and check whether a simpler workflow would be enough. Choose a model that handles tool calling well, then define a small set of narrow tools, the agent's state and any memory. Decide how the loop plans, acts, observes results, recovers and stops. Evaluate on a set of realistic tasks, add guardrails and human approval, deploy with tracing, and use production failures to improve prompts, tools and tests. Trade-off: give the model freedom only where the path is unpredictable; keep critical steps deterministic. Skipping evaluation or monitoring makes failures hard to reproduce. See [Agents & LangGraph](04-Agents-and-LangGraph/README.md).
+
+**Q15. An agent reports that a task is complete, but the underlying system was not updated. How do you catch this?**  
+Check the final state independently instead of trusting the agent's closing message. For example, read back the ticket or order after creating it, and verify required fields and identifiers against the tool response. Verification adds calls, so apply strict checks to actions that change data. If verification fails, return the failure to the agent or hand it to a person rather than reporting success. See [Agents & LangGraph](04-Agents-and-LangGraph/README.md).
+
+**Q16. Is an automated pipeline that summarises every new email and saves the summary an AI agent?**  
+It is generative AI inside a fixed workflow. The application, not the model, decides every step. It becomes agent-like if the model decides what to do next, for example choosing whether to search for related threads, draft a reply or create a task. A fixed workflow is often the better design when the steps are known, because it is cheaper and easier to test. Use an agent when the right sequence varies too much to write in advance. See [Agents & LangGraph](04-Agents-and-LangGraph/README.md).
+
+**Q17. How would you release a new agent gradually before letting it act on its own?**  
+Start with offline tests, then run the agent in shadow mode on real requests without executing its actions. Next, let it propose actions that people approve, and finally enable automatic execution for low-risk cases for a small group of users. Widen the rollout only if success, error and escalation rates meet agreed thresholds. Keep a kill switch that disables the agent or switches it back to read-only mode. Shadow mode still incurs model costs and needs the same privacy controls as live traffic. See [Agents & LangGraph](04-Agents-and-LangGraph/README.md).
+
+**Q18. Why not give a new agent every available tool so it can handle more requests?**  
+A large tool list uses more context and makes it harder for the model to choose between similar tools. It also increases the damage possible from a mistake or prompt injection. Start with a few clearly named tools and add more when evaluation shows a real gap. If many tools are unavoidable, expose only the tools relevant to the current request. Hiding tools is a usability measure, so still enforce permissions when a tool is executed. See [Agents & LangGraph](04-Agents-and-LangGraph/README.md).
+
+**Q19. Two agents keep disagreeing or passing a task back to each other. How would you handle this?**  
+Define which agent owns the final decision, limit the number of handoffs, and detect repeated delegation of the same task. Have each agent return a structured result with evidence, and let a supervisor resolve conflicts or escalate to a person when no agreement is reached. More rounds of debate can improve some answers but add latency and cost. If the conflict happens often, the role boundaries are probably unclear, and merging the agents may be simpler. See [Agents & LangGraph](04-Agents-and-LangGraph/README.md).
 
 🧪 Build the weather agent from scratch, then rebuild it with LangGraph + checkpointing.
 
@@ -224,7 +275,7 @@ Conditional edges choose the next node from a routing function. `Command` lets t
 Tools are model-controlled actions; resources are application-controlled read-only data addressed by URI (templates add parameters); prompts are user-controlled templates.
 
 **V13. stdio vs Streamable HTTP?**  
-stdio runs a local server as a subprocess of the client; Streamable HTTP serves remote clients over HTTP and is where authorization (OAuth) applies.
+stdio runs a local server as a subprocess of the client; Streamable HTTP serves remote clients over HTTP and is where authorization (OAuth) applies. From the 2026-07-28 specification, MCP has a stateless core: the initialize handshake and the `Mcp-Session-Id` header were removed, and each request carries its protocol version and client capabilities in `_meta`, so any server instance can handle it. Servers that need state across calls can return explicit handles. The older HTTP+SSE transport is deprecated.
 
 **V14. How do you use MCP tools in LangChain?**  
 `langchain-mcp-adapters` `MultiServerMCPClient` connects to one or more servers and `get_tools()` returns LangChain tools that can be passed to `create_agent`.
@@ -236,10 +287,19 @@ Malicious tool descriptions or results (tool poisoning, indirect injection), ove
 A JSON document describing a remote agent's identity, endpoint, skills and authentication requirements, typically served at `/.well-known/agent-card.json`, used for discovery.
 
 **V17. MCP vs A2A in one sentence each?**  
-MCP standardizes agent-to-tool/data connections; A2A standardizes agent-to-agent task exchange. They complement each other.
+MCP standardizes agent-to-tool/data connections; A2A standardizes agent-to-agent task exchange. They complement each other. An A2A caller discovers a remote agent through its Agent Card and sends a message; the remote agent can reply directly or manage a task that ends with messages or artifacts. Long-running tasks can be polled or followed through streaming or push updates, and the remote agent does not need to expose its internal tools or reasoning. Both protocols commonly exchange JSON messages over HTTP, and MCP also supports local stdio connections.
 
 **Q14. How would you build an MCP server that lets any assistant search several internal document systems?**  
 Create a remote MCP server over Streamable HTTP and expose a few read-only tools with clear schemas: one search tool per system (for example Google Drive, Jira and Confluence), a tool to fetch a full document, and optionally one federated search tool that queries all sources in parallel. Each tool wraps the corresponding service API through a separate connector and returns concise results with source, title, snippet and link. Any MCP-compatible host can discover and call these tools, and its model decides which ones to use. Authenticate users with OAuth and call each service with that user's permissions, also applying those permissions to any cached or indexed data. Store credentials securely, limit result sizes, use timeouts and retries, and handle one source failing without failing the whole search. Gotcha: treat returned documents as untrusted because they can contain indirect prompt injection. Keep write actions separate and behind approval. See [MCP and A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md#2-mcp-server-fastmcp).
+
+**Q20. When would you use a direct API integration instead of MCP or A2A?**  
+A direct integration is reasonable when one application calls one service and does not need to share that capability. A library function or API client has fewer moving parts and can give tighter control over latency and authentication. MCP pays off when several AI clients reuse the same tools; A2A pays off when independent agents must collaborate across teams or frameworks. Choose based on reuse and ownership rather than adopting a protocol by default. See [MCP and A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md).
+
+**Q21. Should an MCP server that searches Google Drive, Jira and Confluence query those systems live or build its own combined index?**  
+Live queries return fresh data and reuse each system's permissions, but latency depends on several external APIs and their search results are hard to rank together. A combined index gives consistent ranking and hybrid search, but must be synchronised and must mirror permission changes. A hybrid design can search an index for discovery and then verify access against the source before returning content. Choose based on freshness requirements, query volume and how costly a permission leak would be. See [MCP and A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md).
+
+**Q22. An MCP search tool returns ten very long documents. How do you stop it from filling the model's context?**  
+Return short snippets with document IDs, titles and links, and provide a separate fetch tool that reads a document in pages or by section. Set default and maximum result counts on the server and indicate when results were truncated so the model knows to narrow its search. Shorter results save tokens and reduce the chance of including irrelevant or malicious text, but may require an extra call when the full document is needed. See [MCP and A2A](04-Agents-and-LangGraph/MCP-AND-A2A.md).
 
 ### CrewAI and OpenAI Agents SDK
 
@@ -321,7 +381,7 @@ Transcribe speech, run the agent loop (PLAN/TOOL/OBSERVE/OUTPUT), and send only 
 ## 7. Hugging Face & Fine-Tuning
 
 **Q1. What does the Transformers `pipeline` do?**  
-It bundles tokenizer/processor, model and post-processing for a task (`text-generation`, `image-text-to-text`, `summarization`, …) so you can run inference in a few lines.
+It bundles tokenizer/processor, model and post-processing for a task (`text-generation`, `image-text-to-text`, `text-classification`, …) so you can run inference in a few lines. Transformers v5 removed the `summarization`, `translation` and `text2text-generation` pipelines; for those, load the tokenizer and model directly and call `generate`.
 
 **Q2. What is an `image-text-to-text` model?**  
 A multimodal model that takes images plus text and generates text (e.g. answering "What animal is on the candy?"). Inputs use chat messages whose `content` is a list of image and text parts.
@@ -336,7 +396,7 @@ Prompting first; RAG for external/changing knowledge; fine-tuning (often LoRA/PE
 Local: privacy, control, no per-token fees, offline; needs hardware and usually weaker models. Hosted: stronger models and no infra, but cost, data sharing and rate limits.
 
 **Q6. What are gated models?**  
-Models that require accepting a license on the Hub and authenticating (`huggingface-cli login` / token) before download.
+Models that require accepting a license on the Hub and authenticating (`hf auth login` / `HF_TOKEN`; older tutorials use `huggingface-cli login`) before download.
 
 🧪 Run the Gemma image-text-to-text pipeline and compare with a hosted vision model.
 
@@ -368,6 +428,15 @@ Use rules or fixed flows when requests are repetitive and predictable and the an
 **Q8. How would you design an AI platform that stays adaptable as models, protocols and regulations change?**  
 Separate the application from providers behind a gateway or adapter layer, keep retrieval behind its own interface, and expose tools through standard protocols such as MCP. Store prompts and model settings as versioned configuration. Build new vector indexes alongside old ones when embeddings change, and promote models only after regression tests, shadow traffic or a canary release, with a quick rollback. For regulation, centralise policy checks, access control, data retention, logging and regional routing so a new rule does not require rewriting every feature. Trade-off: a fully generic abstraction can hide useful provider-specific features, so standardise the common path and allow controlled extensions. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
 
+**Q9. An agent completes a task at least once when you try several times, but users find it unreliable. What should you measure?**  
+Measure consistency across repeated runs of the same task. The chance of at least one success in k attempts rises as k grows, whereas the fraction of tasks that succeed on **every** attempt shows how dependable the agent is. Report both, together with the single-run success rate. Repeated evaluation multiplies cost, so run many repetitions on a representative subset, especially for tasks with side effects where one failure matters. See [LangSmith and RAGAS evaluation](03-RAG-Systems/LANGSMITH-AND-RAGAS-EVALUATION.md).
+
+**Q10. A support chatbot's escalation rate dropped after a launch. Does that mean the chatbot improved?**  
+Not necessarily. Users may abandon the conversation, or the bot may make it harder to reach a person. Compare escalation with customer satisfaction, repeat contacts about the same issue, and a manual review of conversations marked as resolved. A hybrid bot should track these measures separately for rule-based and LLM-handled conversations, so a change in one path does not hide a regression in the other. See [Foundations](01-Foundations/README.md).
+
+**Q11. The primary model provider goes down, and the only fallback is hosted in another region. Should the gateway fail over automatically?**  
+Only if the fallback satisfies the same data-residency, retention and security requirements for that request. Encode allowed providers and regions as policy, and reject non-compliant fallbacks even during an outage. If no compliant model is available, degrade gracefully: queue the request, offer a limited rule-based response or tell the user to retry. Availability should not override a legal or contractual restriction. See [Production RAG guide](03-RAG-Systems/PRODUCTION-RAG-GUIDE.md).
+
 ---
 
 ## 9. LangChain Building Blocks, Chains & Memory Types
@@ -378,19 +447,19 @@ Separate the application from providers behind a gateway or adapter layer, keep 
 A reusable prompt with placeholders (e.g. `{cuisine}`) filled with user input at runtime. It separates fixed instructions from variable input, keeps prompts consistent, and makes them easier to maintain and test.
 
 **Q2. What is a chain?**  
-A composition of components — prompt template → model → output parser (and possibly more steps). In modern LangChain this is done with LCEL (`prompt | llm | parser`) instead of the legacy `LLMChain`.
+A composition of components — prompt template → model → output parser (and possibly more steps). In modern LangChain this is done with LCEL (`prompt | llm | parser`) instead of the legacy `LLMChain`. LangChain provides common interfaces and integrations so these pieces can be swapped: the prompt template builds the messages, the chat model generates a message, and an output parser converts that message into text, JSON or a validated object for the next step. The same chain supports single calls, batches and streaming.
 
 **Q3. SimpleSequentialChain vs SequentialChain?**  
-Both feed one chain's output into the next. `SimpleSequentialChain` handles a single input/output and returns **only the final** result; `SequentialChain` uses named keys and can return **intermediate** outputs as well. In LCEL, use `RunnablePassthrough.assign(...)` to keep intermediate values.
+Both feed one chain's output into the next. `SimpleSequentialChain` handles a single input/output and returns **only the final** result; `SequentialChain` uses named keys and can return **intermediate** outputs as well. In LCEL, use `RunnablePassthrough.assign(...)` to keep intermediate values. Both classes are legacy APIs in LangChain 1.x, available from `langchain_classic.chains`; compose Runnables with LCEL in new code.
 
 **Q4. What does temperature do?**  
-Controls randomness in token sampling. Low values give focused, repeatable outputs (good for factual tasks, extraction, classification); high values give more diverse, creative outputs with more risk of errors.
+Controls randomness in token sampling. Low values give focused, repeatable outputs (good for factual tasks, extraction, classification); high values give more diverse, creative outputs with more risk of errors. Mechanically, the model divides its logits by the temperature before applying softmax: below 1 sharpens the distribution, above 1 flattens it. Greedy decoding or very low temperature improves consistency but does not always guarantee identical output, because serving infrastructure and numerical differences can change results.
 
 **Q5. LLM vs chat model in LangChain?**  
 LLMs take and return plain strings; chat models take a list of role-based messages and return a message. Most current models are chat models.
 
 **Q6. ConversationBufferMemory vs ConversationBufferWindowMemory?**  
-Buffer memory keeps the whole conversation (complete context, but unbounded growth → cost and context-limit problems). Window memory keeps only the last *k* interactions (bounded, but forgets older information).
+Buffer memory keeps the whole conversation (complete context, but unbounded growth → cost and context-limit problems). Window memory keeps only the last *k* interactions (bounded, but forgets older information). Both classes are legacy in LangChain 1.x (`langchain_classic.memory`). In new applications, keep message history per session or use a LangGraph checkpointer per `thread_id`, and trim or summarise history separately.
 
 **Q7. What other memory strategies exist?**  
 Summary memory (summarize older turns), summary-buffer (recent turns verbatim + summary of older ones), token-based trimming, entity memory, and external long-term memory retrieved by relevance (e.g. mem0). Modern LangChain uses message history per `session_id`; LangGraph uses checkpointers per `thread_id`.
@@ -400,6 +469,9 @@ The model is stateless: each request is independent. The application must resend
 
 **Q9. What are the pieces of a LangChain agent?**  
 An LLM (reasoning), tools (actions such as search, math, database lookup), and the agent loop that chooses actions, executes them, observes results and repeats until done.
+
+**Q10. How would you test a LangChain prompt-model-parser chain without paying for model calls?**  
+Test the prompt template by checking the messages it produces, and test parsers with fixed valid and invalid strings. For the whole chain, replace the model with a fake chat model or a RunnableLambda that returns predetermined output, and verify that each stage receives the expected type. These tests catch formatting and wiring errors quickly. They do not measure answer quality, so keep a separate evaluation set that calls the real model. See [LangChain building blocks](02-LangChain-Basics/LANGCHAIN-BUILDING-BLOCKS-AND-MEMORY.md).
 
 🧪 Build a two-step sequential chain (name → menu) that returns both intermediate and final outputs.
 
@@ -422,13 +494,13 @@ A retriever is the interface that returns relevant documents for a query (`vecto
 Maximal Marginal Relevance selects results that are relevant to the query but diverse from each other, reducing redundant chunks.
 
 **Q5. Explain `create_stuff_documents_chain` and `create_retrieval_chain`.**  
-The stuff chain inserts all retrieved documents into the prompt and asks the LLM. The retrieval chain connects a retriever to a combine-documents chain and returns both `answer` and the retrieved `context`.
+The stuff chain inserts all retrieved documents into the prompt and asks the LLM. The retrieval chain connects a retriever to a combine-documents chain and returns both `answer` and the retrieved `context`. Both helpers are legacy APIs in LangChain 1.x and live in `langchain_classic.chains`. Build new retrieval pipelines with LCEL using `RunnableParallel` and `RunnablePassthrough.assign` to return the same `context` and `answer` fields.
 
 **Q6. Stuff vs map-reduce vs refine for combining documents?**  
 Stuff: one call with all docs (simple, limited by context size). Map-reduce: answer per chunk, then combine (parallelizable, more calls). Refine: iterate over chunks updating an answer (sequential, more calls).
 
 **Q7. How do you return sources/citations in RAG?**  
-Keep metadata (`source`, page) on chunks, request source documents (`return_source_documents=True`, `RetrievalQAWithSourcesChain`, or the `context` field of retrieval chains) and show or cite them with the answer.
+Keep metadata (`source`, page) on chunks, request source documents (`return_source_documents=True`, `RetrievalQAWithSourcesChain`, or the `context` field of retrieval chains) and show or cite them with the answer. `RetrievalQAWithSourcesChain` and the older retrieval-chain helpers are legacy on LangChain 1.x; prefer an LCEL chain that keeps the retrieved documents alongside the answer.
 
 **Q8. What are challenges of building a chatbot over websites?**  
 Noisy page content (menus, footers), JavaScript-rendered pages, changing content (need re-indexing), and legal/terms restrictions on scraping.
@@ -444,6 +516,12 @@ Streamlit reruns the script on every interaction; without caching, the documents
 
 **Q12. Why is `allow_dangerous_deserialization=True` needed to load a saved FAISS index?**  
 FAISS loading unpickles stored data, which can execute code if the file is malicious. Only load indexes you created or trust.
+
+**Q13. How do you measure whether an approximate vector index is missing relevant results?**  
+Run a sample of queries with exact brute-force search and compare those neighbours with the approximate results. Recall at k is the share of the exact top k that the approximate search returned. Plot that recall against query latency while changing index and search parameters. Higher recall usually means slower queries or more memory. Repeat the measurement on filtered queries too, because restrictive filters can behave differently from unfiltered search. See [Vector DB and LlamaIndex](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md).
+
+**Q14. When would you choose a relational database instead of a dedicated vector database?**  
+Use ordinary relational queries when the question is about exact values, counts, totals or joins, such as the number of orders placed last month. Use a vector search extension in the existing relational database when the team wants semantic search without operating another service. A dedicated vector database becomes more attractive at very large scale or when specialised vector features are needed. Many applications combine them: structured queries handle aggregation, and vector search finds relevant documents. See [Vector DB and LlamaIndex](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md).
 
 🧪 Build the same RAG app with FAISS and Chroma; compare setup, persistence and results.
 
@@ -530,7 +608,7 @@ Accept the request, enqueue a background job/worker, return a job id, and let cl
 Hosted: no GPU needed but network/cost/limits. Local Transformers pipelines: full control and privacy but need hardware. llama.cpp with quantized models: efficient CPU/consumer-GPU inference with some quality loss.
 
 **Q2. What is quantization?**  
-Representing model weights with fewer bits (e.g. 8-bit, 4-bit) to cut memory and increase speed, trading off some accuracy. NF4 is a 4-bit data type designed for normally distributed weights. **4-bit latency vs accuracy:** smaller weights reduce memory traffic and let a larger model fit on the GPU, often speeding up memory-bound decoding. It is not always faster: weights may need to be dequantized, and without optimised kernels for that format and hardware, latency can increase. Accuracy loss is usually small but grows for smaller models and can show up in math, coding and complex reasoning. Avoid aggressive quantization, or test it much more carefully, for high-stakes decisions, small models, and hardware without good low-bit support; use 8-bit, FP8 or mixed precision instead, and benchmark both quality and latency. See [Quantization formats](01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md#4-quantization-fp8-fp4-int4).
+Representing model weights with fewer bits (e.g. 8-bit, 4-bit) to cut memory and increase speed, trading off some accuracy. NF4 is a 4-bit data type designed for normally distributed weights. **4-bit latency vs accuracy:** smaller weights reduce memory traffic and let a larger model fit on the GPU, often speeding up memory-bound decoding. It is not always faster: weights may need to be dequantized, and without optimised kernels for that format and hardware, latency can increase. Accuracy loss is usually small but grows for smaller models and can show up in math, coding and complex reasoning. Avoid aggressive quantization, or test it much more carefully, for high-stakes decisions, small models, and hardware without good low-bit support; use 8-bit, FP8 or mixed precision instead, and benchmark both quality and latency. Quantization maps values to a smaller set of discrete levels using scale factors; post-training quantization converts an already trained model, whereas quantization-aware training simulates reduced precision during training. Activations and the KV cache can also be quantized. See [Quantization formats](01-Foundations/REASONING-MODELS-AND-MODERN-ARCHITECTURES.md#4-quantization-fp8-fp4-int4).
 
 **Q3. GGML vs GGUF?**  
 File formats for llama.cpp models; GGUF replaced GGML and is the current standard.
@@ -539,13 +617,13 @@ File formats for llama.cpp models; GGUF replaced GGML and is the current standar
 `do_sample=False` picks the most likely token (greedy). With sampling, `top_k` limits candidates to the k most likely tokens, `top_p` limits to the smallest set whose probabilities sum to p, and `repeat_penalty` discourages repetition.
 
 **Q5. Why do chat templates matter for open models?**  
-Instruct models were trained with specific formats (e.g. Llama 2 `[INST] ... [/INST]`, Mistral `<|USER|> ... <|ASSISTANT|>`). Wrong formatting reduces quality. Use `apply_chat_template`.
+Instruct models were trained with specific formats (e.g. Llama 2 `[INST] ... [/INST]`, Mistral 7B Instruct `[INST] ... [/INST]`, many ChatML models `<|im_start|>user ... <|im_end|>`). Wrong formatting reduces quality. Use `apply_chat_template`.
 
 **Q6. What is LoRA?**  
-Low-Rank Adaptation freezes the pretrained weights and trains small low-rank matrices inserted into layers, drastically reducing trainable parameters and memory.
+Low-Rank Adaptation freezes the pretrained weights and trains small low-rank matrices inserted into layers, drastically reducing trainable parameters and memory. For a frozen weight matrix W, LoRA computes the output as h = Wx + (alpha / r) BAx, where A has shape r × d_in, B has shape d_out × r, and the rank r is much smaller than the original dimensions. For example, a 4,096 × 4,096 matrix has 16,777,216 weights, while its rank-8 adapter has 8 × (4,096 + 4,096) = 65,536, under 0.4%. Only the adapter weights need gradients and optimizer states. The adapters are saved separately and can be merged into the base weights for inference, adding no extra latency; keeping several adapters separate lets one base model serve different tasks.
 
 **Q7. What is QLoRA?**  
-LoRA applied to a base model loaded in 4-bit precision (with techniques such as NF4, double quantization and paged optimizers), enabling fine-tuning of large models on modest GPUs.
+LoRA applied to a base model loaded in 4-bit precision (with techniques such as NF4, double quantization and paged optimizers), enabling fine-tuning of large models on modest GPUs. The quantized base stays frozen, and only the LoRA adapters are trained; gradients still pass backward through the base layers, whose weights are dequantized for computation. In the original QLoRA method, NF4 represents normally distributed weights efficiently, double quantization compresses the quantization constants themselves, and paged optimizers handle GPU memory spikes by using CPU memory. QLoRA reduces training memory, but each step can be slower than LoRA on a higher-precision model.
 
 **Q8. What do LoRA `r` and `lora_alpha` control?**  
 `r` is the rank (capacity) of the adapter matrices; `lora_alpha` scales their contribution. Higher rank = more trainable parameters.
@@ -563,10 +641,28 @@ Use prompt (text) + completion (label) examples, e.g. JSONL. A consistent separa
 They show the model's confidence for candidate labels, useful for thresholding and analysis.
 
 **Q13. Fine-tuning vs RAG vs prompting — how to choose?**  
-Prompting for quick behaviour changes; RAG for external, changing knowledge with citations; fine-tuning for consistent style/format/task behaviour when you have quality data.
+Prompting for quick behaviour changes; RAG for external, changing knowledge with citations; fine-tuning for consistent style/format/task behaviour when you have quality data. Fine-tuning updates model weights (or adapters) using labelled examples, so the desired behaviour becomes part of the model and prompts can be shorter. It adds training, data preparation and revalidation whenever the model or requirements change. RAG needs no training and makes it easier to update or delete knowledge and enforce per-user access, but adds retrieval latency to each request.
 
 **Q14. You want to fine-tune on 10,000 private support conversations. Would you pick LoRA, QLoRA or full fine-tuning?**  
 First establish a prompting or RAG baseline. If fine-tuning is justified, start with **LoRA** when the base model fits in GPU memory, or **QLoRA** when it does not. Both update only small adapters, so they need far less memory than full fine-tuning, and each adapter is a small file that is easy to version, swap or roll back. Choose **full fine-tuning** only if adapters miss the quality target on evaluation and the budget supports training and storing a complete model per variant. Trade-off: QLoRA saves the most memory but can train more slowly because of dequantization; full fine-tuning offers the most flexibility at the highest cost and with more risk of overfitting or forgetting. Before training, remove personal data, deduplicate, check that the model runs in an environment allowed to hold private data, and keep a held-out test set. An adapter is tied to the base model it was trained on. See [Fine-tuning with QLoRA](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md#1-why-parameter-efficient-fine-tuning).
+
+**Q15. What happens when top-k and top-p are enabled together?**  
+Both filters narrow the candidate tokens before sampling. Top-k keeps a fixed number of the most likely tokens, while top-p keeps only enough leading tokens to reach a cumulative probability, so its candidate set changes with the distribution. The final sample comes from the tokens that survive both filters, after renormalising. Changing one decoding setting at a time makes experiments easier to interpret. With greedy decoding, these sampling filters do not affect the chosen token. Check the implementation, because the order in which filters and temperature are applied can differ. See [Open models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md).
+
+**Q16. After fine-tuning on support tickets, a model performs worse on general instructions. What happened, and how do you reduce it?**  
+This is catastrophic forgetting: training on a narrow dataset overwrites or weakens previously learned behaviour. Keep a general evaluation set alongside the task-specific test set, use a lower learning rate or fewer epochs, prefer a parameter-efficient method such as LoRA, and mix in some general examples during training. Even LoRA can cause some forgetting. If the new task needs changing facts rather than a new behaviour, use RAG and leave the base model untouched. See [Fine-tuning with QLoRA](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md).
+
+**Q17. Why is one of the two LoRA matrices usually initialised to zero?**  
+Typically A starts with small random values and B starts at zero, so their product BA is zero. The adapted model therefore behaves exactly like the pretrained model at the first step, and training gradually learns the update. If both matrices started at zero, the initial gradients for both would also be zero, preventing learning. Having one random matrix allows the other to receive a useful gradient. See [Fine-tuning with QLoRA](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md).
+
+**Q18. Why do a few unusually large weight values make quantization harder?**  
+If one scale covers a range that includes extreme outliers, most ordinary values share only a few of the available levels, increasing rounding error. Group-wise or block-wise scales limit the damage to a smaller group of weights. Another approach is to keep sensitive values or layers at higher precision. Smaller groups improve accuracy but need more scale values, which slightly increases storage. See [Open models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md).
+
+**Q19. You converted a model to 4-bit weights, but serving several long conversations still runs out of GPU memory. Why?**  
+Weights are only part of the memory use. The KV cache grows with sequence length and the number of concurrent requests, and activations add more temporary memory. A 4-bit weight format does not necessarily compress either of them. Reduce concurrency or context length, use an efficient KV-cache allocator such as paged attention, or quantize the KV cache as well. Measure total memory under realistic traffic before choosing hardware. See [Open models](06-Fine-tuning-HuggingFace/OPEN-MODELS-LOCAL-AND-QUANTIZED.md).
+
+**Q20. How would you split 10,000 support transcripts into training and evaluation data?**  
+Split by customer or conversation thread so related messages do not appear on both sides, and prefer a time-based split when the goal is to predict future behaviour. Deduplicate near-identical transcripts before splitting, and keep a final test set that includes different issue types and difficult cases. Remove personal and low-quality content from the training data, and deduplicate before splitting because random splitting can otherwise spread near-copies across sets. If the model is tuned repeatedly against the test set, that set stops being an independent measure. See [Fine-tuning with QLoRA](06-Fine-tuning-HuggingFace/FINE-TUNING-QLORA-AND-CLASSIFICATION.md).
 
 🧪 Fine-tune with QLoRA, then compare base vs fine-tuned outputs on the same prompts using the correct chat template.
 
@@ -743,6 +839,12 @@ Long polling repeatedly asks Telegram for updates (simple, good for dev). Webhoo
 **Q14. Why can joining PDF pages into one string hurt RAG?**  
 It discards per-page metadata, so answers can't cite pages accurately.
 
+**Q15. What happens if cosine similarity is calculated for a zero vector, or if embedding vectors are already normalised?**  
+Cosine similarity is undefined for a zero vector because it divides by the vector's length; implementations may return zero or an error. If both vectors are normalised to unit length, cosine similarity equals their dot product, which saves the normalisation step at query time. For unit vectors, squared Euclidean distance equals 2 − 2 × cosine similarity, so ranking is equivalent. Do not normalise vectors just to change the metric if the embedding model was trained for dot product and its magnitudes carry meaning. See [Vector DB and LlamaIndex](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md).
+
+**Q16. Why can a passage that contradicts the question still receive a high cosine similarity?**  
+Embeddings capture overall meaning and topic, and two sentences about the same subject can be close even when one negates the other or uses a different number or date. For example, a policy allowing cancellation and one forbidding it may look very similar to an embedding model. Use metadata and keyword filters for identifiers, dates and exact terms, add a reranker, and require the generator to base its answer on the actual text. Evaluate retrieval on cases involving negation and similar entities. See [Vector DB and LlamaIndex](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md).
+
 ---
 
 ## 15. Materials Project Follow-ups (Iteration 3)
@@ -771,7 +873,7 @@ Each chunk is one LLM call, and each call depends on the running output of the p
 The user's previous messages are lost, and one global value is shared by all chats. Keep full per-`chat.id` history with both roles, trimmed to a budget.
 
 **Q8. When do you use `text2text-generation` vs `text-generation` pipelines?**  
-`text2text-generation` for seq2seq encoder-decoder models (FLAN-T5); `text-generation` for decoder-only models (Falcon, Llama).
+In Transformers v4, `text2text-generation` ran seq2seq encoder-decoder models (FLAN-T5), while `text-generation` is the pipeline for decoder-only models (Falcon, Llama). Transformers v5 removed `text2text-generation`. For an encoder-decoder model, tokenize the input, load `AutoModelForSeq2SeqLM.from_pretrained(...)`, call `generate`, and decode the output.
 
 ## 16. LangChain 1.0, Runnables, Retrieval & Agents (Cross-Repo)
 
@@ -861,7 +963,7 @@ It lets the model return structured `tool_calls` (name, args, id). It does **not
 Send messages to the tool-bound model; if the reply has `tool_calls`, run each tool and append its `ToolMessage` linked by `tool_call_id`; call the model again; stop when there are no tool calls or a step limit is hit. Missing `ToolMessage`s make the model repeat calls or answer without data.
 
 **L26. Prompt-based ReAct vs native tool calling?**  
-Legacy `AgentExecutor` + prompt ReAct makes the model write Thought/Action text that code parses; format deviations break parsing, instructions repeat each step, and arguments are not validated. Native tool calling returns structured calls, so execution is reliable.
+Legacy `AgentExecutor` + prompt ReAct makes the model write Thought/Action text that code parses; format deviations break parsing, instructions repeat each step, and arguments are not validated. Native tool calling returns structured calls, which makes parsing more reliable, but the model can still choose the wrong tool or invent arguments. Validate arguments and enforce permissions before executing every call.
 
 **L27. Why is an `eval`-based calculator tool risky even with a character allow-list?**  
 The input comes from a model influenced by users or retrieved text. An allow-list blocks names, but `eval` still executes expressions built from allowed characters and is an unsafe default. Parse with `ast.parse` and evaluate only numeric constants and arithmetic operators.
@@ -892,6 +994,9 @@ Planning (`write_todos`), a virtual filesystem to offload intermediate results, 
 
 **L36. CrewAI vs LangGraph — when would you pick each?**  
 CrewAI: high-level roles, tasks, crews and flows — quick role-based collaboration. LangGraph: explicit state graph with nodes, edges, reducers, `Command` and `Send` — fine-grained control, custom loops and HITL. `create_agent` runs on the LangGraph runtime.
+
+**L37. A filtered search asks for five results but returns only one, even though many documents match the filter. What could cause this?**  
+The system may retrieve the nearest vectors first and apply the filter afterwards, discarding most candidates. Prefer a store and query configuration that applies the filter before or during the vector search. Fetching a larger candidate pool can help but costs more and still does not guarantee enough matches. Also check for inconsistent metadata values, missing fields and newly ingested documents that have not been indexed yet. See [Vector DB and LlamaIndex](03-RAG-Systems/VECTOR-DB-AND-LLAMAINDEX-DEEP-DIVE.md).
 
 🧪 **Practice:** Answer L1–L36 out loud, then draw the LCEL RAG chain and the tool-calling loop from memory.
 
