@@ -79,6 +79,50 @@ Offline mode maps the sample questions to scripted SQL, so 10/10 checks the pipe
 - [ ] No shared global state: each run, session or app instance owns its mutable data.
 - [ ] Screenshot saved: the terminal showing the 10 question results, a blocked DROP statement, and the passing SQL safety tests.
 
+## Extension: sales-analyst text-to-SQL (optional)
+
+This extension turns the starter into a small analytics assistant over a multi-table database. It is inspired by the design of [anay-singh-gh/AI-Sales-Data-Analyst-Agent](https://github.com/anay-singh-gh/AI-Sales-Data-Analyst-Agent), a beginner text-to-SQL agent on a Postgres sales database (vendors, employees, products, inventory, customers, orders, payments, returns) using Groq `openai/gpt-oss-120b`. That repo has no license, so borrow the ideas and write your own code.
+
+What that agent does, and what to improve:
+
+| Piece in the reference agent | Keep | Improve |
+|---|---|---|
+| Hand-written schema description in the prompt, including views and business notes (currency, generated columns, status values) | Business notes help the model | Build the table and column list by introspection so it cannot drift, and keep the notes on top |
+| Keyword blocklist that allows one SELECT/WITH | Layered checks | This starter already parses SQL with sqlglot; keep the parser, and add a database-side read-only role on Postgres |
+| Read-only transaction with a 15 s statement timeout | Yes | Enforce the row limit in code (wrap the query in an outer `LIMIT`), not only in the prompt |
+| Failed SQL and its database error sent back to the model, up to 2 retries | Yes | Re-run the full validation on every retry, and log each attempt |
+| Conversation history for follow-ups such as "which of those has the highest revenue?" | Yes, including the previous SQL | Keep history per session, never in module globals |
+| Refusal token for off-topic questions | Yes | Measure refusal accuracy on off-topic questions |
+| Second LLM call that decides whether to draw a chart and which columns to use | Optional | Check the chosen columns exist and suit the chart type; fall back to the table |
+| 12 mocked unit tests for validation and control flow | Yes | Add a labelled evaluation set (below) |
+
+Build order:
+1. Load a multi-table SQLite or Postgres database with at least 5 related tables and one view. Use synthetic data only.
+2. Generate the schema prompt from introspection plus short business notes.
+3. Ask the model for one SQL statement, validate it with sqlglot, run it read-only with a timeout and a code-enforced row limit.
+4. On a database error, retry with the error message, at most twice, validating each retry.
+5. Add per-session history so follow-up questions work.
+6. Refuse off-topic questions.
+7. Optional: chart generation and a FastAPI endpoint.
+
+Evaluation set: write 20–30 labelled questions with reference results, spread across easy (filters, counts), medium (joins, GROUP BY, dates) and hard (nested queries, follow-ups), plus 5 off-topic questions and 5 unsafe-SQL attempts.
+
+| Metric | What it measures |
+|---|---|
+| Execution accuracy | Returned rows match the reference result (ignore row order unless the question asks for an order) |
+| Valid-SQL rate | Share of questions where a query ran without error after retries |
+| Retry rescue rate | Failures fixed by the error-feedback retry |
+| Refusal accuracy | Off-topic questions refused, on-topic questions not refused |
+| Unsafe queries blocked | Unsafe attempts blocked, with the database unchanged |
+| Latency and cost | Per question, by model |
+
+Success criteria:
+- [ ] Execution accuracy, valid-SQL rate, refusal accuracy and blocked unsafe queries are recorded for at least one real model run (for example Groq `openai/gpt-oss-120b` or `openai/gpt-oss-20b`). Offline scripted runs only prove the pipeline works.
+- [ ] Every retry goes through the same validation as the first attempt.
+- [ ] The row limit and timeout are enforced in code.
+- [ ] Two sessions running at the same time never see each other's history.
+- [ ] Results are broken down by difficulty, with at least three wrong answers explained.
+
 ## Safe by default
 
 Open the database read-only and pass values as query parameters. Never build SQL by joining user input into the statement.
