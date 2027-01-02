@@ -9,6 +9,16 @@ uv sync --extra projects
 uv run --extra projects pytest projects -p no:cacheprovider --disable-warnings
 ```
 
+## Recommended next 3 (after the core six)
+
+If you want to keep going without scanning the full optional list, do these first:
+
+1. **[8. Qdrant RAG API with a Job Queue](../MUST-DO-PROJECTS.md#8-qdrant-rag-api-with-a-job-queue)** — moves RAG from a script to an async API with background indexing.
+2. **[32. Corrective & Adaptive RAG in LangGraph](../MUST-DO-PROJECTS.md#32-corrective--adaptive-rag-in-langgraph)** — adds the grade → rewrite → retrieve loop used in production agentic RAG.
+3. **[40. Sales-Analyst Text-to-SQL Assistant](../MUST-DO-PROJECTS.md#40-sales-analyst-text-to-sql-assistant)** — extends project 5 with safer, measured text-to-SQL (useful for interviews).
+
+These three cover async serving, agentic RAG, and safe structured-data agents. Everything else is optional.
+
 ## Core — projects 1–6
 
 | Project | Folder | Offline run |
@@ -19,6 +29,8 @@ uv run --extra projects pytest projects -p no:cacheprovider --disable-warnings
 | 4. LangGraph vector store routing | [04-vector-store-routing](04-vector-store-routing/README.md) | `uv run --extra projects python projects/04-vector-store-routing/router_agent.py` |
 | 5. Chat with SQL | [05-chat-with-sql](05-chat-with-sql/README.md) | `uv run --extra projects python projects/05-chat-with-sql/sql_agent.py` |
 | 6. CrewAI researcher and writer | [06-crewai-researcher-writer](06-crewai-researcher-writer/README.md) | `uv run --extra projects python projects/06-crewai-researcher-writer/crew_app.py` |
+
+**Flagship project:** Project 3 is the most complete core project (hybrid retrieval, citations, FastAPI, Docker, and a recorded offline evaluation). Use it as the reference pattern for other RAG work.
 
 ## Shared evaluation tools
 
